@@ -4513,11 +4513,11 @@
             "properties": {
                 "audience": {
                     "type": "string",
-                    "description": "The Formal audience value that tokens may present: `oidc.formal.ai/{id}`. Providers that cannot set a custom audience (e.g. Spacelift) can instead send `X-Formal-OIDC-Integration-Id` with this resource's \u003cspan pulumi-lang-nodejs=\"`id`\" pulumi-lang-dotnet=\"`Id`\" pulumi-lang-go=\"`id`\" pulumi-lang-python=\"`id`\" pulumi-lang-yaml=\"`id`\" pulumi-lang-java=\"`id`\" pulumi-lang-hcl=\"`id`\"\u003e`id`\u003c/span\u003e.\n"
+                    "description": "The Formal audience value that tokens may present: `oidc.formal.ai/{id}`. Providers that cannot set a custom audience (e.g. Spacelift) can instead send `X-Formal-OIDC-Integration-Id` with this resource's \u003cspan pulumi-lang-nodejs=\"`id`\" pulumi-lang-dotnet=\"`Id`\" pulumi-lang-go=\"`id`\" pulumi-lang-python=\"`id`\" pulumi-lang-yaml=\"`id`\" pulumi-lang-java=\"`id`\" pulumi-lang-hcl=\"`id`\"\u003e`id`\u003c/span\u003e and set \u003cspan pulumi-lang-nodejs=\"`providerAudience`\" pulumi-lang-dotnet=\"`ProviderAudience`\" pulumi-lang-go=\"`providerAudience`\" pulumi-lang-python=\"`provider_audience`\" pulumi-lang-yaml=\"`providerAudience`\" pulumi-lang-java=\"`providerAudience`\" pulumi-lang-hcl=\"`provider_audience`\"\u003e`providerAudience`\u003c/span\u003e.\n"
                 },
                 "claimCondition": {
                     "type": "string",
-                    "description": "CEL expression evaluated against verified token claims. Must return a boolean. Defaults to \u003cspan pulumi-lang-nodejs=\"`true`\" pulumi-lang-dotnet=\"`True`\" pulumi-lang-go=\"`true`\" pulumi-lang-python=\"`true`\" pulumi-lang-yaml=\"`true`\" pulumi-lang-java=\"`true`\" pulumi-lang-hcl=\"`true`\"\u003e`true`\u003c/span\u003e. When selecting the integration with `X-Formal-OIDC-Integration-Id`, this condition must validate the provider-native audience and identity claims.\n"
+                    "description": "CEL expression evaluated against verified token claims. Must return a boolean. Defaults to \u003cspan pulumi-lang-nodejs=\"`true`\" pulumi-lang-dotnet=\"`True`\" pulumi-lang-go=\"`true`\" pulumi-lang-python=\"`true`\" pulumi-lang-yaml=\"`true`\" pulumi-lang-java=\"`true`\" pulumi-lang-hcl=\"`true`\"\u003e`true`\u003c/span\u003e. When selecting the integration with `X-Formal-OIDC-Integration-Id`, this condition must validate the provider's identity claims (e.g. the Modal workspace or Spacelift stack), since provider audiences can be shared across that provider's customers; it must also validate the audience when \u003cspan pulumi-lang-nodejs=\"`providerAudience`\" pulumi-lang-dotnet=\"`ProviderAudience`\" pulumi-lang-go=\"`providerAudience`\" pulumi-lang-python=\"`provider_audience`\" pulumi-lang-yaml=\"`providerAudience`\" pulumi-lang-java=\"`providerAudience`\" pulumi-lang-hcl=\"`provider_audience`\"\u003e`providerAudience`\u003c/span\u003e is unset.\n"
                 },
                 "createdAt": {
                     "type": "string",
@@ -4543,6 +4543,10 @@
                     "type": "string",
                     "description": "Friendly name for the OIDC integration. Must be unique within the organization.\n"
                 },
+                "providerAudience": {
+                    "type": "string",
+                    "description": "Audience that the provider's tokens carry when they select this integration with the `X-Formal-OIDC-Integration-Id` header, for providers that cannot set the audience to \u003cspan pulumi-lang-nodejs=\"`audience`\" pulumi-lang-dotnet=\"`Audience`\" pulumi-lang-go=\"`audience`\" pulumi-lang-python=\"`audience`\" pulumi-lang-yaml=\"`audience`\" pulumi-lang-java=\"`audience`\" pulumi-lang-hcl=\"`audience`\"\u003e`audience`\u003c/span\u003e (e.g. `oidc.modal.com`, or `\u003caccount\u003e.app.spacelift.io` for Spacelift). When set, Formal rejects header-selected tokens whose \u003cspan pulumi-lang-nodejs=\"`aud`\" pulumi-lang-dotnet=\"`Aud`\" pulumi-lang-go=\"`aud`\" pulumi-lang-python=\"`aud`\" pulumi-lang-yaml=\"`aud`\" pulumi-lang-java=\"`aud`\" pulumi-lang-hcl=\"`aud`\"\u003e`aud`\u003c/span\u003e does not match. Must not start with `oidc.formal.ai/`. When unset, Formal does not check the audience of header-selected tokens; a future release will require it for header selection. Removing it from the configuration clears it.\n"
+                },
                 "status": {
                     "type": "string",
                     "description": "Integration status. Accepted values are \u003cspan pulumi-lang-nodejs=\"`active`\" pulumi-lang-dotnet=\"`Active`\" pulumi-lang-go=\"`active`\" pulumi-lang-python=\"`active`\" pulumi-lang-yaml=\"`active`\" pulumi-lang-java=\"`active`\" pulumi-lang-hcl=\"`active`\"\u003e`active`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`draft`\" pulumi-lang-dotnet=\"`Draft`\" pulumi-lang-go=\"`draft`\" pulumi-lang-python=\"`draft`\" pulumi-lang-yaml=\"`draft`\" pulumi-lang-java=\"`draft`\" pulumi-lang-hcl=\"`draft`\"\u003e`draft`\u003c/span\u003e. Draft disables authentication.\n"
@@ -4563,7 +4567,7 @@
             "inputProperties": {
                 "claimCondition": {
                     "type": "string",
-                    "description": "CEL expression evaluated against verified token claims. Must return a boolean. Defaults to \u003cspan pulumi-lang-nodejs=\"`true`\" pulumi-lang-dotnet=\"`True`\" pulumi-lang-go=\"`true`\" pulumi-lang-python=\"`true`\" pulumi-lang-yaml=\"`true`\" pulumi-lang-java=\"`true`\" pulumi-lang-hcl=\"`true`\"\u003e`true`\u003c/span\u003e. When selecting the integration with `X-Formal-OIDC-Integration-Id`, this condition must validate the provider-native audience and identity claims.\n"
+                    "description": "CEL expression evaluated against verified token claims. Must return a boolean. Defaults to \u003cspan pulumi-lang-nodejs=\"`true`\" pulumi-lang-dotnet=\"`True`\" pulumi-lang-go=\"`true`\" pulumi-lang-python=\"`true`\" pulumi-lang-yaml=\"`true`\" pulumi-lang-java=\"`true`\" pulumi-lang-hcl=\"`true`\"\u003e`true`\u003c/span\u003e. When selecting the integration with `X-Formal-OIDC-Integration-Id`, this condition must validate the provider's identity claims (e.g. the Modal workspace or Spacelift stack), since provider audiences can be shared across that provider's customers; it must also validate the audience when \u003cspan pulumi-lang-nodejs=\"`providerAudience`\" pulumi-lang-dotnet=\"`ProviderAudience`\" pulumi-lang-go=\"`providerAudience`\" pulumi-lang-python=\"`provider_audience`\" pulumi-lang-yaml=\"`providerAudience`\" pulumi-lang-java=\"`providerAudience`\" pulumi-lang-hcl=\"`provider_audience`\"\u003e`providerAudience`\u003c/span\u003e is unset.\n"
                 },
                 "endUserEmailExpression": {
                     "type": "string",
@@ -4585,6 +4589,10 @@
                     "type": "string",
                     "description": "Friendly name for the OIDC integration. Must be unique within the organization.\n"
                 },
+                "providerAudience": {
+                    "type": "string",
+                    "description": "Audience that the provider's tokens carry when they select this integration with the `X-Formal-OIDC-Integration-Id` header, for providers that cannot set the audience to \u003cspan pulumi-lang-nodejs=\"`audience`\" pulumi-lang-dotnet=\"`Audience`\" pulumi-lang-go=\"`audience`\" pulumi-lang-python=\"`audience`\" pulumi-lang-yaml=\"`audience`\" pulumi-lang-java=\"`audience`\" pulumi-lang-hcl=\"`audience`\"\u003e`audience`\u003c/span\u003e (e.g. `oidc.modal.com`, or `\u003caccount\u003e.app.spacelift.io` for Spacelift). When set, Formal rejects header-selected tokens whose \u003cspan pulumi-lang-nodejs=\"`aud`\" pulumi-lang-dotnet=\"`Aud`\" pulumi-lang-go=\"`aud`\" pulumi-lang-python=\"`aud`\" pulumi-lang-yaml=\"`aud`\" pulumi-lang-java=\"`aud`\" pulumi-lang-hcl=\"`aud`\"\u003e`aud`\u003c/span\u003e does not match. Must not start with `oidc.formal.ai/`. When unset, Formal does not check the audience of header-selected tokens; a future release will require it for header selection. Removing it from the configuration clears it.\n"
+                },
                 "status": {
                     "type": "string",
                     "description": "Integration status. Accepted values are \u003cspan pulumi-lang-nodejs=\"`active`\" pulumi-lang-dotnet=\"`Active`\" pulumi-lang-go=\"`active`\" pulumi-lang-python=\"`active`\" pulumi-lang-yaml=\"`active`\" pulumi-lang-java=\"`active`\" pulumi-lang-hcl=\"`active`\"\u003e`active`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`draft`\" pulumi-lang-dotnet=\"`Draft`\" pulumi-lang-go=\"`draft`\" pulumi-lang-python=\"`draft`\" pulumi-lang-yaml=\"`draft`\" pulumi-lang-java=\"`draft`\" pulumi-lang-hcl=\"`draft`\"\u003e`draft`\u003c/span\u003e. Draft disables authentication.\n"
@@ -4599,11 +4607,11 @@
                 "properties": {
                     "audience": {
                         "type": "string",
-                        "description": "The Formal audience value that tokens may present: `oidc.formal.ai/{id}`. Providers that cannot set a custom audience (e.g. Spacelift) can instead send `X-Formal-OIDC-Integration-Id` with this resource's \u003cspan pulumi-lang-nodejs=\"`id`\" pulumi-lang-dotnet=\"`Id`\" pulumi-lang-go=\"`id`\" pulumi-lang-python=\"`id`\" pulumi-lang-yaml=\"`id`\" pulumi-lang-java=\"`id`\" pulumi-lang-hcl=\"`id`\"\u003e`id`\u003c/span\u003e.\n"
+                        "description": "The Formal audience value that tokens may present: `oidc.formal.ai/{id}`. Providers that cannot set a custom audience (e.g. Spacelift) can instead send `X-Formal-OIDC-Integration-Id` with this resource's \u003cspan pulumi-lang-nodejs=\"`id`\" pulumi-lang-dotnet=\"`Id`\" pulumi-lang-go=\"`id`\" pulumi-lang-python=\"`id`\" pulumi-lang-yaml=\"`id`\" pulumi-lang-java=\"`id`\" pulumi-lang-hcl=\"`id`\"\u003e`id`\u003c/span\u003e and set \u003cspan pulumi-lang-nodejs=\"`providerAudience`\" pulumi-lang-dotnet=\"`ProviderAudience`\" pulumi-lang-go=\"`providerAudience`\" pulumi-lang-python=\"`provider_audience`\" pulumi-lang-yaml=\"`providerAudience`\" pulumi-lang-java=\"`providerAudience`\" pulumi-lang-hcl=\"`provider_audience`\"\u003e`providerAudience`\u003c/span\u003e.\n"
                     },
                     "claimCondition": {
                         "type": "string",
-                        "description": "CEL expression evaluated against verified token claims. Must return a boolean. Defaults to \u003cspan pulumi-lang-nodejs=\"`true`\" pulumi-lang-dotnet=\"`True`\" pulumi-lang-go=\"`true`\" pulumi-lang-python=\"`true`\" pulumi-lang-yaml=\"`true`\" pulumi-lang-java=\"`true`\" pulumi-lang-hcl=\"`true`\"\u003e`true`\u003c/span\u003e. When selecting the integration with `X-Formal-OIDC-Integration-Id`, this condition must validate the provider-native audience and identity claims.\n"
+                        "description": "CEL expression evaluated against verified token claims. Must return a boolean. Defaults to \u003cspan pulumi-lang-nodejs=\"`true`\" pulumi-lang-dotnet=\"`True`\" pulumi-lang-go=\"`true`\" pulumi-lang-python=\"`true`\" pulumi-lang-yaml=\"`true`\" pulumi-lang-java=\"`true`\" pulumi-lang-hcl=\"`true`\"\u003e`true`\u003c/span\u003e. When selecting the integration with `X-Formal-OIDC-Integration-Id`, this condition must validate the provider's identity claims (e.g. the Modal workspace or Spacelift stack), since provider audiences can be shared across that provider's customers; it must also validate the audience when \u003cspan pulumi-lang-nodejs=\"`providerAudience`\" pulumi-lang-dotnet=\"`ProviderAudience`\" pulumi-lang-go=\"`providerAudience`\" pulumi-lang-python=\"`provider_audience`\" pulumi-lang-yaml=\"`providerAudience`\" pulumi-lang-java=\"`providerAudience`\" pulumi-lang-hcl=\"`provider_audience`\"\u003e`providerAudience`\u003c/span\u003e is unset.\n"
                     },
                     "createdAt": {
                         "type": "string",
@@ -4628,6 +4636,10 @@
                     "name": {
                         "type": "string",
                         "description": "Friendly name for the OIDC integration. Must be unique within the organization.\n"
+                    },
+                    "providerAudience": {
+                        "type": "string",
+                        "description": "Audience that the provider's tokens carry when they select this integration with the `X-Formal-OIDC-Integration-Id` header, for providers that cannot set the audience to \u003cspan pulumi-lang-nodejs=\"`audience`\" pulumi-lang-dotnet=\"`Audience`\" pulumi-lang-go=\"`audience`\" pulumi-lang-python=\"`audience`\" pulumi-lang-yaml=\"`audience`\" pulumi-lang-java=\"`audience`\" pulumi-lang-hcl=\"`audience`\"\u003e`audience`\u003c/span\u003e (e.g. `oidc.modal.com`, or `\u003caccount\u003e.app.spacelift.io` for Spacelift). When set, Formal rejects header-selected tokens whose \u003cspan pulumi-lang-nodejs=\"`aud`\" pulumi-lang-dotnet=\"`Aud`\" pulumi-lang-go=\"`aud`\" pulumi-lang-python=\"`aud`\" pulumi-lang-yaml=\"`aud`\" pulumi-lang-java=\"`aud`\" pulumi-lang-hcl=\"`aud`\"\u003e`aud`\u003c/span\u003e does not match. Must not start with `oidc.formal.ai/`. When unset, Formal does not check the audience of header-selected tokens; a future release will require it for header selection. Removing it from the configuration clears it.\n"
                     },
                     "status": {
                         "type": "string",
