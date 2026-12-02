@@ -47,11 +47,11 @@ export class IntegrationOidc extends pulumi.CustomResource {
     }
 
     /**
-     * The Formal audience value that tokens may present: `oidc.formal.ai/{id}`. Providers that cannot set a custom audience (e.g. Spacelift) can instead send `X-Formal-OIDC-Integration-Id` with this resource's `id`.
+     * The Formal audience value that tokens may present: `oidc.formal.ai/{id}`. Providers that cannot set a custom audience (e.g. Spacelift) can instead send `X-Formal-OIDC-Integration-Id` with this resource's `id` and set `providerAudience`.
      */
     declare public /*out*/ readonly audience: pulumi.Output<string>;
     /**
-     * CEL expression evaluated against verified token claims. Must return a boolean. Defaults to `true`. When selecting the integration with `X-Formal-OIDC-Integration-Id`, this condition must validate the provider-native audience and identity claims.
+     * CEL expression evaluated against verified token claims. Must return a boolean. Defaults to `true`. When selecting the integration with `X-Formal-OIDC-Integration-Id`, this condition must validate the provider's identity claims (e.g. the Modal workspace or Spacelift stack), since provider audiences can be shared across that provider's customers; it must also validate the audience when `providerAudience` is unset.
      */
     declare public readonly claimCondition: pulumi.Output<string | undefined>;
     /**
@@ -78,6 +78,10 @@ export class IntegrationOidc extends pulumi.CustomResource {
      * Friendly name for the OIDC integration. Must be unique within the organization.
      */
     declare public readonly name: pulumi.Output<string>;
+    /**
+     * Audience that the provider's tokens carry when they select this integration with the `X-Formal-OIDC-Integration-Id` header, for providers that cannot set the audience to `audience` (e.g. `oidc.modal.com`, or `<account>.app.spacelift.io` for Spacelift). When set, Formal rejects header-selected tokens whose `aud` does not match. Must not start with `oidc.formal.ai/`. When unset, Formal does not check the audience of header-selected tokens; a future release will require it for header selection. Removing it from the configuration clears it.
+     */
+    declare public readonly providerAudience: pulumi.Output<string | undefined>;
     /**
      * Integration status. Accepted values are `active` and `draft`. Draft disables authentication.
      */
@@ -108,6 +112,7 @@ export class IntegrationOidc extends pulumi.CustomResource {
             resourceInputs["jwksUri"] = state?.jwksUri;
             resourceInputs["machineUserId"] = state?.machineUserId;
             resourceInputs["name"] = state?.name;
+            resourceInputs["providerAudience"] = state?.providerAudience;
             resourceInputs["status"] = state?.status;
             resourceInputs["updatedAt"] = state?.updatedAt;
         } else {
@@ -124,6 +129,7 @@ export class IntegrationOidc extends pulumi.CustomResource {
             resourceInputs["jwksUri"] = args?.jwksUri;
             resourceInputs["machineUserId"] = args?.machineUserId;
             resourceInputs["name"] = args?.name;
+            resourceInputs["providerAudience"] = args?.providerAudience;
             resourceInputs["status"] = args?.status;
             resourceInputs["audience"] = undefined /*out*/;
             resourceInputs["createdAt"] = undefined /*out*/;
@@ -139,11 +145,11 @@ export class IntegrationOidc extends pulumi.CustomResource {
  */
 export interface IntegrationOidcState {
     /**
-     * The Formal audience value that tokens may present: `oidc.formal.ai/{id}`. Providers that cannot set a custom audience (e.g. Spacelift) can instead send `X-Formal-OIDC-Integration-Id` with this resource's `id`.
+     * The Formal audience value that tokens may present: `oidc.formal.ai/{id}`. Providers that cannot set a custom audience (e.g. Spacelift) can instead send `X-Formal-OIDC-Integration-Id` with this resource's `id` and set `providerAudience`.
      */
     audience?: pulumi.Input<string | undefined>;
     /**
-     * CEL expression evaluated against verified token claims. Must return a boolean. Defaults to `true`. When selecting the integration with `X-Formal-OIDC-Integration-Id`, this condition must validate the provider-native audience and identity claims.
+     * CEL expression evaluated against verified token claims. Must return a boolean. Defaults to `true`. When selecting the integration with `X-Formal-OIDC-Integration-Id`, this condition must validate the provider's identity claims (e.g. the Modal workspace or Spacelift stack), since provider audiences can be shared across that provider's customers; it must also validate the audience when `providerAudience` is unset.
      */
     claimCondition?: pulumi.Input<string | undefined>;
     /**
@@ -171,6 +177,10 @@ export interface IntegrationOidcState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
+     * Audience that the provider's tokens carry when they select this integration with the `X-Formal-OIDC-Integration-Id` header, for providers that cannot set the audience to `audience` (e.g. `oidc.modal.com`, or `<account>.app.spacelift.io` for Spacelift). When set, Formal rejects header-selected tokens whose `aud` does not match. Must not start with `oidc.formal.ai/`. When unset, Formal does not check the audience of header-selected tokens; a future release will require it for header selection. Removing it from the configuration clears it.
+     */
+    providerAudience?: pulumi.Input<string | undefined>;
+    /**
      * Integration status. Accepted values are `active` and `draft`. Draft disables authentication.
      */
     status?: pulumi.Input<string | undefined>;
@@ -185,7 +195,7 @@ export interface IntegrationOidcState {
  */
 export interface IntegrationOidcArgs {
     /**
-     * CEL expression evaluated against verified token claims. Must return a boolean. Defaults to `true`. When selecting the integration with `X-Formal-OIDC-Integration-Id`, this condition must validate the provider-native audience and identity claims.
+     * CEL expression evaluated against verified token claims. Must return a boolean. Defaults to `true`. When selecting the integration with `X-Formal-OIDC-Integration-Id`, this condition must validate the provider's identity claims (e.g. the Modal workspace or Spacelift stack), since provider audiences can be shared across that provider's customers; it must also validate the audience when `providerAudience` is unset.
      */
     claimCondition?: pulumi.Input<string | undefined>;
     /**
@@ -208,6 +218,10 @@ export interface IntegrationOidcArgs {
      * Friendly name for the OIDC integration. Must be unique within the organization.
      */
     name?: pulumi.Input<string | undefined>;
+    /**
+     * Audience that the provider's tokens carry when they select this integration with the `X-Formal-OIDC-Integration-Id` header, for providers that cannot set the audience to `audience` (e.g. `oidc.modal.com`, or `<account>.app.spacelift.io` for Spacelift). When set, Formal rejects header-selected tokens whose `aud` does not match. Must not start with `oidc.formal.ai/`. When unset, Formal does not check the audience of header-selected tokens; a future release will require it for header selection. Removing it from the configuration clears it.
+     */
+    providerAudience?: pulumi.Input<string | undefined>;
     /**
      * Integration status. Accepted values are `active` and `draft`. Draft disables authentication.
      */

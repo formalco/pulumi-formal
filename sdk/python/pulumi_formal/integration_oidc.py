@@ -25,16 +25,18 @@ class IntegrationOidcArgs:
                  end_user_email_expression: pulumi.Input[Optional[_builtins.str]] = None,
                  jwks_uri: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 provider_audience: pulumi.Input[Optional[_builtins.str]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a IntegrationOidc resource.
 
         :param pulumi.Input[_builtins.str] issuer: OIDC issuer URL. Must be absolute HTTPS (path preserved). In local `ENV=dev`, the configured fake OIDC provider origin may use HTTP.
         :param pulumi.Input[_builtins.str] machine_user_id: ID of the Formal machine user that authenticated OIDC tokens map to.
-        :param pulumi.Input[_builtins.str] claim_condition: CEL expression evaluated against verified token claims. Must return a boolean. Defaults to `true`. When selecting the integration with `X-Formal-OIDC-Integration-Id`, this condition must validate the provider-native audience and identity claims.
+        :param pulumi.Input[_builtins.str] claim_condition: CEL expression evaluated against verified token claims. Must return a boolean. Defaults to `true`. When selecting the integration with `X-Formal-OIDC-Integration-Id`, this condition must validate the provider's identity claims (e.g. the Modal workspace or Spacelift stack), since provider audiences can be shared across that provider's customers; it must also validate the audience when `provider_audience` is unset.
         :param pulumi.Input[_builtins.str] end_user_email_expression: Optional CEL expression over verified token claims that must evaluate to a string email. When set, federation mint resolves a Formal human by case-insensitive email. Leave unset for machine-only trusts. Examples: `claims.owner_email` (Cursor); `claims.sub.split('/').last()` (AWSReservedSSO session name when the session name is an email).
         :param pulumi.Input[_builtins.str] jwks_uri: Optional JWKS URI. When unset, Formal uses OIDC Discovery from the issuer. Must be absolute HTTPS when set.
         :param pulumi.Input[_builtins.str] name: Friendly name for the OIDC integration. Must be unique within the organization.
+        :param pulumi.Input[_builtins.str] provider_audience: Audience that the provider's tokens carry when they select this integration with the `X-Formal-OIDC-Integration-Id` header, for providers that cannot set the audience to `audience` (e.g. `oidc.modal.com`, or `<account>.app.spacelift.io` for Spacelift). When set, Formal rejects header-selected tokens whose `aud` does not match. Must not start with `oidc.formal.ai/`. When unset, Formal does not check the audience of header-selected tokens; a future release will require it for header selection. Removing it from the configuration clears it.
         :param pulumi.Input[_builtins.str] status: Integration status. Accepted values are `active` and `draft`. Draft disables authentication.
         """
         pulumi.set(__self__, "issuer", issuer)
@@ -47,6 +49,8 @@ class IntegrationOidcArgs:
             pulumi.set(__self__, "jwks_uri", jwks_uri)
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if provider_audience is not None:
+            pulumi.set(__self__, "provider_audience", provider_audience)
         if status is not None:
             pulumi.set(__self__, "status", status)
 
@@ -78,7 +82,7 @@ class IntegrationOidcArgs:
     @pulumi.getter(name="claimCondition")
     def claim_condition(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        CEL expression evaluated against verified token claims. Must return a boolean. Defaults to `true`. When selecting the integration with `X-Formal-OIDC-Integration-Id`, this condition must validate the provider-native audience and identity claims.
+        CEL expression evaluated against verified token claims. Must return a boolean. Defaults to `true`. When selecting the integration with `X-Formal-OIDC-Integration-Id`, this condition must validate the provider's identity claims (e.g. the Modal workspace or Spacelift stack), since provider audiences can be shared across that provider's customers; it must also validate the audience when `provider_audience` is unset.
         """
         return pulumi.get(self, "claim_condition")
 
@@ -123,6 +127,18 @@ class IntegrationOidcArgs:
         pulumi.set(self, "name", value)
 
     @_builtins.property
+    @pulumi.getter(name="providerAudience")
+    def provider_audience(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Audience that the provider's tokens carry when they select this integration with the `X-Formal-OIDC-Integration-Id` header, for providers that cannot set the audience to `audience` (e.g. `oidc.modal.com`, or `<account>.app.spacelift.io` for Spacelift). When set, Formal rejects header-selected tokens whose `aud` does not match. Must not start with `oidc.formal.ai/`. When unset, Formal does not check the audience of header-selected tokens; a future release will require it for header selection. Removing it from the configuration clears it.
+        """
+        return pulumi.get(self, "provider_audience")
+
+    @provider_audience.setter
+    def provider_audience(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "provider_audience", value)
+
+    @_builtins.property
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -146,19 +162,21 @@ class _IntegrationOidcState:
                  jwks_uri: pulumi.Input[Optional[_builtins.str]] = None,
                  machine_user_id: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 provider_audience: pulumi.Input[Optional[_builtins.str]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
                  updated_at: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering IntegrationOidc resources.
 
-        :param pulumi.Input[_builtins.str] audience: The Formal audience value that tokens may present: `oidc.formal.ai/{id}`. Providers that cannot set a custom audience (e.g. Spacelift) can instead send `X-Formal-OIDC-Integration-Id` with this resource's `id`.
-        :param pulumi.Input[_builtins.str] claim_condition: CEL expression evaluated against verified token claims. Must return a boolean. Defaults to `true`. When selecting the integration with `X-Formal-OIDC-Integration-Id`, this condition must validate the provider-native audience and identity claims.
+        :param pulumi.Input[_builtins.str] audience: The Formal audience value that tokens may present: `oidc.formal.ai/{id}`. Providers that cannot set a custom audience (e.g. Spacelift) can instead send `X-Formal-OIDC-Integration-Id` with this resource's `id` and set `provider_audience`.
+        :param pulumi.Input[_builtins.str] claim_condition: CEL expression evaluated against verified token claims. Must return a boolean. Defaults to `true`. When selecting the integration with `X-Formal-OIDC-Integration-Id`, this condition must validate the provider's identity claims (e.g. the Modal workspace or Spacelift stack), since provider audiences can be shared across that provider's customers; it must also validate the audience when `provider_audience` is unset.
         :param pulumi.Input[_builtins.str] created_at: When the integration was created.
         :param pulumi.Input[_builtins.str] end_user_email_expression: Optional CEL expression over verified token claims that must evaluate to a string email. When set, federation mint resolves a Formal human by case-insensitive email. Leave unset for machine-only trusts. Examples: `claims.owner_email` (Cursor); `claims.sub.split('/').last()` (AWSReservedSSO session name when the session name is an email).
         :param pulumi.Input[_builtins.str] issuer: OIDC issuer URL. Must be absolute HTTPS (path preserved). In local `ENV=dev`, the configured fake OIDC provider origin may use HTTP.
         :param pulumi.Input[_builtins.str] jwks_uri: Optional JWKS URI. When unset, Formal uses OIDC Discovery from the issuer. Must be absolute HTTPS when set.
         :param pulumi.Input[_builtins.str] machine_user_id: ID of the Formal machine user that authenticated OIDC tokens map to.
         :param pulumi.Input[_builtins.str] name: Friendly name for the OIDC integration. Must be unique within the organization.
+        :param pulumi.Input[_builtins.str] provider_audience: Audience that the provider's tokens carry when they select this integration with the `X-Formal-OIDC-Integration-Id` header, for providers that cannot set the audience to `audience` (e.g. `oidc.modal.com`, or `<account>.app.spacelift.io` for Spacelift). When set, Formal rejects header-selected tokens whose `aud` does not match. Must not start with `oidc.formal.ai/`. When unset, Formal does not check the audience of header-selected tokens; a future release will require it for header selection. Removing it from the configuration clears it.
         :param pulumi.Input[_builtins.str] status: Integration status. Accepted values are `active` and `draft`. Draft disables authentication.
         :param pulumi.Input[_builtins.str] updated_at: When the integration was last updated.
         """
@@ -178,6 +196,8 @@ class _IntegrationOidcState:
             pulumi.set(__self__, "machine_user_id", machine_user_id)
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if provider_audience is not None:
+            pulumi.set(__self__, "provider_audience", provider_audience)
         if status is not None:
             pulumi.set(__self__, "status", status)
         if updated_at is not None:
@@ -187,7 +207,7 @@ class _IntegrationOidcState:
     @pulumi.getter
     def audience(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Formal audience value that tokens may present: `oidc.formal.ai/{id}`. Providers that cannot set a custom audience (e.g. Spacelift) can instead send `X-Formal-OIDC-Integration-Id` with this resource's `id`.
+        The Formal audience value that tokens may present: `oidc.formal.ai/{id}`. Providers that cannot set a custom audience (e.g. Spacelift) can instead send `X-Formal-OIDC-Integration-Id` with this resource's `id` and set `provider_audience`.
         """
         return pulumi.get(self, "audience")
 
@@ -199,7 +219,7 @@ class _IntegrationOidcState:
     @pulumi.getter(name="claimCondition")
     def claim_condition(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        CEL expression evaluated against verified token claims. Must return a boolean. Defaults to `true`. When selecting the integration with `X-Formal-OIDC-Integration-Id`, this condition must validate the provider-native audience and identity claims.
+        CEL expression evaluated against verified token claims. Must return a boolean. Defaults to `true`. When selecting the integration with `X-Formal-OIDC-Integration-Id`, this condition must validate the provider's identity claims (e.g. the Modal workspace or Spacelift stack), since provider audiences can be shared across that provider's customers; it must also validate the audience when `provider_audience` is unset.
         """
         return pulumi.get(self, "claim_condition")
 
@@ -280,6 +300,18 @@ class _IntegrationOidcState:
         pulumi.set(self, "name", value)
 
     @_builtins.property
+    @pulumi.getter(name="providerAudience")
+    def provider_audience(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Audience that the provider's tokens carry when they select this integration with the `X-Formal-OIDC-Integration-Id` header, for providers that cannot set the audience to `audience` (e.g. `oidc.modal.com`, or `<account>.app.spacelift.io` for Spacelift). When set, Formal rejects header-selected tokens whose `aud` does not match. Must not start with `oidc.formal.ai/`. When unset, Formal does not check the audience of header-selected tokens; a future release will require it for header selection. Removing it from the configuration clears it.
+        """
+        return pulumi.get(self, "provider_audience")
+
+    @provider_audience.setter
+    def provider_audience(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "provider_audience", value)
+
+    @_builtins.property
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -316,6 +348,7 @@ class IntegrationOidc(pulumi.CustomResource):
                  jwks_uri: pulumi.Input[Optional[_builtins.str]] = None,
                  machine_user_id: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 provider_audience: pulumi.Input[Optional[_builtins.str]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
@@ -324,12 +357,13 @@ class IntegrationOidc(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] claim_condition: CEL expression evaluated against verified token claims. Must return a boolean. Defaults to `true`. When selecting the integration with `X-Formal-OIDC-Integration-Id`, this condition must validate the provider-native audience and identity claims.
+        :param pulumi.Input[_builtins.str] claim_condition: CEL expression evaluated against verified token claims. Must return a boolean. Defaults to `true`. When selecting the integration with `X-Formal-OIDC-Integration-Id`, this condition must validate the provider's identity claims (e.g. the Modal workspace or Spacelift stack), since provider audiences can be shared across that provider's customers; it must also validate the audience when `provider_audience` is unset.
         :param pulumi.Input[_builtins.str] end_user_email_expression: Optional CEL expression over verified token claims that must evaluate to a string email. When set, federation mint resolves a Formal human by case-insensitive email. Leave unset for machine-only trusts. Examples: `claims.owner_email` (Cursor); `claims.sub.split('/').last()` (AWSReservedSSO session name when the session name is an email).
         :param pulumi.Input[_builtins.str] issuer: OIDC issuer URL. Must be absolute HTTPS (path preserved). In local `ENV=dev`, the configured fake OIDC provider origin may use HTTP.
         :param pulumi.Input[_builtins.str] jwks_uri: Optional JWKS URI. When unset, Formal uses OIDC Discovery from the issuer. Must be absolute HTTPS when set.
         :param pulumi.Input[_builtins.str] machine_user_id: ID of the Formal machine user that authenticated OIDC tokens map to.
         :param pulumi.Input[_builtins.str] name: Friendly name for the OIDC integration. Must be unique within the organization.
+        :param pulumi.Input[_builtins.str] provider_audience: Audience that the provider's tokens carry when they select this integration with the `X-Formal-OIDC-Integration-Id` header, for providers that cannot set the audience to `audience` (e.g. `oidc.modal.com`, or `<account>.app.spacelift.io` for Spacelift). When set, Formal rejects header-selected tokens whose `aud` does not match. Must not start with `oidc.formal.ai/`. When unset, Formal does not check the audience of header-selected tokens; a future release will require it for header selection. Removing it from the configuration clears it.
         :param pulumi.Input[_builtins.str] status: Integration status. Accepted values are `active` and `draft`. Draft disables authentication.
         """
         ...
@@ -363,6 +397,7 @@ class IntegrationOidc(pulumi.CustomResource):
                  jwks_uri: pulumi.Input[Optional[_builtins.str]] = None,
                  machine_user_id: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 provider_audience: pulumi.Input[Optional[_builtins.str]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -383,6 +418,7 @@ class IntegrationOidc(pulumi.CustomResource):
                 raise TypeError("Missing required property 'machine_user_id'")
             __props__.__dict__["machine_user_id"] = machine_user_id
             __props__.__dict__["name"] = name
+            __props__.__dict__["provider_audience"] = provider_audience
             __props__.__dict__["status"] = status
             __props__.__dict__["audience"] = None
             __props__.__dict__["created_at"] = None
@@ -405,6 +441,7 @@ class IntegrationOidc(pulumi.CustomResource):
             jwks_uri: pulumi.Input[Optional[_builtins.str]] = None,
             machine_user_id: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
+            provider_audience: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None) -> 'IntegrationOidc':
         """
@@ -414,14 +451,15 @@ class IntegrationOidc(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] audience: The Formal audience value that tokens may present: `oidc.formal.ai/{id}`. Providers that cannot set a custom audience (e.g. Spacelift) can instead send `X-Formal-OIDC-Integration-Id` with this resource's `id`.
-        :param pulumi.Input[_builtins.str] claim_condition: CEL expression evaluated against verified token claims. Must return a boolean. Defaults to `true`. When selecting the integration with `X-Formal-OIDC-Integration-Id`, this condition must validate the provider-native audience and identity claims.
+        :param pulumi.Input[_builtins.str] audience: The Formal audience value that tokens may present: `oidc.formal.ai/{id}`. Providers that cannot set a custom audience (e.g. Spacelift) can instead send `X-Formal-OIDC-Integration-Id` with this resource's `id` and set `provider_audience`.
+        :param pulumi.Input[_builtins.str] claim_condition: CEL expression evaluated against verified token claims. Must return a boolean. Defaults to `true`. When selecting the integration with `X-Formal-OIDC-Integration-Id`, this condition must validate the provider's identity claims (e.g. the Modal workspace or Spacelift stack), since provider audiences can be shared across that provider's customers; it must also validate the audience when `provider_audience` is unset.
         :param pulumi.Input[_builtins.str] created_at: When the integration was created.
         :param pulumi.Input[_builtins.str] end_user_email_expression: Optional CEL expression over verified token claims that must evaluate to a string email. When set, federation mint resolves a Formal human by case-insensitive email. Leave unset for machine-only trusts. Examples: `claims.owner_email` (Cursor); `claims.sub.split('/').last()` (AWSReservedSSO session name when the session name is an email).
         :param pulumi.Input[_builtins.str] issuer: OIDC issuer URL. Must be absolute HTTPS (path preserved). In local `ENV=dev`, the configured fake OIDC provider origin may use HTTP.
         :param pulumi.Input[_builtins.str] jwks_uri: Optional JWKS URI. When unset, Formal uses OIDC Discovery from the issuer. Must be absolute HTTPS when set.
         :param pulumi.Input[_builtins.str] machine_user_id: ID of the Formal machine user that authenticated OIDC tokens map to.
         :param pulumi.Input[_builtins.str] name: Friendly name for the OIDC integration. Must be unique within the organization.
+        :param pulumi.Input[_builtins.str] provider_audience: Audience that the provider's tokens carry when they select this integration with the `X-Formal-OIDC-Integration-Id` header, for providers that cannot set the audience to `audience` (e.g. `oidc.modal.com`, or `<account>.app.spacelift.io` for Spacelift). When set, Formal rejects header-selected tokens whose `aud` does not match. Must not start with `oidc.formal.ai/`. When unset, Formal does not check the audience of header-selected tokens; a future release will require it for header selection. Removing it from the configuration clears it.
         :param pulumi.Input[_builtins.str] status: Integration status. Accepted values are `active` and `draft`. Draft disables authentication.
         :param pulumi.Input[_builtins.str] updated_at: When the integration was last updated.
         """
@@ -437,6 +475,7 @@ class IntegrationOidc(pulumi.CustomResource):
         __props__.__dict__["jwks_uri"] = jwks_uri
         __props__.__dict__["machine_user_id"] = machine_user_id
         __props__.__dict__["name"] = name
+        __props__.__dict__["provider_audience"] = provider_audience
         __props__.__dict__["status"] = status
         __props__.__dict__["updated_at"] = updated_at
         return IntegrationOidc(resource_name, opts=opts, __props__=__props__)
@@ -452,6 +491,7 @@ class IntegrationOidc(pulumi.CustomResource):
             jwks_uri: pulumi.Input[Optional[_builtins.str]] = None,
             machine_user_id: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
+            provider_audience: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
@@ -463,6 +503,7 @@ class IntegrationOidc(pulumi.CustomResource):
         __props__["jwksUri"] = jwks_uri
         __props__["machineUserId"] = machine_user_id
         __props__["name"] = name
+        __props__["providerAudience"] = provider_audience
         __props__["status"] = status
         __props__["updatedAt"] = updated_at
         return pulumi.runtime.exists_resource(None, 'formal:index/integrationOidc:IntegrationOidc', id, __props__, opts or pulumi.ResourceOptions())
@@ -471,7 +512,7 @@ class IntegrationOidc(pulumi.CustomResource):
     @pulumi.getter
     def audience(self) -> pulumi.Output[_builtins.str]:
         """
-        The Formal audience value that tokens may present: `oidc.formal.ai/{id}`. Providers that cannot set a custom audience (e.g. Spacelift) can instead send `X-Formal-OIDC-Integration-Id` with this resource's `id`.
+        The Formal audience value that tokens may present: `oidc.formal.ai/{id}`. Providers that cannot set a custom audience (e.g. Spacelift) can instead send `X-Formal-OIDC-Integration-Id` with this resource's `id` and set `provider_audience`.
         """
         return pulumi.get(self, "audience")
 
@@ -479,7 +520,7 @@ class IntegrationOidc(pulumi.CustomResource):
     @pulumi.getter(name="claimCondition")
     def claim_condition(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        CEL expression evaluated against verified token claims. Must return a boolean. Defaults to `true`. When selecting the integration with `X-Formal-OIDC-Integration-Id`, this condition must validate the provider-native audience and identity claims.
+        CEL expression evaluated against verified token claims. Must return a boolean. Defaults to `true`. When selecting the integration with `X-Formal-OIDC-Integration-Id`, this condition must validate the provider's identity claims (e.g. the Modal workspace or Spacelift stack), since provider audiences can be shared across that provider's customers; it must also validate the audience when `provider_audience` is unset.
         """
         return pulumi.get(self, "claim_condition")
 
@@ -530,6 +571,14 @@ class IntegrationOidc(pulumi.CustomResource):
         Friendly name for the OIDC integration. Must be unique within the organization.
         """
         return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="providerAudience")
+    def provider_audience(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        Audience that the provider's tokens carry when they select this integration with the `X-Formal-OIDC-Integration-Id` header, for providers that cannot set the audience to `audience` (e.g. `oidc.modal.com`, or `<account>.app.spacelift.io` for Spacelift). When set, Formal rejects header-selected tokens whose `aud` does not match. Must not start with `oidc.formal.ai/`. When unset, Formal does not check the audience of header-selected tokens; a future release will require it for header selection. Removing it from the configuration clears it.
+        """
+        return pulumi.get(self, "provider_audience")
 
     @_builtins.property
     @pulumi.getter
