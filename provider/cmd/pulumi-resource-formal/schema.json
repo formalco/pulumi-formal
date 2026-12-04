@@ -763,7 +763,7 @@
                 },
                 "policyEvalInputRetention": {
                     "type": "string",
-                    "description": "Duration to retain policy evaluation inputs for requests. Valid values: 1d, 2d, 3d, 7d, 14d, 21d, 30d.\n"
+                    "description": "Duration to retain policy evaluation inputs for requests. A whole number of days from 0d (disabled) to 30d, e.g. 7d.\n"
                 },
                 "sql": {
                     "$ref": "#/types/formal:index/LogConfigurationRequestSql:LogConfigurationRequestSql",
@@ -809,7 +809,7 @@
                 },
                 "policyEvalInputRetention": {
                     "type": "string",
-                    "description": "Duration to retain policy evaluation inputs for responses. Valid values: 1d, 2d, 3d, 7d, 14d, 21d, 30d.\n"
+                    "description": "Duration to retain policy evaluation inputs for responses. A whole number of days from 0d (disabled) to 30d, e.g. 7d.\n"
                 }
             },
             "type": "object"
@@ -842,7 +842,7 @@
             "properties": {
                 "policyEvalInputRetention": {
                     "type": "string",
-                    "description": "Duration to retain policy evaluation inputs for sessions. Valid values: 1d, 2d, 3d, 7d, 14d, 21d, 30d.\n"
+                    "description": "Duration to retain policy evaluation inputs for sessions. A whole number of days from 0d (disabled) to 30d, e.g. 7d.\n"
                 }
             },
             "type": "object"
@@ -6204,6 +6204,14 @@
                     "description": "Environment for the Resource, options: DEV, TEST, QA, UAT, EI, PRE, STG, NON_PROD, PROD, CORP.\n",
                     "deprecationMessage": "This field is deprecated and will be removed in a future release."
                 },
+                "forwardClientIpHeaders": {
+                    "type": "boolean",
+                    "description": "Whether the Connector sends the client's IP address to the Resource in the X-Forwarded-For and X-Real-IP headers.\n"
+                },
+                "forwardUsernameHeader": {
+                    "type": "boolean",
+                    "description": "Whether the Connector sends the user's identity to the Resource: their username, usually their email address, in the X-Formal-User-Username header, and the email of the end user a machine user acts for in the X-Formal-End-User-Identity header.\n"
+                },
                 "hostname": {
                     "type": "string",
                     "description": "Hostname of the Resource.\n"
@@ -6271,6 +6279,14 @@
                     "description": "Environment for the Resource, options: DEV, TEST, QA, UAT, EI, PRE, STG, NON_PROD, PROD, CORP.\n",
                     "deprecationMessage": "This field is deprecated and will be removed in a future release."
                 },
+                "forwardClientIpHeaders": {
+                    "type": "boolean",
+                    "description": "Whether the Connector sends the client's IP address to the Resource in the X-Forwarded-For and X-Real-IP headers.\n"
+                },
+                "forwardUsernameHeader": {
+                    "type": "boolean",
+                    "description": "Whether the Connector sends the user's identity to the Resource: their username, usually their email address, in the X-Formal-User-Username header, and the email of the end user a machine user acts for in the X-Formal-End-User-Identity header.\n"
+                },
                 "hostname": {
                     "type": "string",
                     "description": "Hostname of the Resource.\n"
@@ -6335,6 +6351,14 @@
                         "type": "string",
                         "description": "Environment for the Resource, options: DEV, TEST, QA, UAT, EI, PRE, STG, NON_PROD, PROD, CORP.\n",
                         "deprecationMessage": "This field is deprecated and will be removed in a future release."
+                    },
+                    "forwardClientIpHeaders": {
+                        "type": "boolean",
+                        "description": "Whether the Connector sends the client's IP address to the Resource in the X-Forwarded-For and X-Real-IP headers.\n"
+                    },
+                    "forwardUsernameHeader": {
+                        "type": "boolean",
+                        "description": "Whether the Connector sends the user's identity to the Resource: their username, usually their email address, in the X-Formal-User-Username header, and the email of the end user a machine user acts for in the X-Formal-End-User-Identity header.\n"
                     },
                     "hostname": {
                         "type": "string",
