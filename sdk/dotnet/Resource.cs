@@ -35,6 +35,18 @@ namespace Formal.Pulumi
         public Output<string> Environment { get; private set; } = null!;
 
         /// <summary>
+        /// Whether the Connector sends the client's IP address to the Resource in the X-Forwarded-For and X-Real-IP headers.
+        /// </summary>
+        [Output("forwardClientIpHeaders")]
+        public Output<bool?> ForwardClientIpHeaders { get; private set; } = null!;
+
+        /// <summary>
+        /// Whether the Connector sends the user's identity to the Resource: their username, usually their email address, in the X-Formal-User-Username header, and the email of the end user a machine user acts for in the X-Formal-End-User-Identity header.
+        /// </summary>
+        [Output("forwardUsernameHeader")]
+        public Output<bool?> ForwardUsernameHeader { get; private set; } = null!;
+
+        /// <summary>
         /// Hostname of the Resource.
         /// </summary>
         [Output("hostname")]
@@ -160,6 +172,18 @@ namespace Formal.Pulumi
         public Input<string>? Environment { get; set; }
 
         /// <summary>
+        /// Whether the Connector sends the client's IP address to the Resource in the X-Forwarded-For and X-Real-IP headers.
+        /// </summary>
+        [Input("forwardClientIpHeaders")]
+        public Input<bool>? ForwardClientIpHeaders { get; set; }
+
+        /// <summary>
+        /// Whether the Connector sends the user's identity to the Resource: their username, usually their email address, in the X-Formal-User-Username header, and the email of the end user a machine user acts for in the X-Formal-End-User-Identity header.
+        /// </summary>
+        [Input("forwardUsernameHeader")]
+        public Input<bool>? ForwardUsernameHeader { get; set; }
+
+        /// <summary>
         /// Hostname of the Resource.
         /// </summary>
         [Input("hostname", required: true)]
@@ -250,6 +274,18 @@ namespace Formal.Pulumi
         /// </summary>
         [Input("environment")]
         public Input<string>? Environment { get; set; }
+
+        /// <summary>
+        /// Whether the Connector sends the client's IP address to the Resource in the X-Forwarded-For and X-Real-IP headers.
+        /// </summary>
+        [Input("forwardClientIpHeaders")]
+        public Input<bool>? ForwardClientIpHeaders { get; set; }
+
+        /// <summary>
+        /// Whether the Connector sends the user's identity to the Resource: their username, usually their email address, in the X-Formal-User-Username header, and the email of the end user a machine user acts for in the X-Formal-End-User-Identity header.
+        /// </summary>
+        [Input("forwardUsernameHeader")]
+        public Input<bool>? ForwardUsernameHeader { get; set; }
 
         /// <summary>
         /// Hostname of the Resource.

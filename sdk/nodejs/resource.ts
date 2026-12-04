@@ -61,6 +61,14 @@ export class Resource extends pulumi.CustomResource {
      */
     declare public readonly environment: pulumi.Output<string>;
     /**
+     * Whether the Connector sends the client's IP address to the Resource in the X-Forwarded-For and X-Real-IP headers.
+     */
+    declare public readonly forwardClientIpHeaders: pulumi.Output<boolean | undefined>;
+    /**
+     * Whether the Connector sends the user's identity to the Resource: their username, usually their email address, in the X-Formal-User-Username header, and the email of the end user a machine user acts for in the X-Formal-End-User-Identity header.
+     */
+    declare public readonly forwardUsernameHeader: pulumi.Output<boolean | undefined>;
+    /**
      * Hostname of the Resource.
      */
     declare public readonly hostname: pulumi.Output<string>;
@@ -117,6 +125,8 @@ export class Resource extends pulumi.CustomResource {
             resourceInputs["aliases"] = state?.aliases;
             resourceInputs["createdAt"] = state?.createdAt;
             resourceInputs["environment"] = state?.environment;
+            resourceInputs["forwardClientIpHeaders"] = state?.forwardClientIpHeaders;
+            resourceInputs["forwardUsernameHeader"] = state?.forwardUsernameHeader;
             resourceInputs["hostname"] = state?.hostname;
             resourceInputs["name"] = state?.name;
             resourceInputs["nativeUserSelectionCel"] = state?.nativeUserSelectionCel;
@@ -140,6 +150,8 @@ export class Resource extends pulumi.CustomResource {
             }
             resourceInputs["aliases"] = args?.aliases;
             resourceInputs["environment"] = args?.environment;
+            resourceInputs["forwardClientIpHeaders"] = args?.forwardClientIpHeaders;
+            resourceInputs["forwardUsernameHeader"] = args?.forwardUsernameHeader;
             resourceInputs["hostname"] = args?.hostname;
             resourceInputs["name"] = args?.name;
             resourceInputs["nativeUsersV3Enabled"] = args?.nativeUsersV3Enabled;
@@ -175,6 +187,14 @@ export interface ResourceState {
      * @deprecated This field is deprecated and will be removed in a future release.
      */
     environment?: pulumi.Input<string | undefined>;
+    /**
+     * Whether the Connector sends the client's IP address to the Resource in the X-Forwarded-For and X-Real-IP headers.
+     */
+    forwardClientIpHeaders?: pulumi.Input<boolean | undefined>;
+    /**
+     * Whether the Connector sends the user's identity to the Resource: their username, usually their email address, in the X-Formal-User-Username header, and the email of the end user a machine user acts for in the X-Formal-End-User-Identity header.
+     */
+    forwardUsernameHeader?: pulumi.Input<boolean | undefined>;
     /**
      * Hostname of the Resource.
      */
@@ -231,6 +251,14 @@ export interface ResourceArgs {
      * @deprecated This field is deprecated and will be removed in a future release.
      */
     environment?: pulumi.Input<string | undefined>;
+    /**
+     * Whether the Connector sends the client's IP address to the Resource in the X-Forwarded-For and X-Real-IP headers.
+     */
+    forwardClientIpHeaders?: pulumi.Input<boolean | undefined>;
+    /**
+     * Whether the Connector sends the user's identity to the Resource: their username, usually their email address, in the X-Formal-User-Username header, and the email of the end user a machine user acts for in the X-Formal-End-User-Identity header.
+     */
+    forwardUsernameHeader?: pulumi.Input<boolean | undefined>;
     /**
      * Hostname of the Resource.
      */

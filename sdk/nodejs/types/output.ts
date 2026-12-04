@@ -526,7 +526,7 @@ export interface LogConfigurationRequest {
      */
     maxPayloadSize?: number;
     /**
-     * Duration to retain policy evaluation inputs for requests. Valid values: 1d, 2d, 3d, 7d, 14d, 21d, 30d.
+     * Duration to retain policy evaluation inputs for requests. A whole number of days from 0d (disabled) to 30d, e.g. 7d.
      */
     policyEvalInputRetention?: string;
     /**
@@ -566,7 +566,7 @@ export interface LogConfigurationResponse {
      */
     maxPayloadSize?: number;
     /**
-     * Duration to retain policy evaluation inputs for responses. Valid values: 1d, 2d, 3d, 7d, 14d, 21d, 30d.
+     * Duration to retain policy evaluation inputs for responses. A whole number of days from 0d (disabled) to 30d, e.g. 7d.
      */
     policyEvalInputRetention?: string;
 }
@@ -592,7 +592,7 @@ export interface LogConfigurationScope {
 
 export interface LogConfigurationSession {
     /**
-     * Duration to retain policy evaluation inputs for sessions. Valid values: 1d, 2d, 3d, 7d, 14d, 21d, 30d.
+     * Duration to retain policy evaluation inputs for sessions. A whole number of days from 0d (disabled) to 30d, e.g. 7d.
      */
     policyEvalInputRetention?: string;
 }

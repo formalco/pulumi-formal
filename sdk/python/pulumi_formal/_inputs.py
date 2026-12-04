@@ -2274,7 +2274,7 @@ class LogConfigurationRequestArgsDict(TypedDict):
     """
     policy_eval_input_retention: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Duration to retain policy evaluation inputs for requests. Valid values: 1d, 2d, 3d, 7d, 14d, 21d, 30d.
+    Duration to retain policy evaluation inputs for requests. A whole number of days from 0d (disabled) to 30d, e.g. 7d.
     """
     sql: NotRequired[pulumi.Input[Optional['LogConfigurationRequestSqlArgsDict']]]
     """
@@ -2291,7 +2291,7 @@ class LogConfigurationRequestArgs:
         """
         :param pulumi.Input[_builtins.bool] encrypt: Whether to encrypt request payloads.
         :param pulumi.Input[_builtins.int] max_payload_size: Maximum size of request payloads to log.
-        :param pulumi.Input[_builtins.str] policy_eval_input_retention: Duration to retain policy evaluation inputs for requests. Valid values: 1d, 2d, 3d, 7d, 14d, 21d, 30d.
+        :param pulumi.Input[_builtins.str] policy_eval_input_retention: Duration to retain policy evaluation inputs for requests. A whole number of days from 0d (disabled) to 30d, e.g. 7d.
         :param pulumi.Input['LogConfigurationRequestSqlArgs'] sql: SQL logging configuration for requests.
         """
         if encrypt is not None:
@@ -2342,7 +2342,7 @@ class LogConfigurationRequestArgs:
     @pulumi.getter(name="policyEvalInputRetention")
     def policy_eval_input_retention(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Duration to retain policy evaluation inputs for requests. Valid values: 1d, 2d, 3d, 7d, 14d, 21d, 30d.
+        Duration to retain policy evaluation inputs for requests. A whole number of days from 0d (disabled) to 30d, e.g. 7d.
         """
         return pulumi.get(self, "policy_eval_input_retention")
 
@@ -2432,7 +2432,7 @@ class LogConfigurationResponseArgsDict(TypedDict):
     """
     policy_eval_input_retention: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Duration to retain policy evaluation inputs for responses. Valid values: 1d, 2d, 3d, 7d, 14d, 21d, 30d.
+    Duration to retain policy evaluation inputs for responses. A whole number of days from 0d (disabled) to 30d, e.g. 7d.
     """
 
 @pulumi.input_type
@@ -2444,7 +2444,7 @@ class LogConfigurationResponseArgs:
         """
         :param pulumi.Input[_builtins.bool] encrypt: Whether to encrypt response payloads.
         :param pulumi.Input[_builtins.int] max_payload_size: Maximum size of response payloads to log.
-        :param pulumi.Input[_builtins.str] policy_eval_input_retention: Duration to retain policy evaluation inputs for responses. Valid values: 1d, 2d, 3d, 7d, 14d, 21d, 30d.
+        :param pulumi.Input[_builtins.str] policy_eval_input_retention: Duration to retain policy evaluation inputs for responses. A whole number of days from 0d (disabled) to 30d, e.g. 7d.
         """
         if encrypt is not None:
             warnings.warn("""Log configuration encryption is deprecated. Use LogSchema to encrypt log fields instead.""", DeprecationWarning)
@@ -2489,7 +2489,7 @@ class LogConfigurationResponseArgs:
     @pulumi.getter(name="policyEvalInputRetention")
     def policy_eval_input_retention(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Duration to retain policy evaluation inputs for responses. Valid values: 1d, 2d, 3d, 7d, 14d, 21d, 30d.
+        Duration to retain policy evaluation inputs for responses. A whole number of days from 0d (disabled) to 30d, e.g. 7d.
         """
         return pulumi.get(self, "policy_eval_input_retention")
 
@@ -2589,7 +2589,7 @@ class LogConfigurationScopeArgs:
 class LogConfigurationSessionArgsDict(TypedDict):
     policy_eval_input_retention: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Duration to retain policy evaluation inputs for sessions. Valid values: 1d, 2d, 3d, 7d, 14d, 21d, 30d.
+    Duration to retain policy evaluation inputs for sessions. A whole number of days from 0d (disabled) to 30d, e.g. 7d.
     """
 
 @pulumi.input_type
@@ -2597,7 +2597,7 @@ class LogConfigurationSessionArgs:
     def __init__(__self__, *,
                  policy_eval_input_retention: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] policy_eval_input_retention: Duration to retain policy evaluation inputs for sessions. Valid values: 1d, 2d, 3d, 7d, 14d, 21d, 30d.
+        :param pulumi.Input[_builtins.str] policy_eval_input_retention: Duration to retain policy evaluation inputs for sessions. A whole number of days from 0d (disabled) to 30d, e.g. 7d.
         """
         if policy_eval_input_retention is not None:
             pulumi.set(__self__, "policy_eval_input_retention", policy_eval_input_retention)
@@ -2606,7 +2606,7 @@ class LogConfigurationSessionArgs:
     @pulumi.getter(name="policyEvalInputRetention")
     def policy_eval_input_retention(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Duration to retain policy evaluation inputs for sessions. Valid values: 1d, 2d, 3d, 7d, 14d, 21d, 30d.
+        Duration to retain policy evaluation inputs for sessions. A whole number of days from 0d (disabled) to 30d, e.g. 7d.
         """
         return pulumi.get(self, "policy_eval_input_retention")
 

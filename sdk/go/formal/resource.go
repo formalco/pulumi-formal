@@ -24,6 +24,10 @@ type Resource struct {
 	//
 	// Deprecated: This field is deprecated and will be removed in a future release.
 	Environment pulumi.StringOutput `pulumi:"environment"`
+	// Whether the Connector sends the client's IP address to the Resource in the X-Forwarded-For and X-Real-IP headers.
+	ForwardClientIpHeaders pulumi.BoolPtrOutput `pulumi:"forwardClientIpHeaders"`
+	// Whether the Connector sends the user's identity to the Resource: their username, usually their email address, in the X-Formal-User-Username header, and the email of the end user a machine user acts for in the X-Formal-End-User-Identity header.
+	ForwardUsernameHeader pulumi.BoolPtrOutput `pulumi:"forwardUsernameHeader"`
 	// Hostname of the Resource.
 	Hostname pulumi.StringOutput `pulumi:"hostname"`
 	// Friendly name for the Resource.
@@ -93,6 +97,10 @@ type resourceState struct {
 	//
 	// Deprecated: This field is deprecated and will be removed in a future release.
 	Environment *string `pulumi:"environment"`
+	// Whether the Connector sends the client's IP address to the Resource in the X-Forwarded-For and X-Real-IP headers.
+	ForwardClientIpHeaders *bool `pulumi:"forwardClientIpHeaders"`
+	// Whether the Connector sends the user's identity to the Resource: their username, usually their email address, in the X-Formal-User-Username header, and the email of the end user a machine user acts for in the X-Formal-End-User-Identity header.
+	ForwardUsernameHeader *bool `pulumi:"forwardUsernameHeader"`
 	// Hostname of the Resource.
 	Hostname *string `pulumi:"hostname"`
 	// Friendly name for the Resource.
@@ -124,6 +132,10 @@ type ResourceState struct {
 	//
 	// Deprecated: This field is deprecated and will be removed in a future release.
 	Environment pulumi.StringPtrInput
+	// Whether the Connector sends the client's IP address to the Resource in the X-Forwarded-For and X-Real-IP headers.
+	ForwardClientIpHeaders pulumi.BoolPtrInput
+	// Whether the Connector sends the user's identity to the Resource: their username, usually their email address, in the X-Formal-User-Username header, and the email of the end user a machine user acts for in the X-Formal-End-User-Identity header.
+	ForwardUsernameHeader pulumi.BoolPtrInput
 	// Hostname of the Resource.
 	Hostname pulumi.StringPtrInput
 	// Friendly name for the Resource.
@@ -163,6 +175,10 @@ type resourceArgs struct {
 	//
 	// Deprecated: This field is deprecated and will be removed in a future release.
 	Environment *string `pulumi:"environment"`
+	// Whether the Connector sends the client's IP address to the Resource in the X-Forwarded-For and X-Real-IP headers.
+	ForwardClientIpHeaders *bool `pulumi:"forwardClientIpHeaders"`
+	// Whether the Connector sends the user's identity to the Resource: their username, usually their email address, in the X-Formal-User-Username header, and the email of the end user a machine user acts for in the X-Formal-End-User-Identity header.
+	ForwardUsernameHeader *bool `pulumi:"forwardUsernameHeader"`
 	// Hostname of the Resource.
 	Hostname string `pulumi:"hostname"`
 	// Friendly name for the Resource.
@@ -191,6 +207,10 @@ type ResourceArgs struct {
 	//
 	// Deprecated: This field is deprecated and will be removed in a future release.
 	Environment pulumi.StringPtrInput
+	// Whether the Connector sends the client's IP address to the Resource in the X-Forwarded-For and X-Real-IP headers.
+	ForwardClientIpHeaders pulumi.BoolPtrInput
+	// Whether the Connector sends the user's identity to the Resource: their username, usually their email address, in the X-Formal-User-Username header, and the email of the end user a machine user acts for in the X-Formal-End-User-Identity header.
+	ForwardUsernameHeader pulumi.BoolPtrInput
 	// Hostname of the Resource.
 	Hostname pulumi.StringInput
 	// Friendly name for the Resource.
@@ -313,6 +333,16 @@ func (o ResourceOutput) CreatedAt() pulumi.IntOutput {
 // Deprecated: This field is deprecated and will be removed in a future release.
 func (o ResourceOutput) Environment() pulumi.StringOutput {
 	return o.ApplyT(func(v *Resource) pulumi.StringOutput { return v.Environment }).(pulumi.StringOutput)
+}
+
+// Whether the Connector sends the client's IP address to the Resource in the X-Forwarded-For and X-Real-IP headers.
+func (o ResourceOutput) ForwardClientIpHeaders() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *Resource) pulumi.BoolPtrOutput { return v.ForwardClientIpHeaders }).(pulumi.BoolPtrOutput)
+}
+
+// Whether the Connector sends the user's identity to the Resource: their username, usually their email address, in the X-Formal-User-Username header, and the email of the end user a machine user acts for in the X-Formal-End-User-Identity header.
+func (o ResourceOutput) ForwardUsernameHeader() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *Resource) pulumi.BoolPtrOutput { return v.ForwardUsernameHeader }).(pulumi.BoolPtrOutput)
 }
 
 // Hostname of the Resource.

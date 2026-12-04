@@ -23,7 +23,7 @@ namespace Formal.Pulumi.Outputs
         /// </summary>
         public readonly int? MaxPayloadSize;
         /// <summary>
-        /// Duration to retain policy evaluation inputs for responses. Valid values: 1d, 2d, 3d, 7d, 14d, 21d, 30d.
+        /// Duration to retain policy evaluation inputs for responses. A whole number of days from 0d (disabled) to 30d, e.g. 7d.
         /// </summary>
         public readonly string? PolicyEvalInputRetention;
 

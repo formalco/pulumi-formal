@@ -26,7 +26,7 @@ namespace Formal.Pulumi.Inputs
         public Input<int>? MaxPayloadSize { get; set; }
 
         /// <summary>
-        /// Duration to retain policy evaluation inputs for requests. Valid values: 1d, 2d, 3d, 7d, 14d, 21d, 30d.
+        /// Duration to retain policy evaluation inputs for requests. A whole number of days from 0d (disabled) to 30d, e.g. 7d.
         /// </summary>
         [Input("policyEvalInputRetention")]
         public Input<string>? PolicyEvalInputRetention { get; set; }

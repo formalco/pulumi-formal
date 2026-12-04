@@ -24,6 +24,8 @@ class ResourceArgs:
                  technology: pulumi.Input[_builtins.str],
                  aliases: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  environment: pulumi.Input[Optional[_builtins.str]] = None,
+                 forward_client_ip_headers: pulumi.Input[Optional[_builtins.bool]] = None,
+                 forward_username_header: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  native_users_v3_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  space_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -38,6 +40,8 @@ class ResourceArgs:
         :param pulumi.Input[_builtins.str] technology: Technology of the Resource: supported values are `aws`, `bigquery`, `clickhouse`, `dynamodb`, `gcp`, `grpc`, `http`, `kubernetes`, `llm`, `mariadb`, `mcp`, `mongodb`, `mysql`, `postgres`, `rdp`, `redis`, `redshift`, `s3`, `snowflake`, `ssh`, `web`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] aliases: Aliases to apply to the Resource.
         :param pulumi.Input[_builtins.str] environment: Environment for the Resource, options: DEV, TEST, QA, UAT, EI, PRE, STG, NON_PROD, PROD, CORP.
+        :param pulumi.Input[_builtins.bool] forward_client_ip_headers: Whether the Connector sends the client's IP address to the Resource in the X-Forwarded-For and X-Real-IP headers.
+        :param pulumi.Input[_builtins.bool] forward_username_header: Whether the Connector sends the user's identity to the Resource: their username, usually their email address, in the X-Formal-User-Username header, and the email of the end user a machine user acts for in the X-Formal-End-User-Identity header.
         :param pulumi.Input[_builtins.str] name: Friendly name for the Resource.
         :param pulumi.Input[_builtins.bool] native_users_v3_enabled: Whether the Resource uses Native Users V3. When omitted, new Resources enable V3 while existing Resources preserve their current mode. Only one Native User version can be enabled at a time.
         :param pulumi.Input[_builtins.str] space_id: The ID of the Space to create the Resource in.
@@ -55,6 +59,10 @@ class ResourceArgs:
             pulumi.log.warn("""environment is deprecated: This field is deprecated and will be removed in a future release.""")
         if environment is not None:
             pulumi.set(__self__, "environment", environment)
+        if forward_client_ip_headers is not None:
+            pulumi.set(__self__, "forward_client_ip_headers", forward_client_ip_headers)
+        if forward_username_header is not None:
+            pulumi.set(__self__, "forward_username_header", forward_username_header)
         if name is not None:
             pulumi.set(__self__, "name", name)
         if native_users_v3_enabled is not None:
@@ -128,6 +136,30 @@ class ResourceArgs:
     @environment.setter
     def environment(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "environment", value)
+
+    @_builtins.property
+    @pulumi.getter(name="forwardClientIpHeaders")
+    def forward_client_ip_headers(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether the Connector sends the client's IP address to the Resource in the X-Forwarded-For and X-Real-IP headers.
+        """
+        return pulumi.get(self, "forward_client_ip_headers")
+
+    @forward_client_ip_headers.setter
+    def forward_client_ip_headers(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "forward_client_ip_headers", value)
+
+    @_builtins.property
+    @pulumi.getter(name="forwardUsernameHeader")
+    def forward_username_header(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether the Connector sends the user's identity to the Resource: their username, usually their email address, in the X-Formal-User-Username header, and the email of the end user a machine user acts for in the X-Formal-End-User-Identity header.
+        """
+        return pulumi.get(self, "forward_username_header")
+
+    @forward_username_header.setter
+    def forward_username_header(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "forward_username_header", value)
 
     @_builtins.property
     @pulumi.getter
@@ -208,6 +240,8 @@ class _ResourceState:
                  aliases: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  created_at: pulumi.Input[Optional[_builtins.int]] = None,
                  environment: pulumi.Input[Optional[_builtins.str]] = None,
+                 forward_client_ip_headers: pulumi.Input[Optional[_builtins.bool]] = None,
+                 forward_username_header: pulumi.Input[Optional[_builtins.bool]] = None,
                  hostname: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  native_user_selection_cel: pulumi.Input[Optional[_builtins.str]] = None,
@@ -224,6 +258,8 @@ class _ResourceState:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] aliases: Aliases to apply to the Resource.
         :param pulumi.Input[_builtins.int] created_at: Creation time of the Resource.
         :param pulumi.Input[_builtins.str] environment: Environment for the Resource, options: DEV, TEST, QA, UAT, EI, PRE, STG, NON_PROD, PROD, CORP.
+        :param pulumi.Input[_builtins.bool] forward_client_ip_headers: Whether the Connector sends the client's IP address to the Resource in the X-Forwarded-For and X-Real-IP headers.
+        :param pulumi.Input[_builtins.bool] forward_username_header: Whether the Connector sends the user's identity to the Resource: their username, usually their email address, in the X-Formal-User-Username header, and the email of the end user a machine user acts for in the X-Formal-End-User-Identity header.
         :param pulumi.Input[_builtins.str] hostname: Hostname of the Resource.
         :param pulumi.Input[_builtins.str] name: Friendly name for the Resource.
         :param pulumi.Input[_builtins.str] native_user_selection_cel: The CEL expression that selects which Native User V3 a session connects as.
@@ -244,6 +280,10 @@ class _ResourceState:
             pulumi.log.warn("""environment is deprecated: This field is deprecated and will be removed in a future release.""")
         if environment is not None:
             pulumi.set(__self__, "environment", environment)
+        if forward_client_ip_headers is not None:
+            pulumi.set(__self__, "forward_client_ip_headers", forward_client_ip_headers)
+        if forward_username_header is not None:
+            pulumi.set(__self__, "forward_username_header", forward_username_header)
         if hostname is not None:
             pulumi.set(__self__, "hostname", hostname)
         if name is not None:
@@ -301,6 +341,30 @@ class _ResourceState:
     @environment.setter
     def environment(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "environment", value)
+
+    @_builtins.property
+    @pulumi.getter(name="forwardClientIpHeaders")
+    def forward_client_ip_headers(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether the Connector sends the client's IP address to the Resource in the X-Forwarded-For and X-Real-IP headers.
+        """
+        return pulumi.get(self, "forward_client_ip_headers")
+
+    @forward_client_ip_headers.setter
+    def forward_client_ip_headers(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "forward_client_ip_headers", value)
+
+    @_builtins.property
+    @pulumi.getter(name="forwardUsernameHeader")
+    def forward_username_header(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether the Connector sends the user's identity to the Resource: their username, usually their email address, in the X-Formal-User-Username header, and the email of the end user a machine user acts for in the X-Formal-End-User-Identity header.
+        """
+        return pulumi.get(self, "forward_username_header")
+
+    @forward_username_header.setter
+    def forward_username_header(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "forward_username_header", value)
 
     @_builtins.property
     @pulumi.getter
@@ -431,6 +495,8 @@ class Resource(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  aliases: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  environment: pulumi.Input[Optional[_builtins.str]] = None,
+                 forward_client_ip_headers: pulumi.Input[Optional[_builtins.bool]] = None,
+                 forward_username_header: pulumi.Input[Optional[_builtins.bool]] = None,
                  hostname: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  native_users_v3_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -449,6 +515,8 @@ class Resource(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] aliases: Aliases to apply to the Resource.
         :param pulumi.Input[_builtins.str] environment: Environment for the Resource, options: DEV, TEST, QA, UAT, EI, PRE, STG, NON_PROD, PROD, CORP.
+        :param pulumi.Input[_builtins.bool] forward_client_ip_headers: Whether the Connector sends the client's IP address to the Resource in the X-Forwarded-For and X-Real-IP headers.
+        :param pulumi.Input[_builtins.bool] forward_username_header: Whether the Connector sends the user's identity to the Resource: their username, usually their email address, in the X-Formal-User-Username header, and the email of the end user a machine user acts for in the X-Formal-End-User-Identity header.
         :param pulumi.Input[_builtins.str] hostname: Hostname of the Resource.
         :param pulumi.Input[_builtins.str] name: Friendly name for the Resource.
         :param pulumi.Input[_builtins.bool] native_users_v3_enabled: Whether the Resource uses Native Users V3. When omitted, new Resources enable V3 while existing Resources preserve their current mode. Only one Native User version can be enabled at a time.
@@ -486,6 +554,8 @@ class Resource(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  aliases: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  environment: pulumi.Input[Optional[_builtins.str]] = None,
+                 forward_client_ip_headers: pulumi.Input[Optional[_builtins.bool]] = None,
+                 forward_username_header: pulumi.Input[Optional[_builtins.bool]] = None,
                  hostname: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  native_users_v3_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -506,6 +576,8 @@ class Resource(pulumi.CustomResource):
 
             __props__.__dict__["aliases"] = aliases
             __props__.__dict__["environment"] = environment
+            __props__.__dict__["forward_client_ip_headers"] = forward_client_ip_headers
+            __props__.__dict__["forward_username_header"] = forward_username_header
             if hostname is None and not opts.urn:
                 raise TypeError("Missing required property 'hostname'")
             __props__.__dict__["hostname"] = hostname
@@ -536,6 +608,8 @@ class Resource(pulumi.CustomResource):
             aliases: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             created_at: pulumi.Input[Optional[_builtins.int]] = None,
             environment: pulumi.Input[Optional[_builtins.str]] = None,
+            forward_client_ip_headers: pulumi.Input[Optional[_builtins.bool]] = None,
+            forward_username_header: pulumi.Input[Optional[_builtins.bool]] = None,
             hostname: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             native_user_selection_cel: pulumi.Input[Optional[_builtins.str]] = None,
@@ -556,6 +630,8 @@ class Resource(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] aliases: Aliases to apply to the Resource.
         :param pulumi.Input[_builtins.int] created_at: Creation time of the Resource.
         :param pulumi.Input[_builtins.str] environment: Environment for the Resource, options: DEV, TEST, QA, UAT, EI, PRE, STG, NON_PROD, PROD, CORP.
+        :param pulumi.Input[_builtins.bool] forward_client_ip_headers: Whether the Connector sends the client's IP address to the Resource in the X-Forwarded-For and X-Real-IP headers.
+        :param pulumi.Input[_builtins.bool] forward_username_header: Whether the Connector sends the user's identity to the Resource: their username, usually their email address, in the X-Formal-User-Username header, and the email of the end user a machine user acts for in the X-Formal-End-User-Identity header.
         :param pulumi.Input[_builtins.str] hostname: Hostname of the Resource.
         :param pulumi.Input[_builtins.str] name: Friendly name for the Resource.
         :param pulumi.Input[_builtins.str] native_user_selection_cel: The CEL expression that selects which Native User V3 a session connects as.
@@ -574,6 +650,8 @@ class Resource(pulumi.CustomResource):
         __props__.__dict__["aliases"] = aliases
         __props__.__dict__["created_at"] = created_at
         __props__.__dict__["environment"] = environment
+        __props__.__dict__["forward_client_ip_headers"] = forward_client_ip_headers
+        __props__.__dict__["forward_username_header"] = forward_username_header
         __props__.__dict__["hostname"] = hostname
         __props__.__dict__["name"] = name
         __props__.__dict__["native_user_selection_cel"] = native_user_selection_cel
@@ -592,6 +670,8 @@ class Resource(pulumi.CustomResource):
             aliases: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             created_at: pulumi.Input[Optional[_builtins.int]] = None,
             environment: pulumi.Input[Optional[_builtins.str]] = None,
+            forward_client_ip_headers: pulumi.Input[Optional[_builtins.bool]] = None,
+            forward_username_header: pulumi.Input[Optional[_builtins.bool]] = None,
             hostname: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             native_user_selection_cel: pulumi.Input[Optional[_builtins.str]] = None,
@@ -606,6 +686,8 @@ class Resource(pulumi.CustomResource):
         __props__["aliases"] = aliases
         __props__["createdAt"] = created_at
         __props__["environment"] = environment
+        __props__["forwardClientIpHeaders"] = forward_client_ip_headers
+        __props__["forwardUsernameHeader"] = forward_username_header
         __props__["hostname"] = hostname
         __props__["name"] = name
         __props__["nativeUserSelectionCel"] = native_user_selection_cel
@@ -642,6 +724,22 @@ class Resource(pulumi.CustomResource):
         Environment for the Resource, options: DEV, TEST, QA, UAT, EI, PRE, STG, NON_PROD, PROD, CORP.
         """
         return pulumi.get(self, "environment")
+
+    @_builtins.property
+    @pulumi.getter(name="forwardClientIpHeaders")
+    def forward_client_ip_headers(self) -> pulumi.Output[Optional[_builtins.bool]]:
+        """
+        Whether the Connector sends the client's IP address to the Resource in the X-Forwarded-For and X-Real-IP headers.
+        """
+        return pulumi.get(self, "forward_client_ip_headers")
+
+    @_builtins.property
+    @pulumi.getter(name="forwardUsernameHeader")
+    def forward_username_header(self) -> pulumi.Output[Optional[_builtins.bool]]:
+        """
+        Whether the Connector sends the user's identity to the Resource: their username, usually their email address, in the X-Formal-User-Username header, and the email of the end user a machine user acts for in the X-Formal-End-User-Identity header.
+        """
+        return pulumi.get(self, "forward_username_header")
 
     @_builtins.property
     @pulumi.getter

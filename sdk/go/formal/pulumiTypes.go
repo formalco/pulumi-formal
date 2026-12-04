@@ -4687,7 +4687,7 @@ type LogConfigurationRequest struct {
 	//
 	// Deprecated: Log configuration payload truncation and SQL value stripping are deprecated. Use LogSchema to truncate payloads or strip SQL values instead.
 	MaxPayloadSize *int `pulumi:"maxPayloadSize"`
-	// Duration to retain policy evaluation inputs for requests. Valid values: 1d, 2d, 3d, 7d, 14d, 21d, 30d.
+	// Duration to retain policy evaluation inputs for requests. A whole number of days from 0d (disabled) to 30d, e.g. 7d.
 	PolicyEvalInputRetention *string `pulumi:"policyEvalInputRetention"`
 	// SQL logging configuration for requests.
 	//
@@ -4715,7 +4715,7 @@ type LogConfigurationRequestArgs struct {
 	//
 	// Deprecated: Log configuration payload truncation and SQL value stripping are deprecated. Use LogSchema to truncate payloads or strip SQL values instead.
 	MaxPayloadSize pulumi.IntPtrInput `pulumi:"maxPayloadSize"`
-	// Duration to retain policy evaluation inputs for requests. Valid values: 1d, 2d, 3d, 7d, 14d, 21d, 30d.
+	// Duration to retain policy evaluation inputs for requests. A whole number of days from 0d (disabled) to 30d, e.g. 7d.
 	PolicyEvalInputRetention pulumi.StringPtrInput `pulumi:"policyEvalInputRetention"`
 	// SQL logging configuration for requests.
 	//
@@ -4814,7 +4814,7 @@ func (o LogConfigurationRequestOutput) MaxPayloadSize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v LogConfigurationRequest) *int { return v.MaxPayloadSize }).(pulumi.IntPtrOutput)
 }
 
-// Duration to retain policy evaluation inputs for requests. Valid values: 1d, 2d, 3d, 7d, 14d, 21d, 30d.
+// Duration to retain policy evaluation inputs for requests. A whole number of days from 0d (disabled) to 30d, e.g. 7d.
 func (o LogConfigurationRequestOutput) PolicyEvalInputRetention() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LogConfigurationRequest) *string { return v.PolicyEvalInputRetention }).(pulumi.StringPtrOutput)
 }
@@ -4874,7 +4874,7 @@ func (o LogConfigurationRequestPtrOutput) MaxPayloadSize() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// Duration to retain policy evaluation inputs for requests. Valid values: 1d, 2d, 3d, 7d, 14d, 21d, 30d.
+// Duration to retain policy evaluation inputs for requests. A whole number of days from 0d (disabled) to 30d, e.g. 7d.
 func (o LogConfigurationRequestPtrOutput) PolicyEvalInputRetention() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *LogConfigurationRequest) *string {
 		if v == nil {
@@ -5077,7 +5077,7 @@ type LogConfigurationResponse struct {
 	//
 	// Deprecated: Log configuration payload truncation and SQL value stripping are deprecated. Use LogSchema to truncate payloads or strip SQL values instead.
 	MaxPayloadSize *int `pulumi:"maxPayloadSize"`
-	// Duration to retain policy evaluation inputs for responses. Valid values: 1d, 2d, 3d, 7d, 14d, 21d, 30d.
+	// Duration to retain policy evaluation inputs for responses. A whole number of days from 0d (disabled) to 30d, e.g. 7d.
 	PolicyEvalInputRetention *string `pulumi:"policyEvalInputRetention"`
 }
 
@@ -5101,7 +5101,7 @@ type LogConfigurationResponseArgs struct {
 	//
 	// Deprecated: Log configuration payload truncation and SQL value stripping are deprecated. Use LogSchema to truncate payloads or strip SQL values instead.
 	MaxPayloadSize pulumi.IntPtrInput `pulumi:"maxPayloadSize"`
-	// Duration to retain policy evaluation inputs for responses. Valid values: 1d, 2d, 3d, 7d, 14d, 21d, 30d.
+	// Duration to retain policy evaluation inputs for responses. A whole number of days from 0d (disabled) to 30d, e.g. 7d.
 	PolicyEvalInputRetention pulumi.StringPtrInput `pulumi:"policyEvalInputRetention"`
 }
 
@@ -5196,7 +5196,7 @@ func (o LogConfigurationResponseOutput) MaxPayloadSize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v LogConfigurationResponse) *int { return v.MaxPayloadSize }).(pulumi.IntPtrOutput)
 }
 
-// Duration to retain policy evaluation inputs for responses. Valid values: 1d, 2d, 3d, 7d, 14d, 21d, 30d.
+// Duration to retain policy evaluation inputs for responses. A whole number of days from 0d (disabled) to 30d, e.g. 7d.
 func (o LogConfigurationResponseOutput) PolicyEvalInputRetention() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LogConfigurationResponse) *string { return v.PolicyEvalInputRetention }).(pulumi.StringPtrOutput)
 }
@@ -5249,7 +5249,7 @@ func (o LogConfigurationResponsePtrOutput) MaxPayloadSize() pulumi.IntPtrOutput 
 	}).(pulumi.IntPtrOutput)
 }
 
-// Duration to retain policy evaluation inputs for responses. Valid values: 1d, 2d, 3d, 7d, 14d, 21d, 30d.
+// Duration to retain policy evaluation inputs for responses. A whole number of days from 0d (disabled) to 30d, e.g. 7d.
 func (o LogConfigurationResponsePtrOutput) PolicyEvalInputRetention() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *LogConfigurationResponse) *string {
 		if v == nil {
@@ -5454,7 +5454,7 @@ func (o LogConfigurationScopePtrOutput) Type() pulumi.StringPtrOutput {
 }
 
 type LogConfigurationSession struct {
-	// Duration to retain policy evaluation inputs for sessions. Valid values: 1d, 2d, 3d, 7d, 14d, 21d, 30d.
+	// Duration to retain policy evaluation inputs for sessions. A whole number of days from 0d (disabled) to 30d, e.g. 7d.
 	PolicyEvalInputRetention *string `pulumi:"policyEvalInputRetention"`
 }
 
@@ -5470,7 +5470,7 @@ type LogConfigurationSessionInput interface {
 }
 
 type LogConfigurationSessionArgs struct {
-	// Duration to retain policy evaluation inputs for sessions. Valid values: 1d, 2d, 3d, 7d, 14d, 21d, 30d.
+	// Duration to retain policy evaluation inputs for sessions. A whole number of days from 0d (disabled) to 30d, e.g. 7d.
 	PolicyEvalInputRetention pulumi.StringPtrInput `pulumi:"policyEvalInputRetention"`
 }
 
@@ -5551,7 +5551,7 @@ func (o LogConfigurationSessionOutput) ToLogConfigurationSessionPtrOutputWithCon
 	}).(LogConfigurationSessionPtrOutput)
 }
 
-// Duration to retain policy evaluation inputs for sessions. Valid values: 1d, 2d, 3d, 7d, 14d, 21d, 30d.
+// Duration to retain policy evaluation inputs for sessions. A whole number of days from 0d (disabled) to 30d, e.g. 7d.
 func (o LogConfigurationSessionOutput) PolicyEvalInputRetention() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LogConfigurationSession) *string { return v.PolicyEvalInputRetention }).(pulumi.StringPtrOutput)
 }
@@ -5580,7 +5580,7 @@ func (o LogConfigurationSessionPtrOutput) Elem() LogConfigurationSessionOutput {
 	}).(LogConfigurationSessionOutput)
 }
 
-// Duration to retain policy evaluation inputs for sessions. Valid values: 1d, 2d, 3d, 7d, 14d, 21d, 30d.
+// Duration to retain policy evaluation inputs for sessions. A whole number of days from 0d (disabled) to 30d, e.g. 7d.
 func (o LogConfigurationSessionPtrOutput) PolicyEvalInputRetention() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *LogConfigurationSession) *string {
 		if v == nil {
