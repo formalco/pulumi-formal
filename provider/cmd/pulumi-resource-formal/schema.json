@@ -530,7 +530,8 @@
             "properties": {
                 "cloudIntegrationId": {
                     "type": "string",
-                    "description": "Cloud Integration ID.\n"
+                    "description": "Cloud Integration ID.\n",
+                    "willReplaceOnChanges": true
                 },
                 "compression": {
                     "type": "string",
@@ -543,7 +544,8 @@
                 },
                 "s3BucketName": {
                     "type": "string",
-                    "description": "AWS S3 Bucket Name.\n"
+                    "description": "AWS S3 Bucket Name.\n",
+                    "willReplaceOnChanges": true
                 },
                 "s3BucketPrefix": {
                     "type": "string",
@@ -575,7 +577,8 @@
                 },
                 "cloudIntegrationId": {
                     "type": "string",
-                    "description": "Cloud Integration ID.\n"
+                    "description": "Cloud Integration ID.\n",
+                    "willReplaceOnChanges": true
                 },
                 "compression": {
                     "type": "string",
@@ -584,11 +587,13 @@
                 },
                 "containerName": {
                     "type": "string",
-                    "description": "Azure Blob Storage container name.\n"
+                    "description": "Azure Blob Storage container name.\n",
+                    "willReplaceOnChanges": true
                 },
                 "storageAccount": {
                     "type": "string",
-                    "description": "Azure storage account name.\n"
+                    "description": "Azure storage account name.\n",
+                    "willReplaceOnChanges": true
                 }
             },
             "type": "object",
@@ -602,15 +607,18 @@
             "properties": {
                 "accountId": {
                     "type": "string",
-                    "description": "Account ID of Datadog.\n"
+                    "description": "Account ID of Datadog.\n",
+                    "willReplaceOnChanges": true
                 },
                 "apiKey": {
                     "type": "string",
-                    "description": "API Key of Datadog.\n"
+                    "description": "API Key of Datadog.\n",
+                    "willReplaceOnChanges": true
                 },
                 "site": {
                     "type": "string",
-                    "description": "URL of your Datadog app.\n"
+                    "description": "URL of your Datadog app.\n",
+                    "willReplaceOnChanges": true
                 }
             },
             "type": "object",
@@ -624,11 +632,13 @@
             "properties": {
                 "cloudIntegrationId": {
                     "type": "string",
-                    "description": "Cloud Integration ID.\n"
+                    "description": "Cloud Integration ID.\n",
+                    "willReplaceOnChanges": true
                 },
                 "topic": {
                     "type": "string",
-                    "description": "Full Pub/Sub topic name: projects/\\n\\n/topics/\\n\\n.\n"
+                    "description": "Full Pub/Sub topic name: projects/\\n\\n/topics/\\n\\n.\n",
+                    "willReplaceOnChanges": true
                 }
             },
             "type": "object",
@@ -641,7 +651,8 @@
             "properties": {
                 "cloudIntegrationId": {
                     "type": "string",
-                    "description": "Cloud Integration ID.\n"
+                    "description": "Cloud Integration ID.\n",
+                    "willReplaceOnChanges": true
                 },
                 "compression": {
                     "type": "string",
@@ -650,7 +661,8 @@
                 },
                 "gcsBucketName": {
                     "type": "string",
-                    "description": "GCS Bucket Name.\n"
+                    "description": "GCS Bucket Name.\n",
+                    "willReplaceOnChanges": true
                 },
                 "gcsBucketPrefix": {
                     "type": "string",
@@ -668,15 +680,18 @@
             "properties": {
                 "accessToken": {
                     "type": "string",
-                    "description": "Access Token of Splunk.\n"
+                    "description": "Access Token of Splunk.\n",
+                    "willReplaceOnChanges": true
                 },
                 "host": {
                     "type": "string",
-                    "description": "URL of your Splunk app.\n"
+                    "description": "URL of your Splunk app.\n",
+                    "willReplaceOnChanges": true
                 },
                 "port": {
                     "type": "integer",
-                    "description": "Port of your Splunk app.\n"
+                    "description": "Port of your Splunk app.\n",
+                    "willReplaceOnChanges": true
                 }
             },
             "type": "object",
