@@ -131,6 +131,42 @@ namespace Formal.Pulumi
     ///         Label = "service-account",
     ///     });
     /// 
+    ///     // HTTP multi-field and request body injection. Body targets (json_path and
+    ///     // form_field) overwrite only values the client already sent.
+    ///     var httpBody = new Pulumi.NativeUserV3("http_body", new()
+    ///     {
+    ///         Http = new Pulumi.Inputs.NativeUserV3HttpArgs
+    ///         {
+    ///             Fields = new[]
+    ///             {
+    ///                 new Pulumi.Inputs.NativeUserV3HttpFieldArgs
+    ///                 {
+    ///                     FormField = new Pulumi.Inputs.NativeUserV3HttpFieldFormFieldArgs
+    ///                     {
+    ///                         Value = new Pulumi.Inputs.NativeUserV3HttpFieldFormFieldValueArgs
+    ///                         {
+    ///                             EnvironmentVariable = "OAUTH_CLIENT_SECRET",
+    ///                         },
+    ///                         Key = "client_secret",
+    ///                     },
+    ///                 },
+    ///                 new Pulumi.Inputs.NativeUserV3HttpFieldArgs
+    ///                 {
+    ///                     JsonPath = new Pulumi.Inputs.NativeUserV3HttpFieldJsonPathArgs
+    ///                     {
+    ///                         Value = new Pulumi.Inputs.NativeUserV3HttpFieldJsonPathValueArgs
+    ///                         {
+    ///                             EnvironmentVariable = "OAUTH_CLIENT_SECRET",
+    ///                         },
+    ///                         Key = "$.auth.client_secret",
+    ///                     },
+    ///                 },
+    ///             },
+    ///         },
+    ///         ResourceId = api.Id,
+    ///         Label = "oauth-client",
+    ///     });
+    /// 
     ///     // Credentials resolved at connection time by a hook running on the connector,
     ///     // for example to mint short-lived credentials from a secrets manager.
     ///     var fromHook = new Pulumi.NativeUserV3("from_hook", new()
@@ -249,6 +285,12 @@ namespace Formal.Pulumi
         /// </summary>
         [Output("hook")]
         public Output<Outputs.NativeUserV3Hook?> Hook { get; private set; } = null!;
+
+        /// <summary>
+        /// HTTP authentication injecting one or more headers, query parameters, JSON body paths, or form-encoded body fields. Body targets overwrite only values the client already sent.
+        /// </summary>
+        [Output("http")]
+        public Output<Outputs.NativeUserV3Http?> Http { get; private set; } = null!;
 
         /// <summary>
         /// HTTP API key authentication, sent as a header.
@@ -424,6 +466,12 @@ namespace Formal.Pulumi
         public Input<Inputs.NativeUserV3HookArgs>? Hook { get; set; }
 
         /// <summary>
+        /// HTTP authentication injecting one or more headers, query parameters, JSON body paths, or form-encoded body fields. Body targets overwrite only values the client already sent.
+        /// </summary>
+        [Input("http")]
+        public Input<Inputs.NativeUserV3HttpArgs>? Http { get; set; }
+
+        /// <summary>
         /// HTTP API key authentication, sent as a header.
         /// </summary>
         [Input("httpApiKeyHeader")]
@@ -556,6 +604,12 @@ namespace Formal.Pulumi
         /// </summary>
         [Input("hook")]
         public Input<Inputs.NativeUserV3HookGetArgs>? Hook { get; set; }
+
+        /// <summary>
+        /// HTTP authentication injecting one or more headers, query parameters, JSON body paths, or form-encoded body fields. Body targets overwrite only values the client already sent.
+        /// </summary>
+        [Input("http")]
+        public Input<Inputs.NativeUserV3HttpGetArgs>? Http { get; set; }
 
         /// <summary>
         /// HTTP API key authentication, sent as a header.

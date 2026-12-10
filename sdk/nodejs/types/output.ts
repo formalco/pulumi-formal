@@ -755,7 +755,7 @@ export interface NativeUserV3Hook {
      */
     code: string;
     /**
-     * The credential shape the hook must return, so the connector can validate its result. One of: `basic`, `awsIam`, `awsIamRole`, `gcpIam`, `azureIam`, `kubernetesPath`, `kubernetesInline`, `sshKey`, `snowflakeKey`, `httpBasic`, `httpBearer`, `httpApiKeyHeader`, `httpApiKeyQuery`.
+     * The credential shape the hook must return, so the connector can validate its result. One of: `basic`, `awsIam`, `awsIamRole`, `gcpIam`, `azureIam`, `kubernetesPath`, `kubernetesInline`, `sshKey`, `snowflakeKey`, `httpBasic`, `httpBearer`, `httpApiKeyHeader`, `httpApiKeyQuery`, `http`.
      */
     outputType: string;
     /**
@@ -802,6 +802,13 @@ export interface NativeUserV3HookSecretGcpSecret {
      * The resource name of the secret version, as `projects/*&#47;secrets/*&#47;versions/*` or `projects/*&#47;locations/*&#47;secrets/*&#47;versions/*`.
      */
     name: string;
+}
+
+export interface NativeUserV3Http {
+    /**
+     * A credential field to inject. Set exactly one of `header`, `queryParam`, `jsonPath`, or `formField`.
+     */
+    fields?: outputs.NativeUserV3HttpField[];
 }
 
 export interface NativeUserV3HttpApiKeyHeader {
@@ -1086,6 +1093,309 @@ export interface NativeUserV3HttpBearerTokenSecretManagerAzureSecret {
 }
 
 export interface NativeUserV3HttpBearerTokenSecretManagerGcpSecret {
+    /**
+     * The resource name of the secret version, as `projects/*&#47;secrets/*&#47;versions/*` or `projects/*&#47;locations/*&#47;secrets/*&#47;versions/*`.
+     */
+    name: string;
+}
+
+export interface NativeUserV3HttpField {
+    /**
+     * Overwrite a field in an `application/x-www-form-urlencoded` request body when the client already sent that field. Set exactly one of `header`, `queryParam`, `jsonPath`, or `formField`.
+     */
+    formField?: outputs.NativeUserV3HttpFieldFormField;
+    /**
+     * Inject the secret as an HTTP request header. Set exactly one of `header`, `queryParam`, `jsonPath`, or `formField`.
+     */
+    header?: outputs.NativeUserV3HttpFieldHeader;
+    /**
+     * Overwrite every match of an RFC 9535 JSONPath in a JSON request body. Leaves the body unchanged when nothing matches. Set exactly one of `header`, `queryParam`, `jsonPath`, or `formField`.
+     */
+    jsonPath?: outputs.NativeUserV3HttpFieldJsonPath;
+    /**
+     * Inject the secret as an HTTP query parameter. Set exactly one of `header`, `queryParam`, `jsonPath`, or `formField`.
+     */
+    queryParam?: outputs.NativeUserV3HttpFieldQueryParam;
+}
+
+export interface NativeUserV3HttpFieldFormField {
+    /**
+     * The form field name, for example `clientSecret`.
+     */
+    key: string;
+    /**
+     * The value to write for the form field. Set exactly one of `literal`, `literalWo`, `environmentVariable` or `secretManager`.
+     */
+    value: outputs.NativeUserV3HttpFieldFormFieldValue;
+}
+
+export interface NativeUserV3HttpFieldFormFieldValue {
+    /**
+     * The name of an environment variable the connector reads the secret from.
+     */
+    environmentVariable?: string;
+    /**
+     * The secret value itself. Stored in Terraform state; prefer `literalWo` or `environmentVariable` where possible.
+     */
+    literal?: string;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only secret value. This value is not stored in Terraform state, so it must stay in the configuration: any later change to this credential resends it. Requires Terraform 1.11+ and `literalWoVersion`.
+     */
+    literalWo?: string;
+    /**
+     * Version trigger for `literalWo`. Increment this value to update the secret.
+     */
+    literalWoVersion?: number;
+    /**
+     * A secret held in a cloud secret manager, fetched by the connector using its own cloud identity.
+     */
+    secretManager?: outputs.NativeUserV3HttpFieldFormFieldValueSecretManager;
+}
+
+export interface NativeUserV3HttpFieldFormFieldValueSecretManager {
+    /**
+     * An AWS Secrets Manager secret. Set exactly one of `awsSecret`, `gcpSecret` or `azureSecret`.
+     */
+    awsSecret?: outputs.NativeUserV3HttpFieldFormFieldValueSecretManagerAwsSecret;
+    /**
+     * An Azure Key Vault secret. Set exactly one of `awsSecret`, `gcpSecret` or `azureSecret`.
+     */
+    azureSecret?: outputs.NativeUserV3HttpFieldFormFieldValueSecretManagerAzureSecret;
+    /**
+     * A GCP Secret Manager secret version. Set exactly one of `awsSecret`, `gcpSecret` or `azureSecret`.
+     */
+    gcpSecret?: outputs.NativeUserV3HttpFieldFormFieldValueSecretManagerGcpSecret;
+}
+
+export interface NativeUserV3HttpFieldFormFieldValueSecretManagerAwsSecret {
+    /**
+     * The ARN of the secret. Use the extended form `<arn>:<json-key>:<version-stage>:<version-id>`, as in ECS task definitions, to select a JSON key or a version.
+     */
+    arn: string;
+}
+
+export interface NativeUserV3HttpFieldFormFieldValueSecretManagerAzureSecret {
+    /**
+     * The secret identifier, as `https://<vault-name>.vault.azure.net/secrets/<name>[/<version>]`. Omitting the version reads the latest version.
+     */
+    url: string;
+}
+
+export interface NativeUserV3HttpFieldFormFieldValueSecretManagerGcpSecret {
+    /**
+     * The resource name of the secret version, as `projects/*&#47;secrets/*&#47;versions/*` or `projects/*&#47;locations/*&#47;secrets/*&#47;versions/*`.
+     */
+    name: string;
+}
+
+export interface NativeUserV3HttpFieldHeader {
+    /**
+     * The name of the header.
+     */
+    key: string;
+    /**
+     * The header value. Set exactly one of `literal`, `literalWo`, `environmentVariable` or `secretManager`.
+     */
+    value: outputs.NativeUserV3HttpFieldHeaderValue;
+}
+
+export interface NativeUserV3HttpFieldHeaderValue {
+    /**
+     * The name of an environment variable the connector reads the secret from.
+     */
+    environmentVariable?: string;
+    /**
+     * The secret value itself. Stored in Terraform state; prefer `literalWo` or `environmentVariable` where possible.
+     */
+    literal?: string;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only secret value. This value is not stored in Terraform state, so it must stay in the configuration: any later change to this credential resends it. Requires Terraform 1.11+ and `literalWoVersion`.
+     */
+    literalWo?: string;
+    /**
+     * Version trigger for `literalWo`. Increment this value to update the secret.
+     */
+    literalWoVersion?: number;
+    /**
+     * A secret held in a cloud secret manager, fetched by the connector using its own cloud identity.
+     */
+    secretManager?: outputs.NativeUserV3HttpFieldHeaderValueSecretManager;
+}
+
+export interface NativeUserV3HttpFieldHeaderValueSecretManager {
+    /**
+     * An AWS Secrets Manager secret. Set exactly one of `awsSecret`, `gcpSecret` or `azureSecret`.
+     */
+    awsSecret?: outputs.NativeUserV3HttpFieldHeaderValueSecretManagerAwsSecret;
+    /**
+     * An Azure Key Vault secret. Set exactly one of `awsSecret`, `gcpSecret` or `azureSecret`.
+     */
+    azureSecret?: outputs.NativeUserV3HttpFieldHeaderValueSecretManagerAzureSecret;
+    /**
+     * A GCP Secret Manager secret version. Set exactly one of `awsSecret`, `gcpSecret` or `azureSecret`.
+     */
+    gcpSecret?: outputs.NativeUserV3HttpFieldHeaderValueSecretManagerGcpSecret;
+}
+
+export interface NativeUserV3HttpFieldHeaderValueSecretManagerAwsSecret {
+    /**
+     * The ARN of the secret. Use the extended form `<arn>:<json-key>:<version-stage>:<version-id>`, as in ECS task definitions, to select a JSON key or a version.
+     */
+    arn: string;
+}
+
+export interface NativeUserV3HttpFieldHeaderValueSecretManagerAzureSecret {
+    /**
+     * The secret identifier, as `https://<vault-name>.vault.azure.net/secrets/<name>[/<version>]`. Omitting the version reads the latest version.
+     */
+    url: string;
+}
+
+export interface NativeUserV3HttpFieldHeaderValueSecretManagerGcpSecret {
+    /**
+     * The resource name of the secret version, as `projects/*&#47;secrets/*&#47;versions/*` or `projects/*&#47;locations/*&#47;secrets/*&#47;versions/*`.
+     */
+    name: string;
+}
+
+export interface NativeUserV3HttpFieldJsonPath {
+    /**
+     * The RFC 9535 JSONPath, for example `$.auth.client_secret`.
+     */
+    key: string;
+    /**
+     * The value to write at matching JSONPath locations. Set exactly one of `literal`, `literalWo`, `environmentVariable` or `secretManager`.
+     */
+    value: outputs.NativeUserV3HttpFieldJsonPathValue;
+}
+
+export interface NativeUserV3HttpFieldJsonPathValue {
+    /**
+     * The name of an environment variable the connector reads the secret from.
+     */
+    environmentVariable?: string;
+    /**
+     * The secret value itself. Stored in Terraform state; prefer `literalWo` or `environmentVariable` where possible.
+     */
+    literal?: string;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only secret value. This value is not stored in Terraform state, so it must stay in the configuration: any later change to this credential resends it. Requires Terraform 1.11+ and `literalWoVersion`.
+     */
+    literalWo?: string;
+    /**
+     * Version trigger for `literalWo`. Increment this value to update the secret.
+     */
+    literalWoVersion?: number;
+    /**
+     * A secret held in a cloud secret manager, fetched by the connector using its own cloud identity.
+     */
+    secretManager?: outputs.NativeUserV3HttpFieldJsonPathValueSecretManager;
+}
+
+export interface NativeUserV3HttpFieldJsonPathValueSecretManager {
+    /**
+     * An AWS Secrets Manager secret. Set exactly one of `awsSecret`, `gcpSecret` or `azureSecret`.
+     */
+    awsSecret?: outputs.NativeUserV3HttpFieldJsonPathValueSecretManagerAwsSecret;
+    /**
+     * An Azure Key Vault secret. Set exactly one of `awsSecret`, `gcpSecret` or `azureSecret`.
+     */
+    azureSecret?: outputs.NativeUserV3HttpFieldJsonPathValueSecretManagerAzureSecret;
+    /**
+     * A GCP Secret Manager secret version. Set exactly one of `awsSecret`, `gcpSecret` or `azureSecret`.
+     */
+    gcpSecret?: outputs.NativeUserV3HttpFieldJsonPathValueSecretManagerGcpSecret;
+}
+
+export interface NativeUserV3HttpFieldJsonPathValueSecretManagerAwsSecret {
+    /**
+     * The ARN of the secret. Use the extended form `<arn>:<json-key>:<version-stage>:<version-id>`, as in ECS task definitions, to select a JSON key or a version.
+     */
+    arn: string;
+}
+
+export interface NativeUserV3HttpFieldJsonPathValueSecretManagerAzureSecret {
+    /**
+     * The secret identifier, as `https://<vault-name>.vault.azure.net/secrets/<name>[/<version>]`. Omitting the version reads the latest version.
+     */
+    url: string;
+}
+
+export interface NativeUserV3HttpFieldJsonPathValueSecretManagerGcpSecret {
+    /**
+     * The resource name of the secret version, as `projects/*&#47;secrets/*&#47;versions/*` or `projects/*&#47;locations/*&#47;secrets/*&#47;versions/*`.
+     */
+    name: string;
+}
+
+export interface NativeUserV3HttpFieldQueryParam {
+    /**
+     * The name of the query parameter.
+     */
+    key: string;
+    /**
+     * The query parameter value. Set exactly one of `literal`, `literalWo`, `environmentVariable` or `secretManager`.
+     */
+    value: outputs.NativeUserV3HttpFieldQueryParamValue;
+}
+
+export interface NativeUserV3HttpFieldQueryParamValue {
+    /**
+     * The name of an environment variable the connector reads the secret from.
+     */
+    environmentVariable?: string;
+    /**
+     * The secret value itself. Stored in Terraform state; prefer `literalWo` or `environmentVariable` where possible.
+     */
+    literal?: string;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only secret value. This value is not stored in Terraform state, so it must stay in the configuration: any later change to this credential resends it. Requires Terraform 1.11+ and `literalWoVersion`.
+     */
+    literalWo?: string;
+    /**
+     * Version trigger for `literalWo`. Increment this value to update the secret.
+     */
+    literalWoVersion?: number;
+    /**
+     * A secret held in a cloud secret manager, fetched by the connector using its own cloud identity.
+     */
+    secretManager?: outputs.NativeUserV3HttpFieldQueryParamValueSecretManager;
+}
+
+export interface NativeUserV3HttpFieldQueryParamValueSecretManager {
+    /**
+     * An AWS Secrets Manager secret. Set exactly one of `awsSecret`, `gcpSecret` or `azureSecret`.
+     */
+    awsSecret?: outputs.NativeUserV3HttpFieldQueryParamValueSecretManagerAwsSecret;
+    /**
+     * An Azure Key Vault secret. Set exactly one of `awsSecret`, `gcpSecret` or `azureSecret`.
+     */
+    azureSecret?: outputs.NativeUserV3HttpFieldQueryParamValueSecretManagerAzureSecret;
+    /**
+     * A GCP Secret Manager secret version. Set exactly one of `awsSecret`, `gcpSecret` or `azureSecret`.
+     */
+    gcpSecret?: outputs.NativeUserV3HttpFieldQueryParamValueSecretManagerGcpSecret;
+}
+
+export interface NativeUserV3HttpFieldQueryParamValueSecretManagerAwsSecret {
+    /**
+     * The ARN of the secret. Use the extended form `<arn>:<json-key>:<version-stage>:<version-id>`, as in ECS task definitions, to select a JSON key or a version.
+     */
+    arn: string;
+}
+
+export interface NativeUserV3HttpFieldQueryParamValueSecretManagerAzureSecret {
+    /**
+     * The secret identifier, as `https://<vault-name>.vault.azure.net/secrets/<name>[/<version>]`. Omitting the version reads the latest version.
+     */
+    url: string;
+}
+
+export interface NativeUserV3HttpFieldQueryParamValueSecretManagerGcpSecret {
     /**
      * The resource name of the secret version, as `projects/*&#47;secrets/*&#47;versions/*` or `projects/*&#47;locations/*&#47;secrets/*&#47;versions/*`.
      */

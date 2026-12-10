@@ -697,7 +697,7 @@ export interface NativeUserV3Hook {
      */
     code: pulumi.Input<string>;
     /**
-     * The credential shape the hook must return, so the connector can validate its result. One of: `basic`, `awsIam`, `awsIamRole`, `gcpIam`, `azureIam`, `kubernetesPath`, `kubernetesInline`, `sshKey`, `snowflakeKey`, `httpBasic`, `httpBearer`, `httpApiKeyHeader`, `httpApiKeyQuery`.
+     * The credential shape the hook must return, so the connector can validate its result. One of: `basic`, `awsIam`, `awsIamRole`, `gcpIam`, `azureIam`, `kubernetesPath`, `kubernetesInline`, `sshKey`, `snowflakeKey`, `httpBasic`, `httpBearer`, `httpApiKeyHeader`, `httpApiKeyQuery`, `http`.
      */
     outputType: pulumi.Input<string>;
     /**
@@ -744,6 +744,13 @@ export interface NativeUserV3HookSecretGcpSecret {
      * The resource name of the secret version, as `projects/*&#47;secrets/*&#47;versions/*` or `projects/*&#47;locations/*&#47;secrets/*&#47;versions/*`.
      */
     name: pulumi.Input<string>;
+}
+
+export interface NativeUserV3Http {
+    /**
+     * A credential field to inject. Set exactly one of `header`, `queryParam`, `jsonPath`, or `formField`.
+     */
+    fields?: pulumi.Input<pulumi.Input<inputs.NativeUserV3HttpField>[] | undefined>;
 }
 
 export interface NativeUserV3HttpApiKeyHeader {
@@ -1028,6 +1035,309 @@ export interface NativeUserV3HttpBearerTokenSecretManagerAzureSecret {
 }
 
 export interface NativeUserV3HttpBearerTokenSecretManagerGcpSecret {
+    /**
+     * The resource name of the secret version, as `projects/*&#47;secrets/*&#47;versions/*` or `projects/*&#47;locations/*&#47;secrets/*&#47;versions/*`.
+     */
+    name: pulumi.Input<string>;
+}
+
+export interface NativeUserV3HttpField {
+    /**
+     * Overwrite a field in an `application/x-www-form-urlencoded` request body when the client already sent that field. Set exactly one of `header`, `queryParam`, `jsonPath`, or `formField`.
+     */
+    formField?: pulumi.Input<inputs.NativeUserV3HttpFieldFormField | undefined>;
+    /**
+     * Inject the secret as an HTTP request header. Set exactly one of `header`, `queryParam`, `jsonPath`, or `formField`.
+     */
+    header?: pulumi.Input<inputs.NativeUserV3HttpFieldHeader | undefined>;
+    /**
+     * Overwrite every match of an RFC 9535 JSONPath in a JSON request body. Leaves the body unchanged when nothing matches. Set exactly one of `header`, `queryParam`, `jsonPath`, or `formField`.
+     */
+    jsonPath?: pulumi.Input<inputs.NativeUserV3HttpFieldJsonPath | undefined>;
+    /**
+     * Inject the secret as an HTTP query parameter. Set exactly one of `header`, `queryParam`, `jsonPath`, or `formField`.
+     */
+    queryParam?: pulumi.Input<inputs.NativeUserV3HttpFieldQueryParam | undefined>;
+}
+
+export interface NativeUserV3HttpFieldFormField {
+    /**
+     * The form field name, for example `clientSecret`.
+     */
+    key: pulumi.Input<string>;
+    /**
+     * The value to write for the form field. Set exactly one of `literal`, `literalWo`, `environmentVariable` or `secretManager`.
+     */
+    value: pulumi.Input<inputs.NativeUserV3HttpFieldFormFieldValue>;
+}
+
+export interface NativeUserV3HttpFieldFormFieldValue {
+    /**
+     * The name of an environment variable the connector reads the secret from.
+     */
+    environmentVariable?: pulumi.Input<string | undefined>;
+    /**
+     * The secret value itself. Stored in Terraform state; prefer `literalWo` or `environmentVariable` where possible.
+     */
+    literal?: pulumi.Input<string | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only secret value. This value is not stored in Terraform state, so it must stay in the configuration: any later change to this credential resends it. Requires Terraform 1.11+ and `literalWoVersion`.
+     */
+    literalWo?: pulumi.Input<string | undefined>;
+    /**
+     * Version trigger for `literalWo`. Increment this value to update the secret.
+     */
+    literalWoVersion?: pulumi.Input<number | undefined>;
+    /**
+     * A secret held in a cloud secret manager, fetched by the connector using its own cloud identity.
+     */
+    secretManager?: pulumi.Input<inputs.NativeUserV3HttpFieldFormFieldValueSecretManager | undefined>;
+}
+
+export interface NativeUserV3HttpFieldFormFieldValueSecretManager {
+    /**
+     * An AWS Secrets Manager secret. Set exactly one of `awsSecret`, `gcpSecret` or `azureSecret`.
+     */
+    awsSecret?: pulumi.Input<inputs.NativeUserV3HttpFieldFormFieldValueSecretManagerAwsSecret | undefined>;
+    /**
+     * An Azure Key Vault secret. Set exactly one of `awsSecret`, `gcpSecret` or `azureSecret`.
+     */
+    azureSecret?: pulumi.Input<inputs.NativeUserV3HttpFieldFormFieldValueSecretManagerAzureSecret | undefined>;
+    /**
+     * A GCP Secret Manager secret version. Set exactly one of `awsSecret`, `gcpSecret` or `azureSecret`.
+     */
+    gcpSecret?: pulumi.Input<inputs.NativeUserV3HttpFieldFormFieldValueSecretManagerGcpSecret | undefined>;
+}
+
+export interface NativeUserV3HttpFieldFormFieldValueSecretManagerAwsSecret {
+    /**
+     * The ARN of the secret. Use the extended form `<arn>:<json-key>:<version-stage>:<version-id>`, as in ECS task definitions, to select a JSON key or a version.
+     */
+    arn: pulumi.Input<string>;
+}
+
+export interface NativeUserV3HttpFieldFormFieldValueSecretManagerAzureSecret {
+    /**
+     * The secret identifier, as `https://<vault-name>.vault.azure.net/secrets/<name>[/<version>]`. Omitting the version reads the latest version.
+     */
+    url: pulumi.Input<string>;
+}
+
+export interface NativeUserV3HttpFieldFormFieldValueSecretManagerGcpSecret {
+    /**
+     * The resource name of the secret version, as `projects/*&#47;secrets/*&#47;versions/*` or `projects/*&#47;locations/*&#47;secrets/*&#47;versions/*`.
+     */
+    name: pulumi.Input<string>;
+}
+
+export interface NativeUserV3HttpFieldHeader {
+    /**
+     * The name of the header.
+     */
+    key: pulumi.Input<string>;
+    /**
+     * The header value. Set exactly one of `literal`, `literalWo`, `environmentVariable` or `secretManager`.
+     */
+    value: pulumi.Input<inputs.NativeUserV3HttpFieldHeaderValue>;
+}
+
+export interface NativeUserV3HttpFieldHeaderValue {
+    /**
+     * The name of an environment variable the connector reads the secret from.
+     */
+    environmentVariable?: pulumi.Input<string | undefined>;
+    /**
+     * The secret value itself. Stored in Terraform state; prefer `literalWo` or `environmentVariable` where possible.
+     */
+    literal?: pulumi.Input<string | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only secret value. This value is not stored in Terraform state, so it must stay in the configuration: any later change to this credential resends it. Requires Terraform 1.11+ and `literalWoVersion`.
+     */
+    literalWo?: pulumi.Input<string | undefined>;
+    /**
+     * Version trigger for `literalWo`. Increment this value to update the secret.
+     */
+    literalWoVersion?: pulumi.Input<number | undefined>;
+    /**
+     * A secret held in a cloud secret manager, fetched by the connector using its own cloud identity.
+     */
+    secretManager?: pulumi.Input<inputs.NativeUserV3HttpFieldHeaderValueSecretManager | undefined>;
+}
+
+export interface NativeUserV3HttpFieldHeaderValueSecretManager {
+    /**
+     * An AWS Secrets Manager secret. Set exactly one of `awsSecret`, `gcpSecret` or `azureSecret`.
+     */
+    awsSecret?: pulumi.Input<inputs.NativeUserV3HttpFieldHeaderValueSecretManagerAwsSecret | undefined>;
+    /**
+     * An Azure Key Vault secret. Set exactly one of `awsSecret`, `gcpSecret` or `azureSecret`.
+     */
+    azureSecret?: pulumi.Input<inputs.NativeUserV3HttpFieldHeaderValueSecretManagerAzureSecret | undefined>;
+    /**
+     * A GCP Secret Manager secret version. Set exactly one of `awsSecret`, `gcpSecret` or `azureSecret`.
+     */
+    gcpSecret?: pulumi.Input<inputs.NativeUserV3HttpFieldHeaderValueSecretManagerGcpSecret | undefined>;
+}
+
+export interface NativeUserV3HttpFieldHeaderValueSecretManagerAwsSecret {
+    /**
+     * The ARN of the secret. Use the extended form `<arn>:<json-key>:<version-stage>:<version-id>`, as in ECS task definitions, to select a JSON key or a version.
+     */
+    arn: pulumi.Input<string>;
+}
+
+export interface NativeUserV3HttpFieldHeaderValueSecretManagerAzureSecret {
+    /**
+     * The secret identifier, as `https://<vault-name>.vault.azure.net/secrets/<name>[/<version>]`. Omitting the version reads the latest version.
+     */
+    url: pulumi.Input<string>;
+}
+
+export interface NativeUserV3HttpFieldHeaderValueSecretManagerGcpSecret {
+    /**
+     * The resource name of the secret version, as `projects/*&#47;secrets/*&#47;versions/*` or `projects/*&#47;locations/*&#47;secrets/*&#47;versions/*`.
+     */
+    name: pulumi.Input<string>;
+}
+
+export interface NativeUserV3HttpFieldJsonPath {
+    /**
+     * The RFC 9535 JSONPath, for example `$.auth.client_secret`.
+     */
+    key: pulumi.Input<string>;
+    /**
+     * The value to write at matching JSONPath locations. Set exactly one of `literal`, `literalWo`, `environmentVariable` or `secretManager`.
+     */
+    value: pulumi.Input<inputs.NativeUserV3HttpFieldJsonPathValue>;
+}
+
+export interface NativeUserV3HttpFieldJsonPathValue {
+    /**
+     * The name of an environment variable the connector reads the secret from.
+     */
+    environmentVariable?: pulumi.Input<string | undefined>;
+    /**
+     * The secret value itself. Stored in Terraform state; prefer `literalWo` or `environmentVariable` where possible.
+     */
+    literal?: pulumi.Input<string | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only secret value. This value is not stored in Terraform state, so it must stay in the configuration: any later change to this credential resends it. Requires Terraform 1.11+ and `literalWoVersion`.
+     */
+    literalWo?: pulumi.Input<string | undefined>;
+    /**
+     * Version trigger for `literalWo`. Increment this value to update the secret.
+     */
+    literalWoVersion?: pulumi.Input<number | undefined>;
+    /**
+     * A secret held in a cloud secret manager, fetched by the connector using its own cloud identity.
+     */
+    secretManager?: pulumi.Input<inputs.NativeUserV3HttpFieldJsonPathValueSecretManager | undefined>;
+}
+
+export interface NativeUserV3HttpFieldJsonPathValueSecretManager {
+    /**
+     * An AWS Secrets Manager secret. Set exactly one of `awsSecret`, `gcpSecret` or `azureSecret`.
+     */
+    awsSecret?: pulumi.Input<inputs.NativeUserV3HttpFieldJsonPathValueSecretManagerAwsSecret | undefined>;
+    /**
+     * An Azure Key Vault secret. Set exactly one of `awsSecret`, `gcpSecret` or `azureSecret`.
+     */
+    azureSecret?: pulumi.Input<inputs.NativeUserV3HttpFieldJsonPathValueSecretManagerAzureSecret | undefined>;
+    /**
+     * A GCP Secret Manager secret version. Set exactly one of `awsSecret`, `gcpSecret` or `azureSecret`.
+     */
+    gcpSecret?: pulumi.Input<inputs.NativeUserV3HttpFieldJsonPathValueSecretManagerGcpSecret | undefined>;
+}
+
+export interface NativeUserV3HttpFieldJsonPathValueSecretManagerAwsSecret {
+    /**
+     * The ARN of the secret. Use the extended form `<arn>:<json-key>:<version-stage>:<version-id>`, as in ECS task definitions, to select a JSON key or a version.
+     */
+    arn: pulumi.Input<string>;
+}
+
+export interface NativeUserV3HttpFieldJsonPathValueSecretManagerAzureSecret {
+    /**
+     * The secret identifier, as `https://<vault-name>.vault.azure.net/secrets/<name>[/<version>]`. Omitting the version reads the latest version.
+     */
+    url: pulumi.Input<string>;
+}
+
+export interface NativeUserV3HttpFieldJsonPathValueSecretManagerGcpSecret {
+    /**
+     * The resource name of the secret version, as `projects/*&#47;secrets/*&#47;versions/*` or `projects/*&#47;locations/*&#47;secrets/*&#47;versions/*`.
+     */
+    name: pulumi.Input<string>;
+}
+
+export interface NativeUserV3HttpFieldQueryParam {
+    /**
+     * The name of the query parameter.
+     */
+    key: pulumi.Input<string>;
+    /**
+     * The query parameter value. Set exactly one of `literal`, `literalWo`, `environmentVariable` or `secretManager`.
+     */
+    value: pulumi.Input<inputs.NativeUserV3HttpFieldQueryParamValue>;
+}
+
+export interface NativeUserV3HttpFieldQueryParamValue {
+    /**
+     * The name of an environment variable the connector reads the secret from.
+     */
+    environmentVariable?: pulumi.Input<string | undefined>;
+    /**
+     * The secret value itself. Stored in Terraform state; prefer `literalWo` or `environmentVariable` where possible.
+     */
+    literal?: pulumi.Input<string | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only secret value. This value is not stored in Terraform state, so it must stay in the configuration: any later change to this credential resends it. Requires Terraform 1.11+ and `literalWoVersion`.
+     */
+    literalWo?: pulumi.Input<string | undefined>;
+    /**
+     * Version trigger for `literalWo`. Increment this value to update the secret.
+     */
+    literalWoVersion?: pulumi.Input<number | undefined>;
+    /**
+     * A secret held in a cloud secret manager, fetched by the connector using its own cloud identity.
+     */
+    secretManager?: pulumi.Input<inputs.NativeUserV3HttpFieldQueryParamValueSecretManager | undefined>;
+}
+
+export interface NativeUserV3HttpFieldQueryParamValueSecretManager {
+    /**
+     * An AWS Secrets Manager secret. Set exactly one of `awsSecret`, `gcpSecret` or `azureSecret`.
+     */
+    awsSecret?: pulumi.Input<inputs.NativeUserV3HttpFieldQueryParamValueSecretManagerAwsSecret | undefined>;
+    /**
+     * An Azure Key Vault secret. Set exactly one of `awsSecret`, `gcpSecret` or `azureSecret`.
+     */
+    azureSecret?: pulumi.Input<inputs.NativeUserV3HttpFieldQueryParamValueSecretManagerAzureSecret | undefined>;
+    /**
+     * A GCP Secret Manager secret version. Set exactly one of `awsSecret`, `gcpSecret` or `azureSecret`.
+     */
+    gcpSecret?: pulumi.Input<inputs.NativeUserV3HttpFieldQueryParamValueSecretManagerGcpSecret | undefined>;
+}
+
+export interface NativeUserV3HttpFieldQueryParamValueSecretManagerAwsSecret {
+    /**
+     * The ARN of the secret. Use the extended form `<arn>:<json-key>:<version-stage>:<version-id>`, as in ECS task definitions, to select a JSON key or a version.
+     */
+    arn: pulumi.Input<string>;
+}
+
+export interface NativeUserV3HttpFieldQueryParamValueSecretManagerAzureSecret {
+    /**
+     * The secret identifier, as `https://<vault-name>.vault.azure.net/secrets/<name>[/<version>]`. Omitting the version reads the latest version.
+     */
+    url: pulumi.Input<string>;
+}
+
+export interface NativeUserV3HttpFieldQueryParamValueSecretManagerGcpSecret {
     /**
      * The resource name of the secret version, as `projects/*&#47;secrets/*&#47;versions/*` or `projects/*&#47;locations/*&#47;secrets/*&#47;versions/*`.
      */

@@ -134,6 +134,35 @@ import (
 //			if err != nil {
 //				return err
 //			}
+//			// HTTP multi-field and request body injection. Body targets (json_path and
+//			// form_field) overwrite only values the client already sent.
+//			_, err = formal.NewNativeUserV3(ctx, "http_body", &formal.NativeUserV3Args{
+//				Http: &formal.NativeUserV3HttpArgs{
+//					Fields: formal.NativeUserV3HttpFieldArray{
+//						&formal.NativeUserV3HttpFieldArgs{
+//							FormField: &formal.NativeUserV3HttpFieldFormFieldArgs{
+//								Value: &formal.NativeUserV3HttpFieldFormFieldValueArgs{
+//									EnvironmentVariable: pulumi.String("OAUTH_CLIENT_SECRET"),
+//								},
+//								Key: pulumi.String("client_secret"),
+//							},
+//						},
+//						&formal.NativeUserV3HttpFieldArgs{
+//							JsonPath: &formal.NativeUserV3HttpFieldJsonPathArgs{
+//								Value: &formal.NativeUserV3HttpFieldJsonPathValueArgs{
+//									EnvironmentVariable: pulumi.String("OAUTH_CLIENT_SECRET"),
+//								},
+//								Key: pulumi.String("$.auth.client_secret"),
+//							},
+//						},
+//					},
+//				},
+//				ResourceId: api.ID(),
+//				Label:      pulumi.String("oauth-client"),
+//			})
+//			if err != nil {
+//				return err
+//			}
 //			// Credentials resolved at connection time by a hook running on the connector,
 //			// for example to mint short-lived credentials from a secrets manager.
 //			_, err = formal.NewNativeUserV3(ctx, "from_hook", &formal.NativeUserV3Args{
@@ -228,6 +257,8 @@ type NativeUserV3 struct {
 	GcpIam NativeUserV3GcpIamPtrOutput `pulumi:"gcpIam"`
 	// Credentials resolved on the connector by running a hook.
 	Hook NativeUserV3HookPtrOutput `pulumi:"hook"`
+	// HTTP authentication injecting one or more headers, query parameters, JSON body paths, or form-encoded body fields. Body targets overwrite only values the client already sent.
+	Http NativeUserV3HttpPtrOutput `pulumi:"http"`
 	// HTTP API key authentication, sent as a header.
 	HttpApiKeyHeader NativeUserV3HttpApiKeyHeaderPtrOutput `pulumi:"httpApiKeyHeader"`
 	// HTTP API key authentication, sent as a query parameter.
@@ -310,6 +341,8 @@ type nativeUserV3State struct {
 	GcpIam *NativeUserV3GcpIam `pulumi:"gcpIam"`
 	// Credentials resolved on the connector by running a hook.
 	Hook *NativeUserV3Hook `pulumi:"hook"`
+	// HTTP authentication injecting one or more headers, query parameters, JSON body paths, or form-encoded body fields. Body targets overwrite only values the client already sent.
+	Http *NativeUserV3Http `pulumi:"http"`
 	// HTTP API key authentication, sent as a header.
 	HttpApiKeyHeader *NativeUserV3HttpApiKeyHeader `pulumi:"httpApiKeyHeader"`
 	// HTTP API key authentication, sent as a query parameter.
@@ -357,6 +390,8 @@ type NativeUserV3State struct {
 	GcpIam NativeUserV3GcpIamPtrInput
 	// Credentials resolved on the connector by running a hook.
 	Hook NativeUserV3HookPtrInput
+	// HTTP authentication injecting one or more headers, query parameters, JSON body paths, or form-encoded body fields. Body targets overwrite only values the client already sent.
+	Http NativeUserV3HttpPtrInput
 	// HTTP API key authentication, sent as a header.
 	HttpApiKeyHeader NativeUserV3HttpApiKeyHeaderPtrInput
 	// HTTP API key authentication, sent as a query parameter.
@@ -412,6 +447,8 @@ type nativeUserV3Args struct {
 	GcpIam *NativeUserV3GcpIam `pulumi:"gcpIam"`
 	// Credentials resolved on the connector by running a hook.
 	Hook *NativeUserV3Hook `pulumi:"hook"`
+	// HTTP authentication injecting one or more headers, query parameters, JSON body paths, or form-encoded body fields. Body targets overwrite only values the client already sent.
+	Http *NativeUserV3Http `pulumi:"http"`
 	// HTTP API key authentication, sent as a header.
 	HttpApiKeyHeader *NativeUserV3HttpApiKeyHeader `pulumi:"httpApiKeyHeader"`
 	// HTTP API key authentication, sent as a query parameter.
@@ -456,6 +493,8 @@ type NativeUserV3Args struct {
 	GcpIam NativeUserV3GcpIamPtrInput
 	// Credentials resolved on the connector by running a hook.
 	Hook NativeUserV3HookPtrInput
+	// HTTP authentication injecting one or more headers, query parameters, JSON body paths, or form-encoded body fields. Body targets overwrite only values the client already sent.
+	Http NativeUserV3HttpPtrInput
 	// HTTP API key authentication, sent as a header.
 	HttpApiKeyHeader NativeUserV3HttpApiKeyHeaderPtrInput
 	// HTTP API key authentication, sent as a query parameter.
@@ -606,6 +645,11 @@ func (o NativeUserV3Output) GcpIam() NativeUserV3GcpIamPtrOutput {
 // Credentials resolved on the connector by running a hook.
 func (o NativeUserV3Output) Hook() NativeUserV3HookPtrOutput {
 	return o.ApplyT(func(v *NativeUserV3) NativeUserV3HookPtrOutput { return v.Hook }).(NativeUserV3HookPtrOutput)
+}
+
+// HTTP authentication injecting one or more headers, query parameters, JSON body paths, or form-encoded body fields. Body targets overwrite only values the client already sent.
+func (o NativeUserV3Output) Http() NativeUserV3HttpPtrOutput {
+	return o.ApplyT(func(v *NativeUserV3) NativeUserV3HttpPtrOutput { return v.Http }).(NativeUserV3HttpPtrOutput)
 }
 
 // HTTP API key authentication, sent as a header.

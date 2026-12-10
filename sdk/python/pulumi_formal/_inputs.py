@@ -113,6 +113,8 @@ __all__ = [
     'NativeUserV3HookSecretAzureSecretArgsDict',
     'NativeUserV3HookSecretGcpSecretArgs',
     'NativeUserV3HookSecretGcpSecretArgsDict',
+    'NativeUserV3HttpArgs',
+    'NativeUserV3HttpArgsDict',
     'NativeUserV3HttpApiKeyHeaderArgs',
     'NativeUserV3HttpApiKeyHeaderArgsDict',
     'NativeUserV3HttpApiKeyHeaderValueArgs',
@@ -161,6 +163,56 @@ __all__ = [
     'NativeUserV3HttpBearerTokenSecretManagerAzureSecretArgsDict',
     'NativeUserV3HttpBearerTokenSecretManagerGcpSecretArgs',
     'NativeUserV3HttpBearerTokenSecretManagerGcpSecretArgsDict',
+    'NativeUserV3HttpFieldArgs',
+    'NativeUserV3HttpFieldArgsDict',
+    'NativeUserV3HttpFieldFormFieldArgs',
+    'NativeUserV3HttpFieldFormFieldArgsDict',
+    'NativeUserV3HttpFieldFormFieldValueArgs',
+    'NativeUserV3HttpFieldFormFieldValueArgsDict',
+    'NativeUserV3HttpFieldFormFieldValueSecretManagerArgs',
+    'NativeUserV3HttpFieldFormFieldValueSecretManagerArgsDict',
+    'NativeUserV3HttpFieldFormFieldValueSecretManagerAwsSecretArgs',
+    'NativeUserV3HttpFieldFormFieldValueSecretManagerAwsSecretArgsDict',
+    'NativeUserV3HttpFieldFormFieldValueSecretManagerAzureSecretArgs',
+    'NativeUserV3HttpFieldFormFieldValueSecretManagerAzureSecretArgsDict',
+    'NativeUserV3HttpFieldFormFieldValueSecretManagerGcpSecretArgs',
+    'NativeUserV3HttpFieldFormFieldValueSecretManagerGcpSecretArgsDict',
+    'NativeUserV3HttpFieldHeaderArgs',
+    'NativeUserV3HttpFieldHeaderArgsDict',
+    'NativeUserV3HttpFieldHeaderValueArgs',
+    'NativeUserV3HttpFieldHeaderValueArgsDict',
+    'NativeUserV3HttpFieldHeaderValueSecretManagerArgs',
+    'NativeUserV3HttpFieldHeaderValueSecretManagerArgsDict',
+    'NativeUserV3HttpFieldHeaderValueSecretManagerAwsSecretArgs',
+    'NativeUserV3HttpFieldHeaderValueSecretManagerAwsSecretArgsDict',
+    'NativeUserV3HttpFieldHeaderValueSecretManagerAzureSecretArgs',
+    'NativeUserV3HttpFieldHeaderValueSecretManagerAzureSecretArgsDict',
+    'NativeUserV3HttpFieldHeaderValueSecretManagerGcpSecretArgs',
+    'NativeUserV3HttpFieldHeaderValueSecretManagerGcpSecretArgsDict',
+    'NativeUserV3HttpFieldJsonPathArgs',
+    'NativeUserV3HttpFieldJsonPathArgsDict',
+    'NativeUserV3HttpFieldJsonPathValueArgs',
+    'NativeUserV3HttpFieldJsonPathValueArgsDict',
+    'NativeUserV3HttpFieldJsonPathValueSecretManagerArgs',
+    'NativeUserV3HttpFieldJsonPathValueSecretManagerArgsDict',
+    'NativeUserV3HttpFieldJsonPathValueSecretManagerAwsSecretArgs',
+    'NativeUserV3HttpFieldJsonPathValueSecretManagerAwsSecretArgsDict',
+    'NativeUserV3HttpFieldJsonPathValueSecretManagerAzureSecretArgs',
+    'NativeUserV3HttpFieldJsonPathValueSecretManagerAzureSecretArgsDict',
+    'NativeUserV3HttpFieldJsonPathValueSecretManagerGcpSecretArgs',
+    'NativeUserV3HttpFieldJsonPathValueSecretManagerGcpSecretArgsDict',
+    'NativeUserV3HttpFieldQueryParamArgs',
+    'NativeUserV3HttpFieldQueryParamArgsDict',
+    'NativeUserV3HttpFieldQueryParamValueArgs',
+    'NativeUserV3HttpFieldQueryParamValueArgsDict',
+    'NativeUserV3HttpFieldQueryParamValueSecretManagerArgs',
+    'NativeUserV3HttpFieldQueryParamValueSecretManagerArgsDict',
+    'NativeUserV3HttpFieldQueryParamValueSecretManagerAwsSecretArgs',
+    'NativeUserV3HttpFieldQueryParamValueSecretManagerAwsSecretArgsDict',
+    'NativeUserV3HttpFieldQueryParamValueSecretManagerAzureSecretArgs',
+    'NativeUserV3HttpFieldQueryParamValueSecretManagerAzureSecretArgsDict',
+    'NativeUserV3HttpFieldQueryParamValueSecretManagerGcpSecretArgs',
+    'NativeUserV3HttpFieldQueryParamValueSecretManagerGcpSecretArgsDict',
     'NativeUserV3KubernetesInlineArgs',
     'NativeUserV3KubernetesInlineArgsDict',
     'NativeUserV3KubernetesInlineKubeconfigArgs',
@@ -3249,7 +3301,7 @@ class NativeUserV3HookArgsDict(TypedDict):
     """
     output_type: pulumi.Input[_builtins.str]
     """
-    The credential shape the hook must return, so the connector can validate its result. One of: `basic`, `aws_iam`, `aws_iam_role`, `gcp_iam`, `azure_iam`, `kubernetes_path`, `kubernetes_inline`, `ssh_key`, `snowflake_key`, `http_basic`, `http_bearer`, `http_api_key_header`, `http_api_key_query`.
+    The credential shape the hook must return, so the connector can validate its result. One of: `basic`, `aws_iam`, `aws_iam_role`, `gcp_iam`, `azure_iam`, `kubernetes_path`, `kubernetes_inline`, `ssh_key`, `snowflake_key`, `http_basic`, `http_bearer`, `http_api_key_header`, `http_api_key_query`, `http`.
     """
     allowlisted_env_variables: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
@@ -3274,7 +3326,7 @@ class NativeUserV3HookArgs:
                  secrets: pulumi.Input[Optional[Sequence[pulumi.Input['NativeUserV3HookSecretArgs']]]] = None):
         """
         :param pulumi.Input[_builtins.str] code: The TypeScript or JavaScript source of the hook, in the same form as `formal_hook.code`.
-        :param pulumi.Input[_builtins.str] output_type: The credential shape the hook must return, so the connector can validate its result. One of: `basic`, `aws_iam`, `aws_iam_role`, `gcp_iam`, `azure_iam`, `kubernetes_path`, `kubernetes_inline`, `ssh_key`, `snowflake_key`, `http_basic`, `http_bearer`, `http_api_key_header`, `http_api_key_query`.
+        :param pulumi.Input[_builtins.str] output_type: The credential shape the hook must return, so the connector can validate its result. One of: `basic`, `aws_iam`, `aws_iam_role`, `gcp_iam`, `azure_iam`, `kubernetes_path`, `kubernetes_inline`, `ssh_key`, `snowflake_key`, `http_basic`, `http_bearer`, `http_api_key_header`, `http_api_key_query`, `http`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowlisted_env_variables: Environment variables the hook may read.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowlisted_network_hosts: Network hosts the hook may access.
         :param pulumi.Input[Sequence[pulumi.Input['NativeUserV3HookSecretArgs']]] secrets: A secret manager reference the connector resolves and passes to the hook as its fourth argument, `secrets`, keyed by `name`.
@@ -3304,7 +3356,7 @@ class NativeUserV3HookArgs:
     @pulumi.getter(name="outputType")
     def output_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The credential shape the hook must return, so the connector can validate its result. One of: `basic`, `aws_iam`, `aws_iam_role`, `gcp_iam`, `azure_iam`, `kubernetes_path`, `kubernetes_inline`, `ssh_key`, `snowflake_key`, `http_basic`, `http_bearer`, `http_api_key_header`, `http_api_key_query`.
+        The credential shape the hook must return, so the connector can validate its result. One of: `basic`, `aws_iam`, `aws_iam_role`, `gcp_iam`, `azure_iam`, `kubernetes_path`, `kubernetes_inline`, `ssh_key`, `snowflake_key`, `http_basic`, `http_bearer`, `http_api_key_header`, `http_api_key_query`, `http`.
         """
         return pulumi.get(self, "output_type")
 
@@ -3519,6 +3571,35 @@ class NativeUserV3HookSecretGcpSecretArgs:
     @name.setter
     def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
+
+
+class NativeUserV3HttpArgsDict(TypedDict):
+    fields: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['NativeUserV3HttpFieldArgsDict']]]]]
+    """
+    A credential field to inject. Set exactly one of `header`, `query_param`, `json_path`, or `form_field`.
+    """
+
+@pulumi.input_type
+class NativeUserV3HttpArgs:
+    def __init__(__self__, *,
+                 fields: pulumi.Input[Optional[Sequence[pulumi.Input['NativeUserV3HttpFieldArgs']]]] = None):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input['NativeUserV3HttpFieldArgs']]] fields: A credential field to inject. Set exactly one of `header`, `query_param`, `json_path`, or `form_field`.
+        """
+        if fields is not None:
+            pulumi.set(__self__, "fields", fields)
+
+    @_builtins.property
+    @pulumi.getter
+    def fields(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['NativeUserV3HttpFieldArgs']]]]:
+        """
+        A credential field to inject. Set exactly one of `header`, `query_param`, `json_path`, or `form_field`.
+        """
+        return pulumi.get(self, "fields")
+
+    @fields.setter
+    def fields(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['NativeUserV3HttpFieldArgs']]]]):
+        pulumi.set(self, "fields", value)
 
 
 class NativeUserV3HttpApiKeyHeaderArgsDict(TypedDict):
@@ -4768,6 +4849,1343 @@ class NativeUserV3HttpBearerTokenSecretManagerGcpSecretArgsDict(TypedDict):
 
 @pulumi.input_type
 class NativeUserV3HttpBearerTokenSecretManagerGcpSecretArgs:
+    def __init__(__self__, *,
+                 name: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] name: The resource name of the secret version, as `projects/*/secrets/*/versions/*` or `projects/*/locations/*/secrets/*/versions/*`.
+        """
+        pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        """
+        The resource name of the secret version, as `projects/*/secrets/*/versions/*` or `projects/*/locations/*/secrets/*/versions/*`.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+
+class NativeUserV3HttpFieldArgsDict(TypedDict):
+    form_field: NotRequired[pulumi.Input[Optional['NativeUserV3HttpFieldFormFieldArgsDict']]]
+    """
+    Overwrite a field in an `application/x-www-form-urlencoded` request body when the client already sent that field. Set exactly one of `header`, `query_param`, `json_path`, or `form_field`.
+    """
+    header: NotRequired[pulumi.Input[Optional['NativeUserV3HttpFieldHeaderArgsDict']]]
+    """
+    Inject the secret as an HTTP request header. Set exactly one of `header`, `query_param`, `json_path`, or `form_field`.
+    """
+    json_path: NotRequired[pulumi.Input[Optional['NativeUserV3HttpFieldJsonPathArgsDict']]]
+    """
+    Overwrite every match of an RFC 9535 JSONPath in a JSON request body. Leaves the body unchanged when nothing matches. Set exactly one of `header`, `query_param`, `json_path`, or `form_field`.
+    """
+    query_param: NotRequired[pulumi.Input[Optional['NativeUserV3HttpFieldQueryParamArgsDict']]]
+    """
+    Inject the secret as an HTTP query parameter. Set exactly one of `header`, `query_param`, `json_path`, or `form_field`.
+    """
+
+@pulumi.input_type
+class NativeUserV3HttpFieldArgs:
+    def __init__(__self__, *,
+                 form_field: pulumi.Input[Optional['NativeUserV3HttpFieldFormFieldArgs']] = None,
+                 header: pulumi.Input[Optional['NativeUserV3HttpFieldHeaderArgs']] = None,
+                 json_path: pulumi.Input[Optional['NativeUserV3HttpFieldJsonPathArgs']] = None,
+                 query_param: pulumi.Input[Optional['NativeUserV3HttpFieldQueryParamArgs']] = None):
+        """
+        :param pulumi.Input['NativeUserV3HttpFieldFormFieldArgs'] form_field: Overwrite a field in an `application/x-www-form-urlencoded` request body when the client already sent that field. Set exactly one of `header`, `query_param`, `json_path`, or `form_field`.
+        :param pulumi.Input['NativeUserV3HttpFieldHeaderArgs'] header: Inject the secret as an HTTP request header. Set exactly one of `header`, `query_param`, `json_path`, or `form_field`.
+        :param pulumi.Input['NativeUserV3HttpFieldJsonPathArgs'] json_path: Overwrite every match of an RFC 9535 JSONPath in a JSON request body. Leaves the body unchanged when nothing matches. Set exactly one of `header`, `query_param`, `json_path`, or `form_field`.
+        :param pulumi.Input['NativeUserV3HttpFieldQueryParamArgs'] query_param: Inject the secret as an HTTP query parameter. Set exactly one of `header`, `query_param`, `json_path`, or `form_field`.
+        """
+        if form_field is not None:
+            pulumi.set(__self__, "form_field", form_field)
+        if header is not None:
+            pulumi.set(__self__, "header", header)
+        if json_path is not None:
+            pulumi.set(__self__, "json_path", json_path)
+        if query_param is not None:
+            pulumi.set(__self__, "query_param", query_param)
+
+    @_builtins.property
+    @pulumi.getter(name="formField")
+    def form_field(self) -> pulumi.Input[Optional['NativeUserV3HttpFieldFormFieldArgs']]:
+        """
+        Overwrite a field in an `application/x-www-form-urlencoded` request body when the client already sent that field. Set exactly one of `header`, `query_param`, `json_path`, or `form_field`.
+        """
+        return pulumi.get(self, "form_field")
+
+    @form_field.setter
+    def form_field(self, value: pulumi.Input[Optional['NativeUserV3HttpFieldFormFieldArgs']]):
+        pulumi.set(self, "form_field", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def header(self) -> pulumi.Input[Optional['NativeUserV3HttpFieldHeaderArgs']]:
+        """
+        Inject the secret as an HTTP request header. Set exactly one of `header`, `query_param`, `json_path`, or `form_field`.
+        """
+        return pulumi.get(self, "header")
+
+    @header.setter
+    def header(self, value: pulumi.Input[Optional['NativeUserV3HttpFieldHeaderArgs']]):
+        pulumi.set(self, "header", value)
+
+    @_builtins.property
+    @pulumi.getter(name="jsonPath")
+    def json_path(self) -> pulumi.Input[Optional['NativeUserV3HttpFieldJsonPathArgs']]:
+        """
+        Overwrite every match of an RFC 9535 JSONPath in a JSON request body. Leaves the body unchanged when nothing matches. Set exactly one of `header`, `query_param`, `json_path`, or `form_field`.
+        """
+        return pulumi.get(self, "json_path")
+
+    @json_path.setter
+    def json_path(self, value: pulumi.Input[Optional['NativeUserV3HttpFieldJsonPathArgs']]):
+        pulumi.set(self, "json_path", value)
+
+    @_builtins.property
+    @pulumi.getter(name="queryParam")
+    def query_param(self) -> pulumi.Input[Optional['NativeUserV3HttpFieldQueryParamArgs']]:
+        """
+        Inject the secret as an HTTP query parameter. Set exactly one of `header`, `query_param`, `json_path`, or `form_field`.
+        """
+        return pulumi.get(self, "query_param")
+
+    @query_param.setter
+    def query_param(self, value: pulumi.Input[Optional['NativeUserV3HttpFieldQueryParamArgs']]):
+        pulumi.set(self, "query_param", value)
+
+
+class NativeUserV3HttpFieldFormFieldArgsDict(TypedDict):
+    key: pulumi.Input[_builtins.str]
+    """
+    The form field name, for example `client_secret`.
+    """
+    value: pulumi.Input['NativeUserV3HttpFieldFormFieldValueArgsDict']
+    """
+    The value to write for the form field. Set exactly one of `literal`, `literal_wo`, `environment_variable` or `secret_manager`.
+    """
+
+@pulumi.input_type
+class NativeUserV3HttpFieldFormFieldArgs:
+    def __init__(__self__, *,
+                 key: pulumi.Input[_builtins.str],
+                 value: pulumi.Input['NativeUserV3HttpFieldFormFieldValueArgs']):
+        """
+        :param pulumi.Input[_builtins.str] key: The form field name, for example `client_secret`.
+        :param pulumi.Input['NativeUserV3HttpFieldFormFieldValueArgs'] value: The value to write for the form field. Set exactly one of `literal`, `literal_wo`, `environment_variable` or `secret_manager`.
+        """
+        pulumi.set(__self__, "key", key)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> pulumi.Input[_builtins.str]:
+        """
+        The form field name, for example `client_secret`.
+        """
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input['NativeUserV3HttpFieldFormFieldValueArgs']:
+        """
+        The value to write for the form field. Set exactly one of `literal`, `literal_wo`, `environment_variable` or `secret_manager`.
+        """
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input['NativeUserV3HttpFieldFormFieldValueArgs']):
+        pulumi.set(self, "value", value)
+
+
+class NativeUserV3HttpFieldFormFieldValueArgsDict(TypedDict):
+    environment_variable: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The name of an environment variable the connector reads the secret from.
+    """
+    literal: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The secret value itself. Stored in Terraform state; prefer `literal_wo` or `environment_variable` where possible.
+    """
+    literal_wo: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+    Write-only secret value. This value is not stored in Terraform state, so it must stay in the configuration: any later change to this credential resends it. Requires Terraform 1.11+ and `literal_wo_version`.
+    """
+    literal_wo_version: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Version trigger for `literal_wo`. Increment this value to update the secret.
+    """
+    secret_manager: NotRequired[pulumi.Input[Optional['NativeUserV3HttpFieldFormFieldValueSecretManagerArgsDict']]]
+    """
+    A secret held in a cloud secret manager, fetched by the connector using its own cloud identity.
+    """
+
+@pulumi.input_type
+class NativeUserV3HttpFieldFormFieldValueArgs:
+    def __init__(__self__, *,
+                 environment_variable: pulumi.Input[Optional[_builtins.str]] = None,
+                 literal: pulumi.Input[Optional[_builtins.str]] = None,
+                 literal_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 literal_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
+                 secret_manager: pulumi.Input[Optional['NativeUserV3HttpFieldFormFieldValueSecretManagerArgs']] = None):
+        """
+        :param pulumi.Input[_builtins.str] environment_variable: The name of an environment variable the connector reads the secret from.
+        :param pulumi.Input[_builtins.str] literal: The secret value itself. Stored in Terraform state; prefer `literal_wo` or `environment_variable` where possible.
+        :param pulumi.Input[_builtins.str] literal_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               Write-only secret value. This value is not stored in Terraform state, so it must stay in the configuration: any later change to this credential resends it. Requires Terraform 1.11+ and `literal_wo_version`.
+        :param pulumi.Input[_builtins.int] literal_wo_version: Version trigger for `literal_wo`. Increment this value to update the secret.
+        :param pulumi.Input['NativeUserV3HttpFieldFormFieldValueSecretManagerArgs'] secret_manager: A secret held in a cloud secret manager, fetched by the connector using its own cloud identity.
+        """
+        if environment_variable is not None:
+            pulumi.set(__self__, "environment_variable", environment_variable)
+        if literal is not None:
+            pulumi.set(__self__, "literal", literal)
+        if literal_wo is not None:
+            pulumi.set(__self__, "literal_wo", literal_wo)
+        if literal_wo_version is not None:
+            pulumi.set(__self__, "literal_wo_version", literal_wo_version)
+        if secret_manager is not None:
+            pulumi.set(__self__, "secret_manager", secret_manager)
+
+    @_builtins.property
+    @pulumi.getter(name="environmentVariable")
+    def environment_variable(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The name of an environment variable the connector reads the secret from.
+        """
+        return pulumi.get(self, "environment_variable")
+
+    @environment_variable.setter
+    def environment_variable(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "environment_variable", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def literal(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The secret value itself. Stored in Terraform state; prefer `literal_wo` or `environment_variable` where possible.
+        """
+        return pulumi.get(self, "literal")
+
+    @literal.setter
+    def literal(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "literal", value)
+
+    @_builtins.property
+    @pulumi.getter(name="literalWo")
+    def literal_wo(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        Write-only secret value. This value is not stored in Terraform state, so it must stay in the configuration: any later change to this credential resends it. Requires Terraform 1.11+ and `literal_wo_version`.
+        """
+        return pulumi.get(self, "literal_wo")
+
+    @literal_wo.setter
+    def literal_wo(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "literal_wo", value)
+
+    @_builtins.property
+    @pulumi.getter(name="literalWoVersion")
+    def literal_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Version trigger for `literal_wo`. Increment this value to update the secret.
+        """
+        return pulumi.get(self, "literal_wo_version")
+
+    @literal_wo_version.setter
+    def literal_wo_version(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "literal_wo_version", value)
+
+    @_builtins.property
+    @pulumi.getter(name="secretManager")
+    def secret_manager(self) -> pulumi.Input[Optional['NativeUserV3HttpFieldFormFieldValueSecretManagerArgs']]:
+        """
+        A secret held in a cloud secret manager, fetched by the connector using its own cloud identity.
+        """
+        return pulumi.get(self, "secret_manager")
+
+    @secret_manager.setter
+    def secret_manager(self, value: pulumi.Input[Optional['NativeUserV3HttpFieldFormFieldValueSecretManagerArgs']]):
+        pulumi.set(self, "secret_manager", value)
+
+
+class NativeUserV3HttpFieldFormFieldValueSecretManagerArgsDict(TypedDict):
+    aws_secret: NotRequired[pulumi.Input[Optional['NativeUserV3HttpFieldFormFieldValueSecretManagerAwsSecretArgsDict']]]
+    """
+    An AWS Secrets Manager secret. Set exactly one of `aws_secret`, `gcp_secret` or `azure_secret`.
+    """
+    azure_secret: NotRequired[pulumi.Input[Optional['NativeUserV3HttpFieldFormFieldValueSecretManagerAzureSecretArgsDict']]]
+    """
+    An Azure Key Vault secret. Set exactly one of `aws_secret`, `gcp_secret` or `azure_secret`.
+    """
+    gcp_secret: NotRequired[pulumi.Input[Optional['NativeUserV3HttpFieldFormFieldValueSecretManagerGcpSecretArgsDict']]]
+    """
+    A GCP Secret Manager secret version. Set exactly one of `aws_secret`, `gcp_secret` or `azure_secret`.
+    """
+
+@pulumi.input_type
+class NativeUserV3HttpFieldFormFieldValueSecretManagerArgs:
+    def __init__(__self__, *,
+                 aws_secret: pulumi.Input[Optional['NativeUserV3HttpFieldFormFieldValueSecretManagerAwsSecretArgs']] = None,
+                 azure_secret: pulumi.Input[Optional['NativeUserV3HttpFieldFormFieldValueSecretManagerAzureSecretArgs']] = None,
+                 gcp_secret: pulumi.Input[Optional['NativeUserV3HttpFieldFormFieldValueSecretManagerGcpSecretArgs']] = None):
+        """
+        :param pulumi.Input['NativeUserV3HttpFieldFormFieldValueSecretManagerAwsSecretArgs'] aws_secret: An AWS Secrets Manager secret. Set exactly one of `aws_secret`, `gcp_secret` or `azure_secret`.
+        :param pulumi.Input['NativeUserV3HttpFieldFormFieldValueSecretManagerAzureSecretArgs'] azure_secret: An Azure Key Vault secret. Set exactly one of `aws_secret`, `gcp_secret` or `azure_secret`.
+        :param pulumi.Input['NativeUserV3HttpFieldFormFieldValueSecretManagerGcpSecretArgs'] gcp_secret: A GCP Secret Manager secret version. Set exactly one of `aws_secret`, `gcp_secret` or `azure_secret`.
+        """
+        if aws_secret is not None:
+            pulumi.set(__self__, "aws_secret", aws_secret)
+        if azure_secret is not None:
+            pulumi.set(__self__, "azure_secret", azure_secret)
+        if gcp_secret is not None:
+            pulumi.set(__self__, "gcp_secret", gcp_secret)
+
+    @_builtins.property
+    @pulumi.getter(name="awsSecret")
+    def aws_secret(self) -> pulumi.Input[Optional['NativeUserV3HttpFieldFormFieldValueSecretManagerAwsSecretArgs']]:
+        """
+        An AWS Secrets Manager secret. Set exactly one of `aws_secret`, `gcp_secret` or `azure_secret`.
+        """
+        return pulumi.get(self, "aws_secret")
+
+    @aws_secret.setter
+    def aws_secret(self, value: pulumi.Input[Optional['NativeUserV3HttpFieldFormFieldValueSecretManagerAwsSecretArgs']]):
+        pulumi.set(self, "aws_secret", value)
+
+    @_builtins.property
+    @pulumi.getter(name="azureSecret")
+    def azure_secret(self) -> pulumi.Input[Optional['NativeUserV3HttpFieldFormFieldValueSecretManagerAzureSecretArgs']]:
+        """
+        An Azure Key Vault secret. Set exactly one of `aws_secret`, `gcp_secret` or `azure_secret`.
+        """
+        return pulumi.get(self, "azure_secret")
+
+    @azure_secret.setter
+    def azure_secret(self, value: pulumi.Input[Optional['NativeUserV3HttpFieldFormFieldValueSecretManagerAzureSecretArgs']]):
+        pulumi.set(self, "azure_secret", value)
+
+    @_builtins.property
+    @pulumi.getter(name="gcpSecret")
+    def gcp_secret(self) -> pulumi.Input[Optional['NativeUserV3HttpFieldFormFieldValueSecretManagerGcpSecretArgs']]:
+        """
+        A GCP Secret Manager secret version. Set exactly one of `aws_secret`, `gcp_secret` or `azure_secret`.
+        """
+        return pulumi.get(self, "gcp_secret")
+
+    @gcp_secret.setter
+    def gcp_secret(self, value: pulumi.Input[Optional['NativeUserV3HttpFieldFormFieldValueSecretManagerGcpSecretArgs']]):
+        pulumi.set(self, "gcp_secret", value)
+
+
+class NativeUserV3HttpFieldFormFieldValueSecretManagerAwsSecretArgsDict(TypedDict):
+    arn: pulumi.Input[_builtins.str]
+    """
+    The ARN of the secret. Use the extended form `<arn>:<json-key>:<version-stage>:<version-id>`, as in ECS task definitions, to select a JSON key or a version.
+    """
+
+@pulumi.input_type
+class NativeUserV3HttpFieldFormFieldValueSecretManagerAwsSecretArgs:
+    def __init__(__self__, *,
+                 arn: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] arn: The ARN of the secret. Use the extended form `<arn>:<json-key>:<version-stage>:<version-id>`, as in ECS task definitions, to select a JSON key or a version.
+        """
+        pulumi.set(__self__, "arn", arn)
+
+    @_builtins.property
+    @pulumi.getter
+    def arn(self) -> pulumi.Input[_builtins.str]:
+        """
+        The ARN of the secret. Use the extended form `<arn>:<json-key>:<version-stage>:<version-id>`, as in ECS task definitions, to select a JSON key or a version.
+        """
+        return pulumi.get(self, "arn")
+
+    @arn.setter
+    def arn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "arn", value)
+
+
+class NativeUserV3HttpFieldFormFieldValueSecretManagerAzureSecretArgsDict(TypedDict):
+    url: pulumi.Input[_builtins.str]
+    """
+    The secret identifier, as `https://<vault-name>.vault.azure.net/secrets/<name>[/<version>]`. Omitting the version reads the latest version.
+    """
+
+@pulumi.input_type
+class NativeUserV3HttpFieldFormFieldValueSecretManagerAzureSecretArgs:
+    def __init__(__self__, *,
+                 url: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] url: The secret identifier, as `https://<vault-name>.vault.azure.net/secrets/<name>[/<version>]`. Omitting the version reads the latest version.
+        """
+        pulumi.set(__self__, "url", url)
+
+    @_builtins.property
+    @pulumi.getter
+    def url(self) -> pulumi.Input[_builtins.str]:
+        """
+        The secret identifier, as `https://<vault-name>.vault.azure.net/secrets/<name>[/<version>]`. Omitting the version reads the latest version.
+        """
+        return pulumi.get(self, "url")
+
+    @url.setter
+    def url(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "url", value)
+
+
+class NativeUserV3HttpFieldFormFieldValueSecretManagerGcpSecretArgsDict(TypedDict):
+    name: pulumi.Input[_builtins.str]
+    """
+    The resource name of the secret version, as `projects/*/secrets/*/versions/*` or `projects/*/locations/*/secrets/*/versions/*`.
+    """
+
+@pulumi.input_type
+class NativeUserV3HttpFieldFormFieldValueSecretManagerGcpSecretArgs:
+    def __init__(__self__, *,
+                 name: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] name: The resource name of the secret version, as `projects/*/secrets/*/versions/*` or `projects/*/locations/*/secrets/*/versions/*`.
+        """
+        pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        """
+        The resource name of the secret version, as `projects/*/secrets/*/versions/*` or `projects/*/locations/*/secrets/*/versions/*`.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+
+class NativeUserV3HttpFieldHeaderArgsDict(TypedDict):
+    key: pulumi.Input[_builtins.str]
+    """
+    The name of the header.
+    """
+    value: pulumi.Input['NativeUserV3HttpFieldHeaderValueArgsDict']
+    """
+    The header value. Set exactly one of `literal`, `literal_wo`, `environment_variable` or `secret_manager`.
+    """
+
+@pulumi.input_type
+class NativeUserV3HttpFieldHeaderArgs:
+    def __init__(__self__, *,
+                 key: pulumi.Input[_builtins.str],
+                 value: pulumi.Input['NativeUserV3HttpFieldHeaderValueArgs']):
+        """
+        :param pulumi.Input[_builtins.str] key: The name of the header.
+        :param pulumi.Input['NativeUserV3HttpFieldHeaderValueArgs'] value: The header value. Set exactly one of `literal`, `literal_wo`, `environment_variable` or `secret_manager`.
+        """
+        pulumi.set(__self__, "key", key)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> pulumi.Input[_builtins.str]:
+        """
+        The name of the header.
+        """
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input['NativeUserV3HttpFieldHeaderValueArgs']:
+        """
+        The header value. Set exactly one of `literal`, `literal_wo`, `environment_variable` or `secret_manager`.
+        """
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input['NativeUserV3HttpFieldHeaderValueArgs']):
+        pulumi.set(self, "value", value)
+
+
+class NativeUserV3HttpFieldHeaderValueArgsDict(TypedDict):
+    environment_variable: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The name of an environment variable the connector reads the secret from.
+    """
+    literal: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The secret value itself. Stored in Terraform state; prefer `literal_wo` or `environment_variable` where possible.
+    """
+    literal_wo: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+    Write-only secret value. This value is not stored in Terraform state, so it must stay in the configuration: any later change to this credential resends it. Requires Terraform 1.11+ and `literal_wo_version`.
+    """
+    literal_wo_version: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Version trigger for `literal_wo`. Increment this value to update the secret.
+    """
+    secret_manager: NotRequired[pulumi.Input[Optional['NativeUserV3HttpFieldHeaderValueSecretManagerArgsDict']]]
+    """
+    A secret held in a cloud secret manager, fetched by the connector using its own cloud identity.
+    """
+
+@pulumi.input_type
+class NativeUserV3HttpFieldHeaderValueArgs:
+    def __init__(__self__, *,
+                 environment_variable: pulumi.Input[Optional[_builtins.str]] = None,
+                 literal: pulumi.Input[Optional[_builtins.str]] = None,
+                 literal_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 literal_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
+                 secret_manager: pulumi.Input[Optional['NativeUserV3HttpFieldHeaderValueSecretManagerArgs']] = None):
+        """
+        :param pulumi.Input[_builtins.str] environment_variable: The name of an environment variable the connector reads the secret from.
+        :param pulumi.Input[_builtins.str] literal: The secret value itself. Stored in Terraform state; prefer `literal_wo` or `environment_variable` where possible.
+        :param pulumi.Input[_builtins.str] literal_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               Write-only secret value. This value is not stored in Terraform state, so it must stay in the configuration: any later change to this credential resends it. Requires Terraform 1.11+ and `literal_wo_version`.
+        :param pulumi.Input[_builtins.int] literal_wo_version: Version trigger for `literal_wo`. Increment this value to update the secret.
+        :param pulumi.Input['NativeUserV3HttpFieldHeaderValueSecretManagerArgs'] secret_manager: A secret held in a cloud secret manager, fetched by the connector using its own cloud identity.
+        """
+        if environment_variable is not None:
+            pulumi.set(__self__, "environment_variable", environment_variable)
+        if literal is not None:
+            pulumi.set(__self__, "literal", literal)
+        if literal_wo is not None:
+            pulumi.set(__self__, "literal_wo", literal_wo)
+        if literal_wo_version is not None:
+            pulumi.set(__self__, "literal_wo_version", literal_wo_version)
+        if secret_manager is not None:
+            pulumi.set(__self__, "secret_manager", secret_manager)
+
+    @_builtins.property
+    @pulumi.getter(name="environmentVariable")
+    def environment_variable(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The name of an environment variable the connector reads the secret from.
+        """
+        return pulumi.get(self, "environment_variable")
+
+    @environment_variable.setter
+    def environment_variable(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "environment_variable", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def literal(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The secret value itself. Stored in Terraform state; prefer `literal_wo` or `environment_variable` where possible.
+        """
+        return pulumi.get(self, "literal")
+
+    @literal.setter
+    def literal(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "literal", value)
+
+    @_builtins.property
+    @pulumi.getter(name="literalWo")
+    def literal_wo(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        Write-only secret value. This value is not stored in Terraform state, so it must stay in the configuration: any later change to this credential resends it. Requires Terraform 1.11+ and `literal_wo_version`.
+        """
+        return pulumi.get(self, "literal_wo")
+
+    @literal_wo.setter
+    def literal_wo(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "literal_wo", value)
+
+    @_builtins.property
+    @pulumi.getter(name="literalWoVersion")
+    def literal_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Version trigger for `literal_wo`. Increment this value to update the secret.
+        """
+        return pulumi.get(self, "literal_wo_version")
+
+    @literal_wo_version.setter
+    def literal_wo_version(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "literal_wo_version", value)
+
+    @_builtins.property
+    @pulumi.getter(name="secretManager")
+    def secret_manager(self) -> pulumi.Input[Optional['NativeUserV3HttpFieldHeaderValueSecretManagerArgs']]:
+        """
+        A secret held in a cloud secret manager, fetched by the connector using its own cloud identity.
+        """
+        return pulumi.get(self, "secret_manager")
+
+    @secret_manager.setter
+    def secret_manager(self, value: pulumi.Input[Optional['NativeUserV3HttpFieldHeaderValueSecretManagerArgs']]):
+        pulumi.set(self, "secret_manager", value)
+
+
+class NativeUserV3HttpFieldHeaderValueSecretManagerArgsDict(TypedDict):
+    aws_secret: NotRequired[pulumi.Input[Optional['NativeUserV3HttpFieldHeaderValueSecretManagerAwsSecretArgsDict']]]
+    """
+    An AWS Secrets Manager secret. Set exactly one of `aws_secret`, `gcp_secret` or `azure_secret`.
+    """
+    azure_secret: NotRequired[pulumi.Input[Optional['NativeUserV3HttpFieldHeaderValueSecretManagerAzureSecretArgsDict']]]
+    """
+    An Azure Key Vault secret. Set exactly one of `aws_secret`, `gcp_secret` or `azure_secret`.
+    """
+    gcp_secret: NotRequired[pulumi.Input[Optional['NativeUserV3HttpFieldHeaderValueSecretManagerGcpSecretArgsDict']]]
+    """
+    A GCP Secret Manager secret version. Set exactly one of `aws_secret`, `gcp_secret` or `azure_secret`.
+    """
+
+@pulumi.input_type
+class NativeUserV3HttpFieldHeaderValueSecretManagerArgs:
+    def __init__(__self__, *,
+                 aws_secret: pulumi.Input[Optional['NativeUserV3HttpFieldHeaderValueSecretManagerAwsSecretArgs']] = None,
+                 azure_secret: pulumi.Input[Optional['NativeUserV3HttpFieldHeaderValueSecretManagerAzureSecretArgs']] = None,
+                 gcp_secret: pulumi.Input[Optional['NativeUserV3HttpFieldHeaderValueSecretManagerGcpSecretArgs']] = None):
+        """
+        :param pulumi.Input['NativeUserV3HttpFieldHeaderValueSecretManagerAwsSecretArgs'] aws_secret: An AWS Secrets Manager secret. Set exactly one of `aws_secret`, `gcp_secret` or `azure_secret`.
+        :param pulumi.Input['NativeUserV3HttpFieldHeaderValueSecretManagerAzureSecretArgs'] azure_secret: An Azure Key Vault secret. Set exactly one of `aws_secret`, `gcp_secret` or `azure_secret`.
+        :param pulumi.Input['NativeUserV3HttpFieldHeaderValueSecretManagerGcpSecretArgs'] gcp_secret: A GCP Secret Manager secret version. Set exactly one of `aws_secret`, `gcp_secret` or `azure_secret`.
+        """
+        if aws_secret is not None:
+            pulumi.set(__self__, "aws_secret", aws_secret)
+        if azure_secret is not None:
+            pulumi.set(__self__, "azure_secret", azure_secret)
+        if gcp_secret is not None:
+            pulumi.set(__self__, "gcp_secret", gcp_secret)
+
+    @_builtins.property
+    @pulumi.getter(name="awsSecret")
+    def aws_secret(self) -> pulumi.Input[Optional['NativeUserV3HttpFieldHeaderValueSecretManagerAwsSecretArgs']]:
+        """
+        An AWS Secrets Manager secret. Set exactly one of `aws_secret`, `gcp_secret` or `azure_secret`.
+        """
+        return pulumi.get(self, "aws_secret")
+
+    @aws_secret.setter
+    def aws_secret(self, value: pulumi.Input[Optional['NativeUserV3HttpFieldHeaderValueSecretManagerAwsSecretArgs']]):
+        pulumi.set(self, "aws_secret", value)
+
+    @_builtins.property
+    @pulumi.getter(name="azureSecret")
+    def azure_secret(self) -> pulumi.Input[Optional['NativeUserV3HttpFieldHeaderValueSecretManagerAzureSecretArgs']]:
+        """
+        An Azure Key Vault secret. Set exactly one of `aws_secret`, `gcp_secret` or `azure_secret`.
+        """
+        return pulumi.get(self, "azure_secret")
+
+    @azure_secret.setter
+    def azure_secret(self, value: pulumi.Input[Optional['NativeUserV3HttpFieldHeaderValueSecretManagerAzureSecretArgs']]):
+        pulumi.set(self, "azure_secret", value)
+
+    @_builtins.property
+    @pulumi.getter(name="gcpSecret")
+    def gcp_secret(self) -> pulumi.Input[Optional['NativeUserV3HttpFieldHeaderValueSecretManagerGcpSecretArgs']]:
+        """
+        A GCP Secret Manager secret version. Set exactly one of `aws_secret`, `gcp_secret` or `azure_secret`.
+        """
+        return pulumi.get(self, "gcp_secret")
+
+    @gcp_secret.setter
+    def gcp_secret(self, value: pulumi.Input[Optional['NativeUserV3HttpFieldHeaderValueSecretManagerGcpSecretArgs']]):
+        pulumi.set(self, "gcp_secret", value)
+
+
+class NativeUserV3HttpFieldHeaderValueSecretManagerAwsSecretArgsDict(TypedDict):
+    arn: pulumi.Input[_builtins.str]
+    """
+    The ARN of the secret. Use the extended form `<arn>:<json-key>:<version-stage>:<version-id>`, as in ECS task definitions, to select a JSON key or a version.
+    """
+
+@pulumi.input_type
+class NativeUserV3HttpFieldHeaderValueSecretManagerAwsSecretArgs:
+    def __init__(__self__, *,
+                 arn: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] arn: The ARN of the secret. Use the extended form `<arn>:<json-key>:<version-stage>:<version-id>`, as in ECS task definitions, to select a JSON key or a version.
+        """
+        pulumi.set(__self__, "arn", arn)
+
+    @_builtins.property
+    @pulumi.getter
+    def arn(self) -> pulumi.Input[_builtins.str]:
+        """
+        The ARN of the secret. Use the extended form `<arn>:<json-key>:<version-stage>:<version-id>`, as in ECS task definitions, to select a JSON key or a version.
+        """
+        return pulumi.get(self, "arn")
+
+    @arn.setter
+    def arn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "arn", value)
+
+
+class NativeUserV3HttpFieldHeaderValueSecretManagerAzureSecretArgsDict(TypedDict):
+    url: pulumi.Input[_builtins.str]
+    """
+    The secret identifier, as `https://<vault-name>.vault.azure.net/secrets/<name>[/<version>]`. Omitting the version reads the latest version.
+    """
+
+@pulumi.input_type
+class NativeUserV3HttpFieldHeaderValueSecretManagerAzureSecretArgs:
+    def __init__(__self__, *,
+                 url: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] url: The secret identifier, as `https://<vault-name>.vault.azure.net/secrets/<name>[/<version>]`. Omitting the version reads the latest version.
+        """
+        pulumi.set(__self__, "url", url)
+
+    @_builtins.property
+    @pulumi.getter
+    def url(self) -> pulumi.Input[_builtins.str]:
+        """
+        The secret identifier, as `https://<vault-name>.vault.azure.net/secrets/<name>[/<version>]`. Omitting the version reads the latest version.
+        """
+        return pulumi.get(self, "url")
+
+    @url.setter
+    def url(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "url", value)
+
+
+class NativeUserV3HttpFieldHeaderValueSecretManagerGcpSecretArgsDict(TypedDict):
+    name: pulumi.Input[_builtins.str]
+    """
+    The resource name of the secret version, as `projects/*/secrets/*/versions/*` or `projects/*/locations/*/secrets/*/versions/*`.
+    """
+
+@pulumi.input_type
+class NativeUserV3HttpFieldHeaderValueSecretManagerGcpSecretArgs:
+    def __init__(__self__, *,
+                 name: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] name: The resource name of the secret version, as `projects/*/secrets/*/versions/*` or `projects/*/locations/*/secrets/*/versions/*`.
+        """
+        pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        """
+        The resource name of the secret version, as `projects/*/secrets/*/versions/*` or `projects/*/locations/*/secrets/*/versions/*`.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+
+class NativeUserV3HttpFieldJsonPathArgsDict(TypedDict):
+    key: pulumi.Input[_builtins.str]
+    """
+    The RFC 9535 JSONPath, for example `$.auth.client_secret`.
+    """
+    value: pulumi.Input['NativeUserV3HttpFieldJsonPathValueArgsDict']
+    """
+    The value to write at matching JSONPath locations. Set exactly one of `literal`, `literal_wo`, `environment_variable` or `secret_manager`.
+    """
+
+@pulumi.input_type
+class NativeUserV3HttpFieldJsonPathArgs:
+    def __init__(__self__, *,
+                 key: pulumi.Input[_builtins.str],
+                 value: pulumi.Input['NativeUserV3HttpFieldJsonPathValueArgs']):
+        """
+        :param pulumi.Input[_builtins.str] key: The RFC 9535 JSONPath, for example `$.auth.client_secret`.
+        :param pulumi.Input['NativeUserV3HttpFieldJsonPathValueArgs'] value: The value to write at matching JSONPath locations. Set exactly one of `literal`, `literal_wo`, `environment_variable` or `secret_manager`.
+        """
+        pulumi.set(__self__, "key", key)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> pulumi.Input[_builtins.str]:
+        """
+        The RFC 9535 JSONPath, for example `$.auth.client_secret`.
+        """
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input['NativeUserV3HttpFieldJsonPathValueArgs']:
+        """
+        The value to write at matching JSONPath locations. Set exactly one of `literal`, `literal_wo`, `environment_variable` or `secret_manager`.
+        """
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input['NativeUserV3HttpFieldJsonPathValueArgs']):
+        pulumi.set(self, "value", value)
+
+
+class NativeUserV3HttpFieldJsonPathValueArgsDict(TypedDict):
+    environment_variable: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The name of an environment variable the connector reads the secret from.
+    """
+    literal: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The secret value itself. Stored in Terraform state; prefer `literal_wo` or `environment_variable` where possible.
+    """
+    literal_wo: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+    Write-only secret value. This value is not stored in Terraform state, so it must stay in the configuration: any later change to this credential resends it. Requires Terraform 1.11+ and `literal_wo_version`.
+    """
+    literal_wo_version: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Version trigger for `literal_wo`. Increment this value to update the secret.
+    """
+    secret_manager: NotRequired[pulumi.Input[Optional['NativeUserV3HttpFieldJsonPathValueSecretManagerArgsDict']]]
+    """
+    A secret held in a cloud secret manager, fetched by the connector using its own cloud identity.
+    """
+
+@pulumi.input_type
+class NativeUserV3HttpFieldJsonPathValueArgs:
+    def __init__(__self__, *,
+                 environment_variable: pulumi.Input[Optional[_builtins.str]] = None,
+                 literal: pulumi.Input[Optional[_builtins.str]] = None,
+                 literal_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 literal_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
+                 secret_manager: pulumi.Input[Optional['NativeUserV3HttpFieldJsonPathValueSecretManagerArgs']] = None):
+        """
+        :param pulumi.Input[_builtins.str] environment_variable: The name of an environment variable the connector reads the secret from.
+        :param pulumi.Input[_builtins.str] literal: The secret value itself. Stored in Terraform state; prefer `literal_wo` or `environment_variable` where possible.
+        :param pulumi.Input[_builtins.str] literal_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               Write-only secret value. This value is not stored in Terraform state, so it must stay in the configuration: any later change to this credential resends it. Requires Terraform 1.11+ and `literal_wo_version`.
+        :param pulumi.Input[_builtins.int] literal_wo_version: Version trigger for `literal_wo`. Increment this value to update the secret.
+        :param pulumi.Input['NativeUserV3HttpFieldJsonPathValueSecretManagerArgs'] secret_manager: A secret held in a cloud secret manager, fetched by the connector using its own cloud identity.
+        """
+        if environment_variable is not None:
+            pulumi.set(__self__, "environment_variable", environment_variable)
+        if literal is not None:
+            pulumi.set(__self__, "literal", literal)
+        if literal_wo is not None:
+            pulumi.set(__self__, "literal_wo", literal_wo)
+        if literal_wo_version is not None:
+            pulumi.set(__self__, "literal_wo_version", literal_wo_version)
+        if secret_manager is not None:
+            pulumi.set(__self__, "secret_manager", secret_manager)
+
+    @_builtins.property
+    @pulumi.getter(name="environmentVariable")
+    def environment_variable(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The name of an environment variable the connector reads the secret from.
+        """
+        return pulumi.get(self, "environment_variable")
+
+    @environment_variable.setter
+    def environment_variable(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "environment_variable", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def literal(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The secret value itself. Stored in Terraform state; prefer `literal_wo` or `environment_variable` where possible.
+        """
+        return pulumi.get(self, "literal")
+
+    @literal.setter
+    def literal(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "literal", value)
+
+    @_builtins.property
+    @pulumi.getter(name="literalWo")
+    def literal_wo(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        Write-only secret value. This value is not stored in Terraform state, so it must stay in the configuration: any later change to this credential resends it. Requires Terraform 1.11+ and `literal_wo_version`.
+        """
+        return pulumi.get(self, "literal_wo")
+
+    @literal_wo.setter
+    def literal_wo(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "literal_wo", value)
+
+    @_builtins.property
+    @pulumi.getter(name="literalWoVersion")
+    def literal_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Version trigger for `literal_wo`. Increment this value to update the secret.
+        """
+        return pulumi.get(self, "literal_wo_version")
+
+    @literal_wo_version.setter
+    def literal_wo_version(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "literal_wo_version", value)
+
+    @_builtins.property
+    @pulumi.getter(name="secretManager")
+    def secret_manager(self) -> pulumi.Input[Optional['NativeUserV3HttpFieldJsonPathValueSecretManagerArgs']]:
+        """
+        A secret held in a cloud secret manager, fetched by the connector using its own cloud identity.
+        """
+        return pulumi.get(self, "secret_manager")
+
+    @secret_manager.setter
+    def secret_manager(self, value: pulumi.Input[Optional['NativeUserV3HttpFieldJsonPathValueSecretManagerArgs']]):
+        pulumi.set(self, "secret_manager", value)
+
+
+class NativeUserV3HttpFieldJsonPathValueSecretManagerArgsDict(TypedDict):
+    aws_secret: NotRequired[pulumi.Input[Optional['NativeUserV3HttpFieldJsonPathValueSecretManagerAwsSecretArgsDict']]]
+    """
+    An AWS Secrets Manager secret. Set exactly one of `aws_secret`, `gcp_secret` or `azure_secret`.
+    """
+    azure_secret: NotRequired[pulumi.Input[Optional['NativeUserV3HttpFieldJsonPathValueSecretManagerAzureSecretArgsDict']]]
+    """
+    An Azure Key Vault secret. Set exactly one of `aws_secret`, `gcp_secret` or `azure_secret`.
+    """
+    gcp_secret: NotRequired[pulumi.Input[Optional['NativeUserV3HttpFieldJsonPathValueSecretManagerGcpSecretArgsDict']]]
+    """
+    A GCP Secret Manager secret version. Set exactly one of `aws_secret`, `gcp_secret` or `azure_secret`.
+    """
+
+@pulumi.input_type
+class NativeUserV3HttpFieldJsonPathValueSecretManagerArgs:
+    def __init__(__self__, *,
+                 aws_secret: pulumi.Input[Optional['NativeUserV3HttpFieldJsonPathValueSecretManagerAwsSecretArgs']] = None,
+                 azure_secret: pulumi.Input[Optional['NativeUserV3HttpFieldJsonPathValueSecretManagerAzureSecretArgs']] = None,
+                 gcp_secret: pulumi.Input[Optional['NativeUserV3HttpFieldJsonPathValueSecretManagerGcpSecretArgs']] = None):
+        """
+        :param pulumi.Input['NativeUserV3HttpFieldJsonPathValueSecretManagerAwsSecretArgs'] aws_secret: An AWS Secrets Manager secret. Set exactly one of `aws_secret`, `gcp_secret` or `azure_secret`.
+        :param pulumi.Input['NativeUserV3HttpFieldJsonPathValueSecretManagerAzureSecretArgs'] azure_secret: An Azure Key Vault secret. Set exactly one of `aws_secret`, `gcp_secret` or `azure_secret`.
+        :param pulumi.Input['NativeUserV3HttpFieldJsonPathValueSecretManagerGcpSecretArgs'] gcp_secret: A GCP Secret Manager secret version. Set exactly one of `aws_secret`, `gcp_secret` or `azure_secret`.
+        """
+        if aws_secret is not None:
+            pulumi.set(__self__, "aws_secret", aws_secret)
+        if azure_secret is not None:
+            pulumi.set(__self__, "azure_secret", azure_secret)
+        if gcp_secret is not None:
+            pulumi.set(__self__, "gcp_secret", gcp_secret)
+
+    @_builtins.property
+    @pulumi.getter(name="awsSecret")
+    def aws_secret(self) -> pulumi.Input[Optional['NativeUserV3HttpFieldJsonPathValueSecretManagerAwsSecretArgs']]:
+        """
+        An AWS Secrets Manager secret. Set exactly one of `aws_secret`, `gcp_secret` or `azure_secret`.
+        """
+        return pulumi.get(self, "aws_secret")
+
+    @aws_secret.setter
+    def aws_secret(self, value: pulumi.Input[Optional['NativeUserV3HttpFieldJsonPathValueSecretManagerAwsSecretArgs']]):
+        pulumi.set(self, "aws_secret", value)
+
+    @_builtins.property
+    @pulumi.getter(name="azureSecret")
+    def azure_secret(self) -> pulumi.Input[Optional['NativeUserV3HttpFieldJsonPathValueSecretManagerAzureSecretArgs']]:
+        """
+        An Azure Key Vault secret. Set exactly one of `aws_secret`, `gcp_secret` or `azure_secret`.
+        """
+        return pulumi.get(self, "azure_secret")
+
+    @azure_secret.setter
+    def azure_secret(self, value: pulumi.Input[Optional['NativeUserV3HttpFieldJsonPathValueSecretManagerAzureSecretArgs']]):
+        pulumi.set(self, "azure_secret", value)
+
+    @_builtins.property
+    @pulumi.getter(name="gcpSecret")
+    def gcp_secret(self) -> pulumi.Input[Optional['NativeUserV3HttpFieldJsonPathValueSecretManagerGcpSecretArgs']]:
+        """
+        A GCP Secret Manager secret version. Set exactly one of `aws_secret`, `gcp_secret` or `azure_secret`.
+        """
+        return pulumi.get(self, "gcp_secret")
+
+    @gcp_secret.setter
+    def gcp_secret(self, value: pulumi.Input[Optional['NativeUserV3HttpFieldJsonPathValueSecretManagerGcpSecretArgs']]):
+        pulumi.set(self, "gcp_secret", value)
+
+
+class NativeUserV3HttpFieldJsonPathValueSecretManagerAwsSecretArgsDict(TypedDict):
+    arn: pulumi.Input[_builtins.str]
+    """
+    The ARN of the secret. Use the extended form `<arn>:<json-key>:<version-stage>:<version-id>`, as in ECS task definitions, to select a JSON key or a version.
+    """
+
+@pulumi.input_type
+class NativeUserV3HttpFieldJsonPathValueSecretManagerAwsSecretArgs:
+    def __init__(__self__, *,
+                 arn: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] arn: The ARN of the secret. Use the extended form `<arn>:<json-key>:<version-stage>:<version-id>`, as in ECS task definitions, to select a JSON key or a version.
+        """
+        pulumi.set(__self__, "arn", arn)
+
+    @_builtins.property
+    @pulumi.getter
+    def arn(self) -> pulumi.Input[_builtins.str]:
+        """
+        The ARN of the secret. Use the extended form `<arn>:<json-key>:<version-stage>:<version-id>`, as in ECS task definitions, to select a JSON key or a version.
+        """
+        return pulumi.get(self, "arn")
+
+    @arn.setter
+    def arn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "arn", value)
+
+
+class NativeUserV3HttpFieldJsonPathValueSecretManagerAzureSecretArgsDict(TypedDict):
+    url: pulumi.Input[_builtins.str]
+    """
+    The secret identifier, as `https://<vault-name>.vault.azure.net/secrets/<name>[/<version>]`. Omitting the version reads the latest version.
+    """
+
+@pulumi.input_type
+class NativeUserV3HttpFieldJsonPathValueSecretManagerAzureSecretArgs:
+    def __init__(__self__, *,
+                 url: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] url: The secret identifier, as `https://<vault-name>.vault.azure.net/secrets/<name>[/<version>]`. Omitting the version reads the latest version.
+        """
+        pulumi.set(__self__, "url", url)
+
+    @_builtins.property
+    @pulumi.getter
+    def url(self) -> pulumi.Input[_builtins.str]:
+        """
+        The secret identifier, as `https://<vault-name>.vault.azure.net/secrets/<name>[/<version>]`. Omitting the version reads the latest version.
+        """
+        return pulumi.get(self, "url")
+
+    @url.setter
+    def url(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "url", value)
+
+
+class NativeUserV3HttpFieldJsonPathValueSecretManagerGcpSecretArgsDict(TypedDict):
+    name: pulumi.Input[_builtins.str]
+    """
+    The resource name of the secret version, as `projects/*/secrets/*/versions/*` or `projects/*/locations/*/secrets/*/versions/*`.
+    """
+
+@pulumi.input_type
+class NativeUserV3HttpFieldJsonPathValueSecretManagerGcpSecretArgs:
+    def __init__(__self__, *,
+                 name: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] name: The resource name of the secret version, as `projects/*/secrets/*/versions/*` or `projects/*/locations/*/secrets/*/versions/*`.
+        """
+        pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        """
+        The resource name of the secret version, as `projects/*/secrets/*/versions/*` or `projects/*/locations/*/secrets/*/versions/*`.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+
+class NativeUserV3HttpFieldQueryParamArgsDict(TypedDict):
+    key: pulumi.Input[_builtins.str]
+    """
+    The name of the query parameter.
+    """
+    value: pulumi.Input['NativeUserV3HttpFieldQueryParamValueArgsDict']
+    """
+    The query parameter value. Set exactly one of `literal`, `literal_wo`, `environment_variable` or `secret_manager`.
+    """
+
+@pulumi.input_type
+class NativeUserV3HttpFieldQueryParamArgs:
+    def __init__(__self__, *,
+                 key: pulumi.Input[_builtins.str],
+                 value: pulumi.Input['NativeUserV3HttpFieldQueryParamValueArgs']):
+        """
+        :param pulumi.Input[_builtins.str] key: The name of the query parameter.
+        :param pulumi.Input['NativeUserV3HttpFieldQueryParamValueArgs'] value: The query parameter value. Set exactly one of `literal`, `literal_wo`, `environment_variable` or `secret_manager`.
+        """
+        pulumi.set(__self__, "key", key)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> pulumi.Input[_builtins.str]:
+        """
+        The name of the query parameter.
+        """
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input['NativeUserV3HttpFieldQueryParamValueArgs']:
+        """
+        The query parameter value. Set exactly one of `literal`, `literal_wo`, `environment_variable` or `secret_manager`.
+        """
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input['NativeUserV3HttpFieldQueryParamValueArgs']):
+        pulumi.set(self, "value", value)
+
+
+class NativeUserV3HttpFieldQueryParamValueArgsDict(TypedDict):
+    environment_variable: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The name of an environment variable the connector reads the secret from.
+    """
+    literal: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The secret value itself. Stored in Terraform state; prefer `literal_wo` or `environment_variable` where possible.
+    """
+    literal_wo: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+    Write-only secret value. This value is not stored in Terraform state, so it must stay in the configuration: any later change to this credential resends it. Requires Terraform 1.11+ and `literal_wo_version`.
+    """
+    literal_wo_version: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Version trigger for `literal_wo`. Increment this value to update the secret.
+    """
+    secret_manager: NotRequired[pulumi.Input[Optional['NativeUserV3HttpFieldQueryParamValueSecretManagerArgsDict']]]
+    """
+    A secret held in a cloud secret manager, fetched by the connector using its own cloud identity.
+    """
+
+@pulumi.input_type
+class NativeUserV3HttpFieldQueryParamValueArgs:
+    def __init__(__self__, *,
+                 environment_variable: pulumi.Input[Optional[_builtins.str]] = None,
+                 literal: pulumi.Input[Optional[_builtins.str]] = None,
+                 literal_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 literal_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
+                 secret_manager: pulumi.Input[Optional['NativeUserV3HttpFieldQueryParamValueSecretManagerArgs']] = None):
+        """
+        :param pulumi.Input[_builtins.str] environment_variable: The name of an environment variable the connector reads the secret from.
+        :param pulumi.Input[_builtins.str] literal: The secret value itself. Stored in Terraform state; prefer `literal_wo` or `environment_variable` where possible.
+        :param pulumi.Input[_builtins.str] literal_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               Write-only secret value. This value is not stored in Terraform state, so it must stay in the configuration: any later change to this credential resends it. Requires Terraform 1.11+ and `literal_wo_version`.
+        :param pulumi.Input[_builtins.int] literal_wo_version: Version trigger for `literal_wo`. Increment this value to update the secret.
+        :param pulumi.Input['NativeUserV3HttpFieldQueryParamValueSecretManagerArgs'] secret_manager: A secret held in a cloud secret manager, fetched by the connector using its own cloud identity.
+        """
+        if environment_variable is not None:
+            pulumi.set(__self__, "environment_variable", environment_variable)
+        if literal is not None:
+            pulumi.set(__self__, "literal", literal)
+        if literal_wo is not None:
+            pulumi.set(__self__, "literal_wo", literal_wo)
+        if literal_wo_version is not None:
+            pulumi.set(__self__, "literal_wo_version", literal_wo_version)
+        if secret_manager is not None:
+            pulumi.set(__self__, "secret_manager", secret_manager)
+
+    @_builtins.property
+    @pulumi.getter(name="environmentVariable")
+    def environment_variable(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The name of an environment variable the connector reads the secret from.
+        """
+        return pulumi.get(self, "environment_variable")
+
+    @environment_variable.setter
+    def environment_variable(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "environment_variable", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def literal(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The secret value itself. Stored in Terraform state; prefer `literal_wo` or `environment_variable` where possible.
+        """
+        return pulumi.get(self, "literal")
+
+    @literal.setter
+    def literal(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "literal", value)
+
+    @_builtins.property
+    @pulumi.getter(name="literalWo")
+    def literal_wo(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        Write-only secret value. This value is not stored in Terraform state, so it must stay in the configuration: any later change to this credential resends it. Requires Terraform 1.11+ and `literal_wo_version`.
+        """
+        return pulumi.get(self, "literal_wo")
+
+    @literal_wo.setter
+    def literal_wo(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "literal_wo", value)
+
+    @_builtins.property
+    @pulumi.getter(name="literalWoVersion")
+    def literal_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Version trigger for `literal_wo`. Increment this value to update the secret.
+        """
+        return pulumi.get(self, "literal_wo_version")
+
+    @literal_wo_version.setter
+    def literal_wo_version(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "literal_wo_version", value)
+
+    @_builtins.property
+    @pulumi.getter(name="secretManager")
+    def secret_manager(self) -> pulumi.Input[Optional['NativeUserV3HttpFieldQueryParamValueSecretManagerArgs']]:
+        """
+        A secret held in a cloud secret manager, fetched by the connector using its own cloud identity.
+        """
+        return pulumi.get(self, "secret_manager")
+
+    @secret_manager.setter
+    def secret_manager(self, value: pulumi.Input[Optional['NativeUserV3HttpFieldQueryParamValueSecretManagerArgs']]):
+        pulumi.set(self, "secret_manager", value)
+
+
+class NativeUserV3HttpFieldQueryParamValueSecretManagerArgsDict(TypedDict):
+    aws_secret: NotRequired[pulumi.Input[Optional['NativeUserV3HttpFieldQueryParamValueSecretManagerAwsSecretArgsDict']]]
+    """
+    An AWS Secrets Manager secret. Set exactly one of `aws_secret`, `gcp_secret` or `azure_secret`.
+    """
+    azure_secret: NotRequired[pulumi.Input[Optional['NativeUserV3HttpFieldQueryParamValueSecretManagerAzureSecretArgsDict']]]
+    """
+    An Azure Key Vault secret. Set exactly one of `aws_secret`, `gcp_secret` or `azure_secret`.
+    """
+    gcp_secret: NotRequired[pulumi.Input[Optional['NativeUserV3HttpFieldQueryParamValueSecretManagerGcpSecretArgsDict']]]
+    """
+    A GCP Secret Manager secret version. Set exactly one of `aws_secret`, `gcp_secret` or `azure_secret`.
+    """
+
+@pulumi.input_type
+class NativeUserV3HttpFieldQueryParamValueSecretManagerArgs:
+    def __init__(__self__, *,
+                 aws_secret: pulumi.Input[Optional['NativeUserV3HttpFieldQueryParamValueSecretManagerAwsSecretArgs']] = None,
+                 azure_secret: pulumi.Input[Optional['NativeUserV3HttpFieldQueryParamValueSecretManagerAzureSecretArgs']] = None,
+                 gcp_secret: pulumi.Input[Optional['NativeUserV3HttpFieldQueryParamValueSecretManagerGcpSecretArgs']] = None):
+        """
+        :param pulumi.Input['NativeUserV3HttpFieldQueryParamValueSecretManagerAwsSecretArgs'] aws_secret: An AWS Secrets Manager secret. Set exactly one of `aws_secret`, `gcp_secret` or `azure_secret`.
+        :param pulumi.Input['NativeUserV3HttpFieldQueryParamValueSecretManagerAzureSecretArgs'] azure_secret: An Azure Key Vault secret. Set exactly one of `aws_secret`, `gcp_secret` or `azure_secret`.
+        :param pulumi.Input['NativeUserV3HttpFieldQueryParamValueSecretManagerGcpSecretArgs'] gcp_secret: A GCP Secret Manager secret version. Set exactly one of `aws_secret`, `gcp_secret` or `azure_secret`.
+        """
+        if aws_secret is not None:
+            pulumi.set(__self__, "aws_secret", aws_secret)
+        if azure_secret is not None:
+            pulumi.set(__self__, "azure_secret", azure_secret)
+        if gcp_secret is not None:
+            pulumi.set(__self__, "gcp_secret", gcp_secret)
+
+    @_builtins.property
+    @pulumi.getter(name="awsSecret")
+    def aws_secret(self) -> pulumi.Input[Optional['NativeUserV3HttpFieldQueryParamValueSecretManagerAwsSecretArgs']]:
+        """
+        An AWS Secrets Manager secret. Set exactly one of `aws_secret`, `gcp_secret` or `azure_secret`.
+        """
+        return pulumi.get(self, "aws_secret")
+
+    @aws_secret.setter
+    def aws_secret(self, value: pulumi.Input[Optional['NativeUserV3HttpFieldQueryParamValueSecretManagerAwsSecretArgs']]):
+        pulumi.set(self, "aws_secret", value)
+
+    @_builtins.property
+    @pulumi.getter(name="azureSecret")
+    def azure_secret(self) -> pulumi.Input[Optional['NativeUserV3HttpFieldQueryParamValueSecretManagerAzureSecretArgs']]:
+        """
+        An Azure Key Vault secret. Set exactly one of `aws_secret`, `gcp_secret` or `azure_secret`.
+        """
+        return pulumi.get(self, "azure_secret")
+
+    @azure_secret.setter
+    def azure_secret(self, value: pulumi.Input[Optional['NativeUserV3HttpFieldQueryParamValueSecretManagerAzureSecretArgs']]):
+        pulumi.set(self, "azure_secret", value)
+
+    @_builtins.property
+    @pulumi.getter(name="gcpSecret")
+    def gcp_secret(self) -> pulumi.Input[Optional['NativeUserV3HttpFieldQueryParamValueSecretManagerGcpSecretArgs']]:
+        """
+        A GCP Secret Manager secret version. Set exactly one of `aws_secret`, `gcp_secret` or `azure_secret`.
+        """
+        return pulumi.get(self, "gcp_secret")
+
+    @gcp_secret.setter
+    def gcp_secret(self, value: pulumi.Input[Optional['NativeUserV3HttpFieldQueryParamValueSecretManagerGcpSecretArgs']]):
+        pulumi.set(self, "gcp_secret", value)
+
+
+class NativeUserV3HttpFieldQueryParamValueSecretManagerAwsSecretArgsDict(TypedDict):
+    arn: pulumi.Input[_builtins.str]
+    """
+    The ARN of the secret. Use the extended form `<arn>:<json-key>:<version-stage>:<version-id>`, as in ECS task definitions, to select a JSON key or a version.
+    """
+
+@pulumi.input_type
+class NativeUserV3HttpFieldQueryParamValueSecretManagerAwsSecretArgs:
+    def __init__(__self__, *,
+                 arn: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] arn: The ARN of the secret. Use the extended form `<arn>:<json-key>:<version-stage>:<version-id>`, as in ECS task definitions, to select a JSON key or a version.
+        """
+        pulumi.set(__self__, "arn", arn)
+
+    @_builtins.property
+    @pulumi.getter
+    def arn(self) -> pulumi.Input[_builtins.str]:
+        """
+        The ARN of the secret. Use the extended form `<arn>:<json-key>:<version-stage>:<version-id>`, as in ECS task definitions, to select a JSON key or a version.
+        """
+        return pulumi.get(self, "arn")
+
+    @arn.setter
+    def arn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "arn", value)
+
+
+class NativeUserV3HttpFieldQueryParamValueSecretManagerAzureSecretArgsDict(TypedDict):
+    url: pulumi.Input[_builtins.str]
+    """
+    The secret identifier, as `https://<vault-name>.vault.azure.net/secrets/<name>[/<version>]`. Omitting the version reads the latest version.
+    """
+
+@pulumi.input_type
+class NativeUserV3HttpFieldQueryParamValueSecretManagerAzureSecretArgs:
+    def __init__(__self__, *,
+                 url: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] url: The secret identifier, as `https://<vault-name>.vault.azure.net/secrets/<name>[/<version>]`. Omitting the version reads the latest version.
+        """
+        pulumi.set(__self__, "url", url)
+
+    @_builtins.property
+    @pulumi.getter
+    def url(self) -> pulumi.Input[_builtins.str]:
+        """
+        The secret identifier, as `https://<vault-name>.vault.azure.net/secrets/<name>[/<version>]`. Omitting the version reads the latest version.
+        """
+        return pulumi.get(self, "url")
+
+    @url.setter
+    def url(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "url", value)
+
+
+class NativeUserV3HttpFieldQueryParamValueSecretManagerGcpSecretArgsDict(TypedDict):
+    name: pulumi.Input[_builtins.str]
+    """
+    The resource name of the secret version, as `projects/*/secrets/*/versions/*` or `projects/*/locations/*/secrets/*/versions/*`.
+    """
+
+@pulumi.input_type
+class NativeUserV3HttpFieldQueryParamValueSecretManagerGcpSecretArgs:
     def __init__(__self__, *,
                  name: pulumi.Input[_builtins.str]):
         """

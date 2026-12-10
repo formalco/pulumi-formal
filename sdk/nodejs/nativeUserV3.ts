@@ -96,6 +96,32 @@ import * as utilities from "./utilities";
  *     resourceId: api.id,
  *     label: "service-account",
  * });
+ * // HTTP multi-field and request body injection. Body targets (json_path and
+ * // form_field) overwrite only values the client already sent.
+ * const httpBody = new formal.NativeUserV3("http_body", {
+ *     http: {
+ *         fields: [
+ *             {
+ *                 formField: {
+ *                     value: {
+ *                         environmentVariable: "OAUTH_CLIENT_SECRET",
+ *                     },
+ *                     key: "client_secret",
+ *                 },
+ *             },
+ *             {
+ *                 jsonPath: {
+ *                     value: {
+ *                         environmentVariable: "OAUTH_CLIENT_SECRET",
+ *                     },
+ *                     key: "$.auth.client_secret",
+ *                 },
+ *             },
+ *         ],
+ *     },
+ *     resourceId: api.id,
+ *     label: "oauth-client",
+ * });
  * // Credentials resolved at connection time by a hook running on the connector,
  * // for example to mint short-lived credentials from a secrets manager.
  * const fromHook = new formal.NativeUserV3("from_hook", {
@@ -218,6 +244,10 @@ export class NativeUserV3 extends pulumi.CustomResource {
      */
     declare public readonly hook: pulumi.Output<outputs.NativeUserV3Hook | undefined>;
     /**
+     * HTTP authentication injecting one or more headers, query parameters, JSON body paths, or form-encoded body fields. Body targets overwrite only values the client already sent.
+     */
+    declare public readonly http: pulumi.Output<outputs.NativeUserV3Http | undefined>;
+    /**
      * HTTP API key authentication, sent as a header.
      */
     declare public readonly httpApiKeyHeader: pulumi.Output<outputs.NativeUserV3HttpApiKeyHeader | undefined>;
@@ -298,6 +328,7 @@ export class NativeUserV3 extends pulumi.CustomResource {
             resourceInputs["createdAt"] = state?.createdAt;
             resourceInputs["gcpIam"] = state?.gcpIam;
             resourceInputs["hook"] = state?.hook;
+            resourceInputs["http"] = state?.http;
             resourceInputs["httpApiKeyHeader"] = state?.httpApiKeyHeader;
             resourceInputs["httpApiKeyQuery"] = state?.httpApiKeyQuery;
             resourceInputs["httpBasic"] = state?.httpBasic;
@@ -327,6 +358,7 @@ export class NativeUserV3 extends pulumi.CustomResource {
             resourceInputs["basic"] = args?.basic;
             resourceInputs["gcpIam"] = args?.gcpIam;
             resourceInputs["hook"] = args?.hook;
+            resourceInputs["http"] = args?.http;
             resourceInputs["httpApiKeyHeader"] = args?.httpApiKeyHeader;
             resourceInputs["httpApiKeyQuery"] = args?.httpApiKeyQuery;
             resourceInputs["httpBasic"] = args?.httpBasic;
@@ -381,6 +413,10 @@ export interface NativeUserV3State {
      * Credentials resolved on the connector by running a hook.
      */
     hook?: pulumi.Input<inputs.NativeUserV3Hook | undefined>;
+    /**
+     * HTTP authentication injecting one or more headers, query parameters, JSON body paths, or form-encoded body fields. Body targets overwrite only values the client already sent.
+     */
+    http?: pulumi.Input<inputs.NativeUserV3Http | undefined>;
     /**
      * HTTP API key authentication, sent as a header.
      */
@@ -471,6 +507,10 @@ export interface NativeUserV3Args {
      * Credentials resolved on the connector by running a hook.
      */
     hook?: pulumi.Input<inputs.NativeUserV3Hook | undefined>;
+    /**
+     * HTTP authentication injecting one or more headers, query parameters, JSON body paths, or form-encoded body fields. Body targets overwrite only values the client already sent.
+     */
+    http?: pulumi.Input<inputs.NativeUserV3Http | undefined>;
     /**
      * HTTP API key authentication, sent as a header.
      */

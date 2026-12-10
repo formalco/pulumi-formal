@@ -44,7 +44,7 @@ namespace Formal.Pulumi.Inputs
         public Input<string> Code { get; set; } = null!;
 
         /// <summary>
-        /// The credential shape the hook must return, so the connector can validate its result. One of: `Basic`, `AwsIam`, `AwsIamRole`, `GcpIam`, `AzureIam`, `KubernetesPath`, `KubernetesInline`, `SshKey`, `SnowflakeKey`, `HttpBasic`, `HttpBearer`, `HttpApiKeyHeader`, `HttpApiKeyQuery`.
+        /// The credential shape the hook must return, so the connector can validate its result. One of: `Basic`, `AwsIam`, `AwsIamRole`, `GcpIam`, `AzureIam`, `KubernetesPath`, `KubernetesInline`, `SshKey`, `SnowflakeKey`, `HttpBasic`, `HttpBearer`, `HttpApiKeyHeader`, `HttpApiKeyQuery`, `Http`.
         /// </summary>
         [Input("outputType", required: true)]
         public Input<string> OutputType { get; set; } = null!;

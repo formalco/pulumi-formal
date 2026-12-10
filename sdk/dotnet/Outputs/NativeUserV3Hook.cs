@@ -27,7 +27,7 @@ namespace Formal.Pulumi.Outputs
         /// </summary>
         public readonly string Code;
         /// <summary>
-        /// The credential shape the hook must return, so the connector can validate its result. One of: `Basic`, `AwsIam`, `AwsIamRole`, `GcpIam`, `AzureIam`, `KubernetesPath`, `KubernetesInline`, `SshKey`, `SnowflakeKey`, `HttpBasic`, `HttpBearer`, `HttpApiKeyHeader`, `HttpApiKeyQuery`.
+        /// The credential shape the hook must return, so the connector can validate its result. One of: `Basic`, `AwsIam`, `AwsIamRole`, `GcpIam`, `AzureIam`, `KubernetesPath`, `KubernetesInline`, `SshKey`, `SnowflakeKey`, `HttpBasic`, `HttpBearer`, `HttpApiKeyHeader`, `HttpApiKeyQuery`, `Http`.
         /// </summary>
         public readonly string OutputType;
         /// <summary>
