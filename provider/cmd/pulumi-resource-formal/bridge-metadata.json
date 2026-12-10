@@ -390,6 +390,140 @@
                             }
                         }
                     },
+                    "http": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "field": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "form_field": {
+                                                "maxItemsOne": true,
+                                                "elem": {
+                                                    "fields": {
+                                                        "value": {
+                                                            "maxItemsOne": true,
+                                                            "elem": {
+                                                                "fields": {
+                                                                    "secret_manager": {
+                                                                        "maxItemsOne": true,
+                                                                        "elem": {
+                                                                            "fields": {
+                                                                                "aws_secret": {
+                                                                                    "maxItemsOne": true
+                                                                                },
+                                                                                "azure_secret": {
+                                                                                    "maxItemsOne": true
+                                                                                },
+                                                                                "gcp_secret": {
+                                                                                    "maxItemsOne": true
+                                                                                }
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            },
+                                            "header": {
+                                                "maxItemsOne": true,
+                                                "elem": {
+                                                    "fields": {
+                                                        "value": {
+                                                            "maxItemsOne": true,
+                                                            "elem": {
+                                                                "fields": {
+                                                                    "secret_manager": {
+                                                                        "maxItemsOne": true,
+                                                                        "elem": {
+                                                                            "fields": {
+                                                                                "aws_secret": {
+                                                                                    "maxItemsOne": true
+                                                                                },
+                                                                                "azure_secret": {
+                                                                                    "maxItemsOne": true
+                                                                                },
+                                                                                "gcp_secret": {
+                                                                                    "maxItemsOne": true
+                                                                                }
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            },
+                                            "json_path": {
+                                                "maxItemsOne": true,
+                                                "elem": {
+                                                    "fields": {
+                                                        "value": {
+                                                            "maxItemsOne": true,
+                                                            "elem": {
+                                                                "fields": {
+                                                                    "secret_manager": {
+                                                                        "maxItemsOne": true,
+                                                                        "elem": {
+                                                                            "fields": {
+                                                                                "aws_secret": {
+                                                                                    "maxItemsOne": true
+                                                                                },
+                                                                                "azure_secret": {
+                                                                                    "maxItemsOne": true
+                                                                                },
+                                                                                "gcp_secret": {
+                                                                                    "maxItemsOne": true
+                                                                                }
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            },
+                                            "query_param": {
+                                                "maxItemsOne": true,
+                                                "elem": {
+                                                    "fields": {
+                                                        "value": {
+                                                            "maxItemsOne": true,
+                                                            "elem": {
+                                                                "fields": {
+                                                                    "secret_manager": {
+                                                                        "maxItemsOne": true,
+                                                                        "elem": {
+                                                                            "fields": {
+                                                                                "aws_secret": {
+                                                                                    "maxItemsOne": true
+                                                                                },
+                                                                                "azure_secret": {
+                                                                                    "maxItemsOne": true
+                                                                                },
+                                                                                "gcp_secret": {
+                                                                                    "maxItemsOne": true
+                                                                                }
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
                     "http_api_key_header": {
                         "maxItemsOne": true,
                         "elem": {
