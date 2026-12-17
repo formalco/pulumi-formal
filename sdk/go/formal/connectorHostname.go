@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Registering a Connector Hostname with Formal.
+// Register a Connector hostname. Set either `hostname` or `hostnamePrefix`. Switching between them replaces the hostname.
 type ConnectorHostname struct {
 	pulumi.CustomResourceState
 
@@ -24,8 +24,10 @@ type ConnectorHostname struct {
 	DnsRecord pulumi.StringPtrOutput `pulumi:"dnsRecord"`
 	// The status of the DNS record for this hostname. Accepted values are `none`, `pending`, `success` and `failed`.
 	DnsRecordStatus pulumi.StringOutput `pulumi:"dnsRecordStatus"`
-	// The hostname for this Connector hostname.
+	// The full hostname. When you set `hostnamePrefix`, this contains the resolved hostname after creation.
 	Hostname pulumi.StringOutput `pulumi:"hostname"`
+	// For Formal-managed DNS, set a prefix such as `postgres` and provide `dnsRecord`. The provider needs permission to read your organization's DNS suffix with `GetConnectorHostnameSuffix` at creation. Later zone changes do not rename the hostname.
+	HostnamePrefix pulumi.StringPtrOutput `pulumi:"hostnamePrefix"`
 	// Deprecated: If set to true, Formal will manage the TLS certificate for this hostname.
 	//
 	// Deprecated: This field is deprecated and has no effect. It will be removed in a future release.
@@ -47,9 +49,6 @@ func NewConnectorHostname(ctx *pulumi.Context,
 
 	if args.ConnectorId == nil {
 		return nil, errors.New("invalid value for required argument 'ConnectorId'")
-	}
-	if args.Hostname == nil {
-		return nil, errors.New("invalid value for required argument 'Hostname'")
 	}
 	if args.Certificate != nil {
 		args.Certificate = pulumi.ToSecret(args.Certificate).(pulumi.StringPtrInput)
@@ -93,8 +92,10 @@ type connectorHostnameState struct {
 	DnsRecord *string `pulumi:"dnsRecord"`
 	// The status of the DNS record for this hostname. Accepted values are `none`, `pending`, `success` and `failed`.
 	DnsRecordStatus *string `pulumi:"dnsRecordStatus"`
-	// The hostname for this Connector hostname.
+	// The full hostname. When you set `hostnamePrefix`, this contains the resolved hostname after creation.
 	Hostname *string `pulumi:"hostname"`
+	// For Formal-managed DNS, set a prefix such as `postgres` and provide `dnsRecord`. The provider needs permission to read your organization's DNS suffix with `GetConnectorHostnameSuffix` at creation. Later zone changes do not rename the hostname.
+	HostnamePrefix *string `pulumi:"hostnamePrefix"`
 	// Deprecated: If set to true, Formal will manage the TLS certificate for this hostname.
 	//
 	// Deprecated: This field is deprecated and has no effect. It will be removed in a future release.
@@ -116,8 +117,10 @@ type ConnectorHostnameState struct {
 	DnsRecord pulumi.StringPtrInput
 	// The status of the DNS record for this hostname. Accepted values are `none`, `pending`, `success` and `failed`.
 	DnsRecordStatus pulumi.StringPtrInput
-	// The hostname for this Connector hostname.
+	// The full hostname. When you set `hostnamePrefix`, this contains the resolved hostname after creation.
 	Hostname pulumi.StringPtrInput
+	// For Formal-managed DNS, set a prefix such as `postgres` and provide `dnsRecord`. The provider needs permission to read your organization's DNS suffix with `GetConnectorHostnameSuffix` at creation. Later zone changes do not rename the hostname.
+	HostnamePrefix pulumi.StringPtrInput
 	// Deprecated: If set to true, Formal will manage the TLS certificate for this hostname.
 	//
 	// Deprecated: This field is deprecated and has no effect. It will be removed in a future release.
@@ -147,8 +150,10 @@ type connectorHostnameArgs struct {
 	ConnectorId string `pulumi:"connectorId"`
 	// The DNS record for this hostname.
 	DnsRecord *string `pulumi:"dnsRecord"`
-	// The hostname for this Connector hostname.
-	Hostname string `pulumi:"hostname"`
+	// The full hostname. When you set `hostnamePrefix`, this contains the resolved hostname after creation.
+	Hostname *string `pulumi:"hostname"`
+	// For Formal-managed DNS, set a prefix such as `postgres` and provide `dnsRecord`. The provider needs permission to read your organization's DNS suffix with `GetConnectorHostnameSuffix` at creation. Later zone changes do not rename the hostname.
+	HostnamePrefix *string `pulumi:"hostnamePrefix"`
 	// Deprecated: If set to true, Formal will manage the TLS certificate for this hostname.
 	//
 	// Deprecated: This field is deprecated and has no effect. It will be removed in a future release.
@@ -167,8 +172,10 @@ type ConnectorHostnameArgs struct {
 	ConnectorId pulumi.StringInput
 	// The DNS record for this hostname.
 	DnsRecord pulumi.StringPtrInput
-	// The hostname for this Connector hostname.
-	Hostname pulumi.StringInput
+	// The full hostname. When you set `hostnamePrefix`, this contains the resolved hostname after creation.
+	Hostname pulumi.StringPtrInput
+	// For Formal-managed DNS, set a prefix such as `postgres` and provide `dnsRecord`. The provider needs permission to read your organization's DNS suffix with `GetConnectorHostnameSuffix` at creation. Later zone changes do not rename the hostname.
+	HostnamePrefix pulumi.StringPtrInput
 	// Deprecated: If set to true, Formal will manage the TLS certificate for this hostname.
 	//
 	// Deprecated: This field is deprecated and has no effect. It will be removed in a future release.
@@ -286,9 +293,14 @@ func (o ConnectorHostnameOutput) DnsRecordStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v *ConnectorHostname) pulumi.StringOutput { return v.DnsRecordStatus }).(pulumi.StringOutput)
 }
 
-// The hostname for this Connector hostname.
+// The full hostname. When you set `hostnamePrefix`, this contains the resolved hostname after creation.
 func (o ConnectorHostnameOutput) Hostname() pulumi.StringOutput {
 	return o.ApplyT(func(v *ConnectorHostname) pulumi.StringOutput { return v.Hostname }).(pulumi.StringOutput)
+}
+
+// For Formal-managed DNS, set a prefix such as `postgres` and provide `dnsRecord`. The provider needs permission to read your organization's DNS suffix with `GetConnectorHostnameSuffix` at creation. Later zone changes do not rename the hostname.
+func (o ConnectorHostnameOutput) HostnamePrefix() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ConnectorHostname) pulumi.StringPtrOutput { return v.HostnamePrefix }).(pulumi.StringPtrOutput)
 }
 
 // Deprecated: If set to true, Formal will manage the TLS certificate for this hostname.

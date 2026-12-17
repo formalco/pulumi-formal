@@ -30,6 +30,7 @@
         "connectorListenerRule.ts",
         "connectorSatelliteLink.ts",
         "connectorTokenEncryptionKey.ts",
+        "connectorVpn.ts",
         "dashboard.ts",
         "dataDiscovery.ts",
         "dataLabel.ts",

@@ -5,7 +5,7 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "./utilities";
 
 /**
- * Registering a Connector Hostname with Formal.
+ * Register a Connector hostname. Set either `hostname` or `hostnamePrefix`. Switching between them replaces the hostname.
  */
 export class ConnectorHostname extends pulumi.CustomResource {
     /**
@@ -63,9 +63,13 @@ export class ConnectorHostname extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly dnsRecordStatus: pulumi.Output<string>;
     /**
-     * The hostname for this Connector hostname.
+     * The full hostname. When you set `hostnamePrefix`, this contains the resolved hostname after creation.
      */
     declare public readonly hostname: pulumi.Output<string>;
+    /**
+     * For Formal-managed DNS, set a prefix such as `postgres` and provide `dnsRecord`. The provider needs permission to read your organization's DNS suffix with `GetConnectorHostnameSuffix` at creation. Later zone changes do not rename the hostname.
+     */
+    declare public readonly hostnamePrefix: pulumi.Output<string | undefined>;
     /**
      * Deprecated: If set to true, Formal will manage the TLS certificate for this hostname.
      *
@@ -103,6 +107,7 @@ export class ConnectorHostname extends pulumi.CustomResource {
             resourceInputs["dnsRecord"] = state?.dnsRecord;
             resourceInputs["dnsRecordStatus"] = state?.dnsRecordStatus;
             resourceInputs["hostname"] = state?.hostname;
+            resourceInputs["hostnamePrefix"] = state?.hostnamePrefix;
             resourceInputs["managedTls"] = state?.managedTls;
             resourceInputs["privateKey"] = state?.privateKey;
             resourceInputs["terminationProtection"] = state?.terminationProtection;
@@ -112,13 +117,11 @@ export class ConnectorHostname extends pulumi.CustomResource {
             if (args?.connectorId === undefined && !opts.urn) {
                 throw new Error("Missing required property 'connectorId'");
             }
-            if (args?.hostname === undefined && !opts.urn) {
-                throw new Error("Missing required property 'hostname'");
-            }
             resourceInputs["certificate"] = args?.certificate ? pulumi.secret(args.certificate) : undefined;
             resourceInputs["connectorId"] = args?.connectorId;
             resourceInputs["dnsRecord"] = args?.dnsRecord;
             resourceInputs["hostname"] = args?.hostname;
+            resourceInputs["hostnamePrefix"] = args?.hostnamePrefix;
             resourceInputs["managedTls"] = args?.managedTls;
             resourceInputs["privateKey"] = args?.privateKey ? pulumi.secret(args.privateKey) : undefined;
             resourceInputs["terminationProtection"] = args?.terminationProtection;
@@ -153,9 +156,13 @@ export interface ConnectorHostnameState {
      */
     dnsRecordStatus?: pulumi.Input<string | undefined>;
     /**
-     * The hostname for this Connector hostname.
+     * The full hostname. When you set `hostnamePrefix`, this contains the resolved hostname after creation.
      */
     hostname?: pulumi.Input<string | undefined>;
+    /**
+     * For Formal-managed DNS, set a prefix such as `postgres` and provide `dnsRecord`. The provider needs permission to read your organization's DNS suffix with `GetConnectorHostnameSuffix` at creation. Later zone changes do not rename the hostname.
+     */
+    hostnamePrefix?: pulumi.Input<string | undefined>;
     /**
      * Deprecated: If set to true, Formal will manage the TLS certificate for this hostname.
      *
@@ -193,9 +200,13 @@ export interface ConnectorHostnameArgs {
      */
     dnsRecord?: pulumi.Input<string | undefined>;
     /**
-     * The hostname for this Connector hostname.
+     * The full hostname. When you set `hostnamePrefix`, this contains the resolved hostname after creation.
      */
-    hostname: pulumi.Input<string>;
+    hostname?: pulumi.Input<string | undefined>;
+    /**
+     * For Formal-managed DNS, set a prefix such as `postgres` and provide `dnsRecord`. The provider needs permission to read your organization's DNS suffix with `GetConnectorHostnameSuffix` at creation. Later zone changes do not rename the hostname.
+     */
+    hostnamePrefix?: pulumi.Input<string | undefined>;
     /**
      * Deprecated: If set to true, Formal will manage the TLS certificate for this hostname.
      *
