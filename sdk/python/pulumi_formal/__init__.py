@@ -15,6 +15,7 @@ from .connector_listener_link import *
 from .connector_listener_rule import *
 from .connector_satellite_link import *
 from .connector_token_encryption_key import *
+from .connector_vpn import *
 from .dashboard import *
 from .data_discovery import *
 from .data_label import *
@@ -151,6 +152,14 @@ _utilities.register(
   "fqn": "pulumi_formal",
   "classes": {
    "formal:index/connectorTokenEncryptionKey:ConnectorTokenEncryptionKey": "ConnectorTokenEncryptionKey"
+  }
+ },
+ {
+  "pkg": "formal",
+  "mod": "index/connectorVpn",
+  "fqn": "pulumi_formal",
+  "classes": {
+   "formal:index/connectorVpn:ConnectorVpn": "ConnectorVpn"
   }
  },
  {

@@ -39,6 +39,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &ConnectorSatelliteLink{}
 	case "formal:index/connectorTokenEncryptionKey:ConnectorTokenEncryptionKey":
 		r = &ConnectorTokenEncryptionKey{}
+	case "formal:index/connectorVpn:ConnectorVpn":
+		r = &ConnectorVpn{}
 	case "formal:index/dashboard:Dashboard":
 		r = &Dashboard{}
 	case "formal:index/dataDiscovery:DataDiscovery":
@@ -203,6 +205,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"formal",
 		"index/connectorTokenEncryptionKey",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"formal",
+		"index/connectorVpn",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

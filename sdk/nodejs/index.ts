@@ -50,6 +50,11 @@ export type ConnectorTokenEncryptionKey = import("./connectorTokenEncryptionKey"
 export const ConnectorTokenEncryptionKey: typeof import("./connectorTokenEncryptionKey").ConnectorTokenEncryptionKey = null as any;
 utilities.lazyLoad(exports, ["ConnectorTokenEncryptionKey"], () => require("./connectorTokenEncryptionKey"));
 
+export { ConnectorVpnArgs, ConnectorVpnState } from "./connectorVpn";
+export type ConnectorVpn = import("./connectorVpn").ConnectorVpn;
+export const ConnectorVpn: typeof import("./connectorVpn").ConnectorVpn = null as any;
+utilities.lazyLoad(exports, ["ConnectorVpn"], () => require("./connectorVpn"));
+
 export { DashboardArgs, DashboardState } from "./dashboard";
 export type Dashboard = import("./dashboard").Dashboard;
 export const Dashboard: typeof import("./dashboard").Dashboard = null as any;
@@ -345,6 +350,8 @@ const _module = {
                 return new ConnectorSatelliteLink(name, <any>undefined, { urn })
             case "formal:index/connectorTokenEncryptionKey:ConnectorTokenEncryptionKey":
                 return new ConnectorTokenEncryptionKey(name, <any>undefined, { urn })
+            case "formal:index/connectorVpn:ConnectorVpn":
+                return new ConnectorVpn(name, <any>undefined, { urn })
             case "formal:index/dashboard:Dashboard":
                 return new Dashboard(name, <any>undefined, { urn })
             case "formal:index/dataDiscovery:DataDiscovery":
@@ -449,6 +456,7 @@ pulumi.runtime.registerResourceModule("formal", "index/connectorListenerLink", _
 pulumi.runtime.registerResourceModule("formal", "index/connectorListenerRule", _module)
 pulumi.runtime.registerResourceModule("formal", "index/connectorSatelliteLink", _module)
 pulumi.runtime.registerResourceModule("formal", "index/connectorTokenEncryptionKey", _module)
+pulumi.runtime.registerResourceModule("formal", "index/connectorVpn", _module)
 pulumi.runtime.registerResourceModule("formal", "index/dashboard", _module)
 pulumi.runtime.registerResourceModule("formal", "index/dataDiscovery", _module)
 pulumi.runtime.registerResourceModule("formal", "index/dataLabel", _module)

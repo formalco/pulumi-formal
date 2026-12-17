@@ -20,9 +20,10 @@ __all__ = ['ConnectorHostnameArgs', 'ConnectorHostname']
 class ConnectorHostnameArgs:
     def __init__(__self__, *,
                  connector_id: pulumi.Input[_builtins.str],
-                 hostname: pulumi.Input[_builtins.str],
                  certificate: pulumi.Input[Optional[_builtins.str]] = None,
                  dns_record: pulumi.Input[Optional[_builtins.str]] = None,
+                 hostname: pulumi.Input[Optional[_builtins.str]] = None,
+                 hostname_prefix: pulumi.Input[Optional[_builtins.str]] = None,
                  managed_tls: pulumi.Input[Optional[_builtins.bool]] = None,
                  private_key: pulumi.Input[Optional[_builtins.str]] = None,
                  termination_protection: pulumi.Input[Optional[_builtins.bool]] = None):
@@ -30,19 +31,23 @@ class ConnectorHostnameArgs:
         The set of arguments for constructing a ConnectorHostname resource.
 
         :param pulumi.Input[_builtins.str] connector_id: The ID of the Connector this hostname is linked to.
-        :param pulumi.Input[_builtins.str] hostname: The hostname for this Connector hostname.
         :param pulumi.Input[_builtins.str] certificate: The TLS certificate for this hostname. It should be in PEM format and only be set if the hostname is not managed by Formal.
         :param pulumi.Input[_builtins.str] dns_record: The DNS record for this hostname.
+        :param pulumi.Input[_builtins.str] hostname: The full hostname. When you set `hostname_prefix`, this contains the resolved hostname after creation.
+        :param pulumi.Input[_builtins.str] hostname_prefix: For Formal-managed DNS, set a prefix such as `postgres` and provide `dns_record`. The provider needs permission to read your organization's DNS suffix with `GetConnectorHostnameSuffix` at creation. Later zone changes do not rename the hostname.
         :param pulumi.Input[_builtins.bool] managed_tls: Deprecated: If set to true, Formal will manage the TLS certificate for this hostname.
         :param pulumi.Input[_builtins.str] private_key: The TLS private key for this hostname. It should be in PEM format and only be set if the hostname is not managed by Formal.
         :param pulumi.Input[_builtins.bool] termination_protection: If set to true, this connector hostname cannot be deleted.
         """
         pulumi.set(__self__, "connector_id", connector_id)
-        pulumi.set(__self__, "hostname", hostname)
         if certificate is not None:
             pulumi.set(__self__, "certificate", certificate)
         if dns_record is not None:
             pulumi.set(__self__, "dns_record", dns_record)
+        if hostname is not None:
+            pulumi.set(__self__, "hostname", hostname)
+        if hostname_prefix is not None:
+            pulumi.set(__self__, "hostname_prefix", hostname_prefix)
         if managed_tls is not None:
             warnings.warn("""This field is deprecated and has no effect. It will be removed in a future release.""", DeprecationWarning)
             pulumi.log.warn("""managed_tls is deprecated: This field is deprecated and has no effect. It will be removed in a future release.""")
@@ -67,18 +72,6 @@ class ConnectorHostnameArgs:
 
     @_builtins.property
     @pulumi.getter
-    def hostname(self) -> pulumi.Input[_builtins.str]:
-        """
-        The hostname for this Connector hostname.
-        """
-        return pulumi.get(self, "hostname")
-
-    @hostname.setter
-    def hostname(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "hostname", value)
-
-    @_builtins.property
-    @pulumi.getter
     def certificate(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The TLS certificate for this hostname. It should be in PEM format and only be set if the hostname is not managed by Formal.
@@ -100,6 +93,30 @@ class ConnectorHostnameArgs:
     @dns_record.setter
     def dns_record(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "dns_record", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def hostname(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The full hostname. When you set `hostname_prefix`, this contains the resolved hostname after creation.
+        """
+        return pulumi.get(self, "hostname")
+
+    @hostname.setter
+    def hostname(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "hostname", value)
+
+    @_builtins.property
+    @pulumi.getter(name="hostnamePrefix")
+    def hostname_prefix(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        For Formal-managed DNS, set a prefix such as `postgres` and provide `dns_record`. The provider needs permission to read your organization's DNS suffix with `GetConnectorHostnameSuffix` at creation. Later zone changes do not rename the hostname.
+        """
+        return pulumi.get(self, "hostname_prefix")
+
+    @hostname_prefix.setter
+    def hostname_prefix(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "hostname_prefix", value)
 
     @_builtins.property
     @pulumi.getter(name="managedTls")
@@ -147,6 +164,7 @@ class _ConnectorHostnameState:
                  dns_record: pulumi.Input[Optional[_builtins.str]] = None,
                  dns_record_status: pulumi.Input[Optional[_builtins.str]] = None,
                  hostname: pulumi.Input[Optional[_builtins.str]] = None,
+                 hostname_prefix: pulumi.Input[Optional[_builtins.str]] = None,
                  managed_tls: pulumi.Input[Optional[_builtins.bool]] = None,
                  private_key: pulumi.Input[Optional[_builtins.str]] = None,
                  termination_protection: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -158,7 +176,8 @@ class _ConnectorHostnameState:
         :param pulumi.Input[_builtins.str] connector_id: The ID of the Connector this hostname is linked to.
         :param pulumi.Input[_builtins.str] dns_record: The DNS record for this hostname.
         :param pulumi.Input[_builtins.str] dns_record_status: The status of the DNS record for this hostname. Accepted values are `none`, `pending`, `success` and `failed`.
-        :param pulumi.Input[_builtins.str] hostname: The hostname for this Connector hostname.
+        :param pulumi.Input[_builtins.str] hostname: The full hostname. When you set `hostname_prefix`, this contains the resolved hostname after creation.
+        :param pulumi.Input[_builtins.str] hostname_prefix: For Formal-managed DNS, set a prefix such as `postgres` and provide `dns_record`. The provider needs permission to read your organization's DNS suffix with `GetConnectorHostnameSuffix` at creation. Later zone changes do not rename the hostname.
         :param pulumi.Input[_builtins.bool] managed_tls: Deprecated: If set to true, Formal will manage the TLS certificate for this hostname.
         :param pulumi.Input[_builtins.str] private_key: The TLS private key for this hostname. It should be in PEM format and only be set if the hostname is not managed by Formal.
         :param pulumi.Input[_builtins.bool] termination_protection: If set to true, this connector hostname cannot be deleted.
@@ -174,6 +193,8 @@ class _ConnectorHostnameState:
             pulumi.set(__self__, "dns_record_status", dns_record_status)
         if hostname is not None:
             pulumi.set(__self__, "hostname", hostname)
+        if hostname_prefix is not None:
+            pulumi.set(__self__, "hostname_prefix", hostname_prefix)
         if managed_tls is not None:
             warnings.warn("""This field is deprecated and has no effect. It will be removed in a future release.""", DeprecationWarning)
             pulumi.log.warn("""managed_tls is deprecated: This field is deprecated and has no effect. It will be removed in a future release.""")
@@ -238,13 +259,25 @@ class _ConnectorHostnameState:
     @pulumi.getter
     def hostname(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The hostname for this Connector hostname.
+        The full hostname. When you set `hostname_prefix`, this contains the resolved hostname after creation.
         """
         return pulumi.get(self, "hostname")
 
     @hostname.setter
     def hostname(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "hostname", value)
+
+    @_builtins.property
+    @pulumi.getter(name="hostnamePrefix")
+    def hostname_prefix(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        For Formal-managed DNS, set a prefix such as `postgres` and provide `dns_record`. The provider needs permission to read your organization's DNS suffix with `GetConnectorHostnameSuffix` at creation. Later zone changes do not rename the hostname.
+        """
+        return pulumi.get(self, "hostname_prefix")
+
+    @hostname_prefix.setter
+    def hostname_prefix(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "hostname_prefix", value)
 
     @_builtins.property
     @pulumi.getter(name="managedTls")
@@ -306,12 +339,13 @@ class ConnectorHostname(pulumi.CustomResource):
                  connector_id: pulumi.Input[Optional[_builtins.str]] = None,
                  dns_record: pulumi.Input[Optional[_builtins.str]] = None,
                  hostname: pulumi.Input[Optional[_builtins.str]] = None,
+                 hostname_prefix: pulumi.Input[Optional[_builtins.str]] = None,
                  managed_tls: pulumi.Input[Optional[_builtins.bool]] = None,
                  private_key: pulumi.Input[Optional[_builtins.str]] = None,
                  termination_protection: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
         """
-        Registering a Connector Hostname with Formal.
+        Register a Connector hostname. Set either `hostname` or `hostname_prefix`. Switching between them replaces the hostname.
 
 
         :param str resource_name: The name of the resource.
@@ -319,7 +353,8 @@ class ConnectorHostname(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] certificate: The TLS certificate for this hostname. It should be in PEM format and only be set if the hostname is not managed by Formal.
         :param pulumi.Input[_builtins.str] connector_id: The ID of the Connector this hostname is linked to.
         :param pulumi.Input[_builtins.str] dns_record: The DNS record for this hostname.
-        :param pulumi.Input[_builtins.str] hostname: The hostname for this Connector hostname.
+        :param pulumi.Input[_builtins.str] hostname: The full hostname. When you set `hostname_prefix`, this contains the resolved hostname after creation.
+        :param pulumi.Input[_builtins.str] hostname_prefix: For Formal-managed DNS, set a prefix such as `postgres` and provide `dns_record`. The provider needs permission to read your organization's DNS suffix with `GetConnectorHostnameSuffix` at creation. Later zone changes do not rename the hostname.
         :param pulumi.Input[_builtins.bool] managed_tls: Deprecated: If set to true, Formal will manage the TLS certificate for this hostname.
         :param pulumi.Input[_builtins.str] private_key: The TLS private key for this hostname. It should be in PEM format and only be set if the hostname is not managed by Formal.
         :param pulumi.Input[_builtins.bool] termination_protection: If set to true, this connector hostname cannot be deleted.
@@ -331,7 +366,7 @@ class ConnectorHostname(pulumi.CustomResource):
                  args: ConnectorHostnameArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Registering a Connector Hostname with Formal.
+        Register a Connector hostname. Set either `hostname` or `hostname_prefix`. Switching between them replaces the hostname.
 
 
         :param str resource_name: The name of the resource.
@@ -353,6 +388,7 @@ class ConnectorHostname(pulumi.CustomResource):
                  connector_id: pulumi.Input[Optional[_builtins.str]] = None,
                  dns_record: pulumi.Input[Optional[_builtins.str]] = None,
                  hostname: pulumi.Input[Optional[_builtins.str]] = None,
+                 hostname_prefix: pulumi.Input[Optional[_builtins.str]] = None,
                  managed_tls: pulumi.Input[Optional[_builtins.bool]] = None,
                  private_key: pulumi.Input[Optional[_builtins.str]] = None,
                  termination_protection: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -370,9 +406,8 @@ class ConnectorHostname(pulumi.CustomResource):
                 raise TypeError("Missing required property 'connector_id'")
             __props__.__dict__["connector_id"] = connector_id
             __props__.__dict__["dns_record"] = dns_record
-            if hostname is None and not opts.urn:
-                raise TypeError("Missing required property 'hostname'")
             __props__.__dict__["hostname"] = hostname
+            __props__.__dict__["hostname_prefix"] = hostname_prefix
             __props__.__dict__["managed_tls"] = managed_tls
             __props__.__dict__["private_key"] = None if private_key is None else pulumi.Output.secret(private_key)
             __props__.__dict__["termination_protection"] = termination_protection
@@ -395,6 +430,7 @@ class ConnectorHostname(pulumi.CustomResource):
             dns_record: pulumi.Input[Optional[_builtins.str]] = None,
             dns_record_status: pulumi.Input[Optional[_builtins.str]] = None,
             hostname: pulumi.Input[Optional[_builtins.str]] = None,
+            hostname_prefix: pulumi.Input[Optional[_builtins.str]] = None,
             managed_tls: pulumi.Input[Optional[_builtins.bool]] = None,
             private_key: pulumi.Input[Optional[_builtins.str]] = None,
             termination_protection: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -410,7 +446,8 @@ class ConnectorHostname(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] connector_id: The ID of the Connector this hostname is linked to.
         :param pulumi.Input[_builtins.str] dns_record: The DNS record for this hostname.
         :param pulumi.Input[_builtins.str] dns_record_status: The status of the DNS record for this hostname. Accepted values are `none`, `pending`, `success` and `failed`.
-        :param pulumi.Input[_builtins.str] hostname: The hostname for this Connector hostname.
+        :param pulumi.Input[_builtins.str] hostname: The full hostname. When you set `hostname_prefix`, this contains the resolved hostname after creation.
+        :param pulumi.Input[_builtins.str] hostname_prefix: For Formal-managed DNS, set a prefix such as `postgres` and provide `dns_record`. The provider needs permission to read your organization's DNS suffix with `GetConnectorHostnameSuffix` at creation. Later zone changes do not rename the hostname.
         :param pulumi.Input[_builtins.bool] managed_tls: Deprecated: If set to true, Formal will manage the TLS certificate for this hostname.
         :param pulumi.Input[_builtins.str] private_key: The TLS private key for this hostname. It should be in PEM format and only be set if the hostname is not managed by Formal.
         :param pulumi.Input[_builtins.bool] termination_protection: If set to true, this connector hostname cannot be deleted.
@@ -425,6 +462,7 @@ class ConnectorHostname(pulumi.CustomResource):
         __props__.__dict__["dns_record"] = dns_record
         __props__.__dict__["dns_record_status"] = dns_record_status
         __props__.__dict__["hostname"] = hostname
+        __props__.__dict__["hostname_prefix"] = hostname_prefix
         __props__.__dict__["managed_tls"] = managed_tls
         __props__.__dict__["private_key"] = private_key
         __props__.__dict__["termination_protection"] = termination_protection
@@ -439,6 +477,7 @@ class ConnectorHostname(pulumi.CustomResource):
             dns_record: pulumi.Input[Optional[_builtins.str]] = None,
             dns_record_status: pulumi.Input[Optional[_builtins.str]] = None,
             hostname: pulumi.Input[Optional[_builtins.str]] = None,
+            hostname_prefix: pulumi.Input[Optional[_builtins.str]] = None,
             managed_tls: pulumi.Input[Optional[_builtins.bool]] = None,
             private_key: pulumi.Input[Optional[_builtins.str]] = None,
             termination_protection: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -449,6 +488,7 @@ class ConnectorHostname(pulumi.CustomResource):
         __props__["dnsRecord"] = dns_record
         __props__["dnsRecordStatus"] = dns_record_status
         __props__["hostname"] = hostname
+        __props__["hostnamePrefix"] = hostname_prefix
         __props__["managedTls"] = managed_tls
         __props__["privateKey"] = private_key
         __props__["terminationProtection"] = termination_protection
@@ -491,9 +531,17 @@ class ConnectorHostname(pulumi.CustomResource):
     @pulumi.getter
     def hostname(self) -> pulumi.Output[_builtins.str]:
         """
-        The hostname for this Connector hostname.
+        The full hostname. When you set `hostname_prefix`, this contains the resolved hostname after creation.
         """
         return pulumi.get(self, "hostname")
+
+    @_builtins.property
+    @pulumi.getter(name="hostnamePrefix")
+    def hostname_prefix(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        For Formal-managed DNS, set a prefix such as `postgres` and provide `dns_record`. The provider needs permission to read your organization's DNS suffix with `GetConnectorHostnameSuffix` at creation. Later zone changes do not rename the hostname.
+        """
+        return pulumi.get(self, "hostname_prefix")
 
     @_builtins.property
     @pulumi.getter(name="managedTls")

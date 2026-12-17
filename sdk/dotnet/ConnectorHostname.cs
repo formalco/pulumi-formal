@@ -11,7 +11,7 @@ using Pulumi;
 namespace Formal.Pulumi
 {
     /// <summary>
-    /// Registering a Connector Hostname with Formal.
+    /// Register a Connector hostname. Set either `Hostname` or `HostnamePrefix`. Switching between them replaces the hostname.
     /// </summary>
     [PulumiResourceType("formal:index/connectorHostname:ConnectorHostname")]
     public partial class ConnectorHostname : global::Pulumi.CustomResource
@@ -41,10 +41,16 @@ namespace Formal.Pulumi
         public Output<string> DnsRecordStatus { get; private set; } = null!;
 
         /// <summary>
-        /// The hostname for this Connector hostname.
+        /// The full hostname. When you set `HostnamePrefix`, this contains the resolved hostname after creation.
         /// </summary>
         [Output("hostname")]
         public Output<string> Hostname { get; private set; } = null!;
+
+        /// <summary>
+        /// For Formal-managed DNS, set a prefix such as `Postgres` and provide `DnsRecord`. The provider needs permission to read your organization's DNS suffix with `GetConnectorHostnameSuffix` at creation. Later zone changes do not rename the hostname.
+        /// </summary>
+        [Output("hostnamePrefix")]
+        public Output<string?> HostnamePrefix { get; private set; } = null!;
 
         /// <summary>
         /// Deprecated: If set to true, Formal will manage the TLS certificate for this hostname.
@@ -151,10 +157,16 @@ namespace Formal.Pulumi
         public Input<string>? DnsRecord { get; set; }
 
         /// <summary>
-        /// The hostname for this Connector hostname.
+        /// The full hostname. When you set `HostnamePrefix`, this contains the resolved hostname after creation.
         /// </summary>
-        [Input("hostname", required: true)]
-        public Input<string> Hostname { get; set; } = null!;
+        [Input("hostname")]
+        public Input<string>? Hostname { get; set; }
+
+        /// <summary>
+        /// For Formal-managed DNS, set a prefix such as `Postgres` and provide `DnsRecord`. The provider needs permission to read your organization's DNS suffix with `GetConnectorHostnameSuffix` at creation. Later zone changes do not rename the hostname.
+        /// </summary>
+        [Input("hostnamePrefix")]
+        public Input<string>? HostnamePrefix { get; set; }
 
         /// <summary>
         /// Deprecated: If set to true, Formal will manage the TLS certificate for this hostname.
@@ -227,10 +239,16 @@ namespace Formal.Pulumi
         public Input<string>? DnsRecordStatus { get; set; }
 
         /// <summary>
-        /// The hostname for this Connector hostname.
+        /// The full hostname. When you set `HostnamePrefix`, this contains the resolved hostname after creation.
         /// </summary>
         [Input("hostname")]
         public Input<string>? Hostname { get; set; }
+
+        /// <summary>
+        /// For Formal-managed DNS, set a prefix such as `Postgres` and provide `DnsRecord`. The provider needs permission to read your organization's DNS suffix with `GetConnectorHostnameSuffix` at creation. Later zone changes do not rename the hostname.
+        /// </summary>
+        [Input("hostnamePrefix")]
+        public Input<string>? HostnamePrefix { get; set; }
 
         /// <summary>
         /// Deprecated: If set to true, Formal will manage the TLS certificate for this hostname.

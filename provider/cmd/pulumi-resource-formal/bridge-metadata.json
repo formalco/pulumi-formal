@@ -60,6 +60,10 @@
                 "current": "formal:index/connectorTokenEncryptionKey:ConnectorTokenEncryptionKey",
                 "majorVersion": 1
             },
+            "formal_connector_vpn": {
+                "current": "formal:index/connectorVpn:ConnectorVpn",
+                "majorVersion": 1
+            },
             "formal_dashboard": {
                 "current": "formal:index/dashboard:Dashboard",
                 "majorVersion": 1
