@@ -2907,7 +2907,7 @@
             }
         },
         "formal:index/connectorHostname:ConnectorHostname": {
-            "description": "Registering a Connector Hostname with Formal.\n",
+            "description": "Register a Connector hostname. Set either \u003cspan pulumi-lang-nodejs=\"`hostname`\" pulumi-lang-dotnet=\"`Hostname`\" pulumi-lang-go=\"`hostname`\" pulumi-lang-python=\"`hostname`\" pulumi-lang-yaml=\"`hostname`\" pulumi-lang-java=\"`hostname`\" pulumi-lang-hcl=\"`hostname`\"\u003e`hostname`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`hostnamePrefix`\" pulumi-lang-dotnet=\"`HostnamePrefix`\" pulumi-lang-go=\"`hostnamePrefix`\" pulumi-lang-python=\"`hostname_prefix`\" pulumi-lang-yaml=\"`hostnamePrefix`\" pulumi-lang-java=\"`hostnamePrefix`\" pulumi-lang-hcl=\"`hostname_prefix`\"\u003e`hostnamePrefix`\u003c/span\u003e. Switching between them replaces the hostname.\n",
             "properties": {
                 "certificate": {
                     "type": "string",
@@ -2928,7 +2928,11 @@
                 },
                 "hostname": {
                     "type": "string",
-                    "description": "The hostname for this Connector hostname.\n"
+                    "description": "The full hostname. When you set \u003cspan pulumi-lang-nodejs=\"`hostnamePrefix`\" pulumi-lang-dotnet=\"`HostnamePrefix`\" pulumi-lang-go=\"`hostnamePrefix`\" pulumi-lang-python=\"`hostname_prefix`\" pulumi-lang-yaml=\"`hostnamePrefix`\" pulumi-lang-java=\"`hostnamePrefix`\" pulumi-lang-hcl=\"`hostname_prefix`\"\u003e`hostnamePrefix`\u003c/span\u003e, this contains the resolved hostname after creation.\n"
+                },
+                "hostnamePrefix": {
+                    "type": "string",
+                    "description": "For Formal-managed DNS, set a prefix such as \u003cspan pulumi-lang-nodejs=\"`postgres`\" pulumi-lang-dotnet=\"`Postgres`\" pulumi-lang-go=\"`postgres`\" pulumi-lang-python=\"`postgres`\" pulumi-lang-yaml=\"`postgres`\" pulumi-lang-java=\"`postgres`\" pulumi-lang-hcl=\"`postgres`\"\u003e`postgres`\u003c/span\u003e and provide \u003cspan pulumi-lang-nodejs=\"`dnsRecord`\" pulumi-lang-dotnet=\"`DnsRecord`\" pulumi-lang-go=\"`dnsRecord`\" pulumi-lang-python=\"`dns_record`\" pulumi-lang-yaml=\"`dnsRecord`\" pulumi-lang-java=\"`dnsRecord`\" pulumi-lang-hcl=\"`dns_record`\"\u003e`dnsRecord`\u003c/span\u003e. The provider needs permission to read your organization's DNS suffix with `GetConnectorHostnameSuffix` at creation. Later zone changes do not rename the hostname.\n"
                 },
                 "managedTls": {
                     "type": "boolean",
@@ -2972,7 +2976,12 @@
                 },
                 "hostname": {
                     "type": "string",
-                    "description": "The hostname for this Connector hostname.\n",
+                    "description": "The full hostname. When you set \u003cspan pulumi-lang-nodejs=\"`hostnamePrefix`\" pulumi-lang-dotnet=\"`HostnamePrefix`\" pulumi-lang-go=\"`hostnamePrefix`\" pulumi-lang-python=\"`hostname_prefix`\" pulumi-lang-yaml=\"`hostnamePrefix`\" pulumi-lang-java=\"`hostnamePrefix`\" pulumi-lang-hcl=\"`hostname_prefix`\"\u003e`hostnamePrefix`\u003c/span\u003e, this contains the resolved hostname after creation.\n",
+                    "willReplaceOnChanges": true
+                },
+                "hostnamePrefix": {
+                    "type": "string",
+                    "description": "For Formal-managed DNS, set a prefix such as \u003cspan pulumi-lang-nodejs=\"`postgres`\" pulumi-lang-dotnet=\"`Postgres`\" pulumi-lang-go=\"`postgres`\" pulumi-lang-python=\"`postgres`\" pulumi-lang-yaml=\"`postgres`\" pulumi-lang-java=\"`postgres`\" pulumi-lang-hcl=\"`postgres`\"\u003e`postgres`\u003c/span\u003e and provide \u003cspan pulumi-lang-nodejs=\"`dnsRecord`\" pulumi-lang-dotnet=\"`DnsRecord`\" pulumi-lang-go=\"`dnsRecord`\" pulumi-lang-python=\"`dns_record`\" pulumi-lang-yaml=\"`dnsRecord`\" pulumi-lang-java=\"`dnsRecord`\" pulumi-lang-hcl=\"`dns_record`\"\u003e`dnsRecord`\u003c/span\u003e. The provider needs permission to read your organization's DNS suffix with `GetConnectorHostnameSuffix` at creation. Later zone changes do not rename the hostname.\n",
                     "willReplaceOnChanges": true
                 },
                 "managedTls": {
@@ -2991,8 +3000,7 @@
                 }
             },
             "requiredInputs": [
-                "connectorId",
-                "hostname"
+                "connectorId"
             ],
             "stateInputs": {
                 "description": "Input properties used for looking up and filtering ConnectorHostname resources.\n",
@@ -3017,7 +3025,12 @@
                     },
                     "hostname": {
                         "type": "string",
-                        "description": "The hostname for this Connector hostname.\n",
+                        "description": "The full hostname. When you set \u003cspan pulumi-lang-nodejs=\"`hostnamePrefix`\" pulumi-lang-dotnet=\"`HostnamePrefix`\" pulumi-lang-go=\"`hostnamePrefix`\" pulumi-lang-python=\"`hostname_prefix`\" pulumi-lang-yaml=\"`hostnamePrefix`\" pulumi-lang-java=\"`hostnamePrefix`\" pulumi-lang-hcl=\"`hostname_prefix`\"\u003e`hostnamePrefix`\u003c/span\u003e, this contains the resolved hostname after creation.\n",
+                        "willReplaceOnChanges": true
+                    },
+                    "hostnamePrefix": {
+                        "type": "string",
+                        "description": "For Formal-managed DNS, set a prefix such as \u003cspan pulumi-lang-nodejs=\"`postgres`\" pulumi-lang-dotnet=\"`Postgres`\" pulumi-lang-go=\"`postgres`\" pulumi-lang-python=\"`postgres`\" pulumi-lang-yaml=\"`postgres`\" pulumi-lang-java=\"`postgres`\" pulumi-lang-hcl=\"`postgres`\"\u003e`postgres`\u003c/span\u003e and provide \u003cspan pulumi-lang-nodejs=\"`dnsRecord`\" pulumi-lang-dotnet=\"`DnsRecord`\" pulumi-lang-go=\"`dnsRecord`\" pulumi-lang-python=\"`dns_record`\" pulumi-lang-yaml=\"`dnsRecord`\" pulumi-lang-java=\"`dnsRecord`\" pulumi-lang-hcl=\"`dns_record`\"\u003e`dnsRecord`\u003c/span\u003e. The provider needs permission to read your organization's DNS suffix with `GetConnectorHostnameSuffix` at creation. Later zone changes do not rename the hostname.\n",
                         "willReplaceOnChanges": true
                     },
                     "managedTls": {
@@ -3411,6 +3424,66 @@
                     "updatedAt": {
                         "type": "string",
                         "description": "Last update time.\n"
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "formal:index/connectorVpn:ConnectorVpn": {
+            "description": "Turns the Formal VPN on or off for a Connector. Formal detects the Connector's location when it connects. A Connector that reaches Formal over AWS PrivateLink or another private network can't be located this way, so set its location once in the Formal console. Destroying this resource turns the VPN off.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as formal from \"@formalco/pulumi\";\n\nconst main = new formal.Connector(\"main\", {name: \"main\"});\n// Formal detects the Connector's location when it connects.\nconst mainConnectorVpn = new formal.ConnectorVpn(\"main\", {\n    connectorId: main.id,\n    enabled: true,\n    allowedRegions: \"eu_only\",\n});\n```\n```python\nimport pulumi\nimport pulumi_formal as formal\n\nmain = formal.Connector(\"main\", name=\"main\")\n# Formal detects the Connector's location when it connects.\nmain_connector_vpn = formal.ConnectorVpn(\"main\",\n    connector_id=main.id,\n    enabled=True,\n    allowed_regions=\"eu_only\")\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Pulumi = Formal.Pulumi;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var main = new Pulumi.Connector(\"main\", new()\n    {\n        Name = \"main\",\n    });\n\n    // Formal detects the Connector's location when it connects.\n    var mainConnectorVpn = new Pulumi.ConnectorVpn(\"main\", new()\n    {\n        ConnectorId = main.Id,\n        Enabled = true,\n        AllowedRegions = \"eu_only\",\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/formalco/pulumi-formal/sdk/go/formal\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\tmain, err := formal.NewConnector(ctx, \"main\", \u0026formal.ConnectorArgs{\n\t\t\tName: pulumi.String(\"main\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t// Formal detects the Connector's location when it connects.\n\t\t_, err = formal.NewConnectorVpn(ctx, \"main\", \u0026formal.ConnectorVpnArgs{\n\t\t\tConnectorId:    main.ID(),\n\t\t\tEnabled:        pulumi.Bool(true),\n\t\t\tAllowedRegions: pulumi.String(\"eu_only\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    formal = {\n      source = \"pulumi/formal\"\n    }\n  }\n}\n\nresource \"formal_connector\" \"main\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  name = \"main\"\n}\n# Formal detects the Connector's location when it connects.\nresource \"formal_connector_vpn\" \"main\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  connector_id    = formal_connector.main.id\n  enabled         = true\n  allowed_regions = \"eu_only\"\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.formal.Connector;\nimport com.pulumi.formal.ConnectorArgs;\nimport com.pulumi.formal.ConnectorVpn;\nimport com.pulumi.formal.ConnectorVpnArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var main = new Connector(\"main\", ConnectorArgs.builder()\n            .name(\"main\")\n            .build());\n\n        // Formal detects the Connector's location when it connects.\n        var mainConnectorVpn = new ConnectorVpn(\"mainConnectorVpn\", ConnectorVpnArgs.builder()\n            .connectorId(main.id())\n            .enabled(true)\n            .allowedRegions(\"eu_only\")\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  main:\n    type: formal:Connector\n    properties:\n      name: main\n  # Formal detects the Connector's location when it connects.\n  mainConnectorVpn:\n    type: formal:ConnectorVpn\n    name: main\n    properties:\n      connectorId: ${main.id}\n      enabled: true\n      allowedRegions: eu_only\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nThe `pulumi import` command can be used, for example:\n\nFormal VPN settings are imported by the ID of their Connector.\n\n```sh\n$ pulumi import formal:index/connectorVpn:ConnectorVpn main '\u003cconnector_id\u003e'\n```\n\n",
+            "properties": {
+                "allowedRegions": {
+                    "type": "string",
+                    "description": "Where the Formal infrastructure carrying the Connector's VPN traffic may be hosted: \u003cspan pulumi-lang-nodejs=\"`any`\" pulumi-lang-dotnet=\"`Any`\" pulumi-lang-go=\"`any`\" pulumi-lang-python=\"`any`\" pulumi-lang-yaml=\"`any`\" pulumi-lang-java=\"`any`\" pulumi-lang-hcl=\"`any`\"\u003e`any`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`usOnly`\" pulumi-lang-dotnet=\"`UsOnly`\" pulumi-lang-go=\"`usOnly`\" pulumi-lang-python=\"`us_only`\" pulumi-lang-yaml=\"`usOnly`\" pulumi-lang-java=\"`usOnly`\" pulumi-lang-hcl=\"`us_only`\"\u003e`usOnly`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`euOnly`\" pulumi-lang-dotnet=\"`EuOnly`\" pulumi-lang-go=\"`euOnly`\" pulumi-lang-python=\"`eu_only`\" pulumi-lang-yaml=\"`euOnly`\" pulumi-lang-java=\"`euOnly`\" pulumi-lang-hcl=\"`eu_only`\"\u003e`euOnly`\u003c/span\u003e. If unset, the Connector keeps its current setting, which is \u003cspan pulumi-lang-nodejs=\"`any`\" pulumi-lang-dotnet=\"`Any`\" pulumi-lang-go=\"`any`\" pulumi-lang-python=\"`any`\" pulumi-lang-yaml=\"`any`\" pulumi-lang-java=\"`any`\" pulumi-lang-hcl=\"`any`\"\u003e`any`\u003c/span\u003e unless it was changed.\n"
+                },
+                "connectorId": {
+                    "type": "string",
+                    "description": "The ID of the Connector.\n"
+                },
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Whether the Connector is reachable over the Formal VPN.\n"
+                }
+            },
+            "required": [
+                "allowedRegions",
+                "connectorId",
+                "enabled"
+            ],
+            "inputProperties": {
+                "allowedRegions": {
+                    "type": "string",
+                    "description": "Where the Formal infrastructure carrying the Connector's VPN traffic may be hosted: \u003cspan pulumi-lang-nodejs=\"`any`\" pulumi-lang-dotnet=\"`Any`\" pulumi-lang-go=\"`any`\" pulumi-lang-python=\"`any`\" pulumi-lang-yaml=\"`any`\" pulumi-lang-java=\"`any`\" pulumi-lang-hcl=\"`any`\"\u003e`any`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`usOnly`\" pulumi-lang-dotnet=\"`UsOnly`\" pulumi-lang-go=\"`usOnly`\" pulumi-lang-python=\"`us_only`\" pulumi-lang-yaml=\"`usOnly`\" pulumi-lang-java=\"`usOnly`\" pulumi-lang-hcl=\"`us_only`\"\u003e`usOnly`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`euOnly`\" pulumi-lang-dotnet=\"`EuOnly`\" pulumi-lang-go=\"`euOnly`\" pulumi-lang-python=\"`eu_only`\" pulumi-lang-yaml=\"`euOnly`\" pulumi-lang-java=\"`euOnly`\" pulumi-lang-hcl=\"`eu_only`\"\u003e`euOnly`\u003c/span\u003e. If unset, the Connector keeps its current setting, which is \u003cspan pulumi-lang-nodejs=\"`any`\" pulumi-lang-dotnet=\"`Any`\" pulumi-lang-go=\"`any`\" pulumi-lang-python=\"`any`\" pulumi-lang-yaml=\"`any`\" pulumi-lang-java=\"`any`\" pulumi-lang-hcl=\"`any`\"\u003e`any`\u003c/span\u003e unless it was changed.\n"
+                },
+                "connectorId": {
+                    "type": "string",
+                    "description": "The ID of the Connector.\n",
+                    "willReplaceOnChanges": true
+                },
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Whether the Connector is reachable over the Formal VPN.\n"
+                }
+            },
+            "requiredInputs": [
+                "connectorId",
+                "enabled"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering ConnectorVpn resources.\n",
+                "properties": {
+                    "allowedRegions": {
+                        "type": "string",
+                        "description": "Where the Formal infrastructure carrying the Connector's VPN traffic may be hosted: \u003cspan pulumi-lang-nodejs=\"`any`\" pulumi-lang-dotnet=\"`Any`\" pulumi-lang-go=\"`any`\" pulumi-lang-python=\"`any`\" pulumi-lang-yaml=\"`any`\" pulumi-lang-java=\"`any`\" pulumi-lang-hcl=\"`any`\"\u003e`any`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`usOnly`\" pulumi-lang-dotnet=\"`UsOnly`\" pulumi-lang-go=\"`usOnly`\" pulumi-lang-python=\"`us_only`\" pulumi-lang-yaml=\"`usOnly`\" pulumi-lang-java=\"`usOnly`\" pulumi-lang-hcl=\"`us_only`\"\u003e`usOnly`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`euOnly`\" pulumi-lang-dotnet=\"`EuOnly`\" pulumi-lang-go=\"`euOnly`\" pulumi-lang-python=\"`eu_only`\" pulumi-lang-yaml=\"`euOnly`\" pulumi-lang-java=\"`euOnly`\" pulumi-lang-hcl=\"`eu_only`\"\u003e`euOnly`\u003c/span\u003e. If unset, the Connector keeps its current setting, which is \u003cspan pulumi-lang-nodejs=\"`any`\" pulumi-lang-dotnet=\"`Any`\" pulumi-lang-go=\"`any`\" pulumi-lang-python=\"`any`\" pulumi-lang-yaml=\"`any`\" pulumi-lang-java=\"`any`\" pulumi-lang-hcl=\"`any`\"\u003e`any`\u003c/span\u003e unless it was changed.\n"
+                    },
+                    "connectorId": {
+                        "type": "string",
+                        "description": "The ID of the Connector.\n",
+                        "willReplaceOnChanges": true
+                    },
+                    "enabled": {
+                        "type": "boolean",
+                        "description": "Whether the Connector is reachable over the Formal VPN.\n"
                     }
                 },
                 "type": "object"
