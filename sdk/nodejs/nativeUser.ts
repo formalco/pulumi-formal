@@ -53,11 +53,11 @@ export class NativeUser extends pulumi.CustomResource {
     declare public readonly nativeUserSecret: pulumi.Output<string | undefined>;
     /**
      * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-     * Write-only password of the Native User. This value is not stored in Terraform state. Requires Terraform 1.11+.
+     * Write-only password of the Native User. This value is not stored in Terraform state, and is only needed when `nativeUserSecretWoVersion` changes. Requires Terraform 1.11+.
      */
     declare public readonly nativeUserSecretWo: pulumi.Output<string | undefined>;
     /**
-     * Version trigger for `nativeUserSecretWo`. Increment this value to update the secret.
+     * Version trigger for `nativeUserSecretWo`. Increment this value, with `nativeUserSecretWo` set, to update the secret.
      */
     declare public readonly nativeUserSecretWoVersion: pulumi.Output<number | undefined>;
     /**
@@ -130,11 +130,11 @@ export interface NativeUserState {
     nativeUserSecret?: pulumi.Input<string | undefined>;
     /**
      * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-     * Write-only password of the Native User. This value is not stored in Terraform state. Requires Terraform 1.11+.
+     * Write-only password of the Native User. This value is not stored in Terraform state, and is only needed when `nativeUserSecretWoVersion` changes. Requires Terraform 1.11+.
      */
     nativeUserSecretWo?: pulumi.Input<string | undefined>;
     /**
-     * Version trigger for `nativeUserSecretWo`. Increment this value to update the secret.
+     * Version trigger for `nativeUserSecretWo`. Increment this value, with `nativeUserSecretWo` set, to update the secret.
      */
     nativeUserSecretWoVersion?: pulumi.Input<number | undefined>;
     /**
@@ -165,11 +165,11 @@ export interface NativeUserArgs {
     nativeUserSecret?: pulumi.Input<string | undefined>;
     /**
      * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-     * Write-only password of the Native User. This value is not stored in Terraform state. Requires Terraform 1.11+.
+     * Write-only password of the Native User. This value is not stored in Terraform state, and is only needed when `nativeUserSecretWoVersion` changes. Requires Terraform 1.11+.
      */
     nativeUserSecretWo?: pulumi.Input<string | undefined>;
     /**
-     * Version trigger for `nativeUserSecretWo`. Increment this value to update the secret.
+     * Version trigger for `nativeUserSecretWo`. Increment this value, with `nativeUserSecretWo` set, to update the secret.
      */
     nativeUserSecretWoVersion?: pulumi.Input<number | undefined>;
     /**

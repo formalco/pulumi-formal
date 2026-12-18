@@ -108,13 +108,13 @@ namespace Formal.Pulumi
 
         /// <summary>
         /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-        /// Write-only client secret of your OAuth app. This value is not stored in Terraform state, so it must stay in the configuration. Requires Terraform 1.11+ and `ClientSecretWoVersion`. Leave unset for a public client, which authenticates with PKCE alone. Only allowed when `UpstreamOauthMode` is `PreRegistered`. Set it to an empty string and increment `ClientSecretWoVersion` to make the client public. Rotating or removing the secret keeps linked accounts.
+        /// Write-only client secret of your OAuth app. This value is not stored in Terraform state, and is only needed when `ClientSecretWoVersion` changes. Requires Terraform 1.11+ and `ClientSecretWoVersion`. Leave unset for a public client, which authenticates with PKCE alone. Only allowed when `UpstreamOauthMode` is `PreRegistered`. Set it to an empty string and increment `ClientSecretWoVersion` to make the client public. Rotating or removing the secret keeps linked accounts.
         /// </summary>
         [Output("clientSecretWo")]
         public Output<string?> ClientSecretWo { get; private set; } = null!;
 
         /// <summary>
-        /// Version trigger for `ClientSecretWo`. Increment this value to update the secret.
+        /// Version trigger for `ClientSecretWo`. Increment this value, with `ClientSecretWo` set, to update the secret.
         /// </summary>
         [Output("clientSecretWoVersion")]
         public Output<int?> ClientSecretWoVersion { get; private set; } = null!;
@@ -246,7 +246,7 @@ namespace Formal.Pulumi
 
         /// <summary>
         /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-        /// Write-only client secret of your OAuth app. This value is not stored in Terraform state, so it must stay in the configuration. Requires Terraform 1.11+ and `ClientSecretWoVersion`. Leave unset for a public client, which authenticates with PKCE alone. Only allowed when `UpstreamOauthMode` is `PreRegistered`. Set it to an empty string and increment `ClientSecretWoVersion` to make the client public. Rotating or removing the secret keeps linked accounts.
+        /// Write-only client secret of your OAuth app. This value is not stored in Terraform state, and is only needed when `ClientSecretWoVersion` changes. Requires Terraform 1.11+ and `ClientSecretWoVersion`. Leave unset for a public client, which authenticates with PKCE alone. Only allowed when `UpstreamOauthMode` is `PreRegistered`. Set it to an empty string and increment `ClientSecretWoVersion` to make the client public. Rotating or removing the secret keeps linked accounts.
         /// </summary>
         public Input<string>? ClientSecretWo
         {
@@ -259,7 +259,7 @@ namespace Formal.Pulumi
         }
 
         /// <summary>
-        /// Version trigger for `ClientSecretWo`. Increment this value to update the secret.
+        /// Version trigger for `ClientSecretWo`. Increment this value, with `ClientSecretWo` set, to update the secret.
         /// </summary>
         [Input("clientSecretWoVersion")]
         public Input<int>? ClientSecretWoVersion { get; set; }
@@ -335,7 +335,7 @@ namespace Formal.Pulumi
 
         /// <summary>
         /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-        /// Write-only client secret of your OAuth app. This value is not stored in Terraform state, so it must stay in the configuration. Requires Terraform 1.11+ and `ClientSecretWoVersion`. Leave unset for a public client, which authenticates with PKCE alone. Only allowed when `UpstreamOauthMode` is `PreRegistered`. Set it to an empty string and increment `ClientSecretWoVersion` to make the client public. Rotating or removing the secret keeps linked accounts.
+        /// Write-only client secret of your OAuth app. This value is not stored in Terraform state, and is only needed when `ClientSecretWoVersion` changes. Requires Terraform 1.11+ and `ClientSecretWoVersion`. Leave unset for a public client, which authenticates with PKCE alone. Only allowed when `UpstreamOauthMode` is `PreRegistered`. Set it to an empty string and increment `ClientSecretWoVersion` to make the client public. Rotating or removing the secret keeps linked accounts.
         /// </summary>
         public Input<string>? ClientSecretWo
         {
@@ -348,7 +348,7 @@ namespace Formal.Pulumi
         }
 
         /// <summary>
-        /// Version trigger for `ClientSecretWo`. Increment this value to update the secret.
+        /// Version trigger for `ClientSecretWo`. Increment this value, with `ClientSecretWo` set, to update the secret.
         /// </summary>
         [Input("clientSecretWoVersion")]
         public Input<int>? ClientSecretWoVersion { get; set; }

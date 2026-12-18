@@ -36,9 +36,9 @@ type WorkflowSecret struct {
 	// The value of the secret. The API never returns it, so it is not read back. Prefer `valueWo` to keep the secret out of Terraform state.
 	Value pulumi.StringPtrOutput `pulumi:"value"`
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-	// Write-only value of the secret. This value is not stored in Terraform state, so it must stay in the configuration. Requires Terraform 1.11+ and `valueWoVersion`.
+	// Write-only value of the secret. This value is not stored in Terraform state, and is only needed when `valueWoVersion` changes. Requires Terraform 1.11+ and `valueWoVersion`.
 	ValueWo pulumi.StringPtrOutput `pulumi:"valueWo"`
-	// Version trigger for `valueWo`. Increment this value to update the secret.
+	// Version trigger for `valueWo`. Increment this value, with `valueWo` set, to update the secret.
 	ValueWoVersion pulumi.IntPtrOutput `pulumi:"valueWoVersion"`
 	// The ID of the workflow that can reference the secret.
 	WorkflowId pulumi.StringOutput `pulumi:"workflowId"`
@@ -97,9 +97,9 @@ type workflowSecretState struct {
 	// The value of the secret. The API never returns it, so it is not read back. Prefer `valueWo` to keep the secret out of Terraform state.
 	Value *string `pulumi:"value"`
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-	// Write-only value of the secret. This value is not stored in Terraform state, so it must stay in the configuration. Requires Terraform 1.11+ and `valueWoVersion`.
+	// Write-only value of the secret. This value is not stored in Terraform state, and is only needed when `valueWoVersion` changes. Requires Terraform 1.11+ and `valueWoVersion`.
 	ValueWo *string `pulumi:"valueWo"`
-	// Version trigger for `valueWo`. Increment this value to update the secret.
+	// Version trigger for `valueWo`. Increment this value, with `valueWo` set, to update the secret.
 	ValueWoVersion *int `pulumi:"valueWoVersion"`
 	// The ID of the workflow that can reference the secret.
 	WorkflowId *string `pulumi:"workflowId"`
@@ -115,9 +115,9 @@ type WorkflowSecretState struct {
 	// The value of the secret. The API never returns it, so it is not read back. Prefer `valueWo` to keep the secret out of Terraform state.
 	Value pulumi.StringPtrInput
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-	// Write-only value of the secret. This value is not stored in Terraform state, so it must stay in the configuration. Requires Terraform 1.11+ and `valueWoVersion`.
+	// Write-only value of the secret. This value is not stored in Terraform state, and is only needed when `valueWoVersion` changes. Requires Terraform 1.11+ and `valueWoVersion`.
 	ValueWo pulumi.StringPtrInput
-	// Version trigger for `valueWo`. Increment this value to update the secret.
+	// Version trigger for `valueWo`. Increment this value, with `valueWo` set, to update the secret.
 	ValueWoVersion pulumi.IntPtrInput
 	// The ID of the workflow that can reference the secret.
 	WorkflowId pulumi.StringPtrInput
@@ -139,9 +139,9 @@ type workflowSecretArgs struct {
 	// The value of the secret. The API never returns it, so it is not read back. Prefer `valueWo` to keep the secret out of Terraform state.
 	Value *string `pulumi:"value"`
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-	// Write-only value of the secret. This value is not stored in Terraform state, so it must stay in the configuration. Requires Terraform 1.11+ and `valueWoVersion`.
+	// Write-only value of the secret. This value is not stored in Terraform state, and is only needed when `valueWoVersion` changes. Requires Terraform 1.11+ and `valueWoVersion`.
 	ValueWo *string `pulumi:"valueWo"`
-	// Version trigger for `valueWo`. Increment this value to update the secret.
+	// Version trigger for `valueWo`. Increment this value, with `valueWo` set, to update the secret.
 	ValueWoVersion *int `pulumi:"valueWoVersion"`
 	// The ID of the workflow that can reference the secret.
 	WorkflowId string `pulumi:"workflowId"`
@@ -154,9 +154,9 @@ type WorkflowSecretArgs struct {
 	// The value of the secret. The API never returns it, so it is not read back. Prefer `valueWo` to keep the secret out of Terraform state.
 	Value pulumi.StringPtrInput
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-	// Write-only value of the secret. This value is not stored in Terraform state, so it must stay in the configuration. Requires Terraform 1.11+ and `valueWoVersion`.
+	// Write-only value of the secret. This value is not stored in Terraform state, and is only needed when `valueWoVersion` changes. Requires Terraform 1.11+ and `valueWoVersion`.
 	ValueWo pulumi.StringPtrInput
-	// Version trigger for `valueWo`. Increment this value to update the secret.
+	// Version trigger for `valueWo`. Increment this value, with `valueWo` set, to update the secret.
 	ValueWoVersion pulumi.IntPtrInput
 	// The ID of the workflow that can reference the secret.
 	WorkflowId pulumi.StringInput
@@ -270,12 +270,12 @@ func (o WorkflowSecretOutput) Value() pulumi.StringPtrOutput {
 }
 
 // **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-// Write-only value of the secret. This value is not stored in Terraform state, so it must stay in the configuration. Requires Terraform 1.11+ and `valueWoVersion`.
+// Write-only value of the secret. This value is not stored in Terraform state, and is only needed when `valueWoVersion` changes. Requires Terraform 1.11+ and `valueWoVersion`.
 func (o WorkflowSecretOutput) ValueWo() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *WorkflowSecret) pulumi.StringPtrOutput { return v.ValueWo }).(pulumi.StringPtrOutput)
 }
 
-// Version trigger for `valueWo`. Increment this value to update the secret.
+// Version trigger for `valueWo`. Increment this value, with `valueWo` set, to update the secret.
 func (o WorkflowSecretOutput) ValueWoVersion() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *WorkflowSecret) pulumi.IntPtrOutput { return v.ValueWoVersion }).(pulumi.IntPtrOutput)
 }

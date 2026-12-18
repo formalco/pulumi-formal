@@ -20,9 +20,9 @@ type NativeUser struct {
 	// The password of the Native User. Prefer using `nativeUserSecretWo` to avoid storing the secret in Terraform state.
 	NativeUserSecret pulumi.StringPtrOutput `pulumi:"nativeUserSecret"`
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-	// Write-only password of the Native User. This value is not stored in Terraform state. Requires Terraform 1.11+.
+	// Write-only password of the Native User. This value is not stored in Terraform state, and is only needed when `nativeUserSecretWoVersion` changes. Requires Terraform 1.11+.
 	NativeUserSecretWo pulumi.StringPtrOutput `pulumi:"nativeUserSecretWo"`
-	// Version trigger for `nativeUserSecretWo`. Increment this value to update the secret.
+	// Version trigger for `nativeUserSecretWo`. Increment this value, with `nativeUserSecretWo` set, to update the secret.
 	NativeUserSecretWoVersion pulumi.IntPtrOutput `pulumi:"nativeUserSecretWoVersion"`
 	// The Sidecar ID for the resource this Native User is for.
 	ResourceId pulumi.StringOutput `pulumi:"resourceId"`
@@ -84,9 +84,9 @@ type nativeUserState struct {
 	// The password of the Native User. Prefer using `nativeUserSecretWo` to avoid storing the secret in Terraform state.
 	NativeUserSecret *string `pulumi:"nativeUserSecret"`
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-	// Write-only password of the Native User. This value is not stored in Terraform state. Requires Terraform 1.11+.
+	// Write-only password of the Native User. This value is not stored in Terraform state, and is only needed when `nativeUserSecretWoVersion` changes. Requires Terraform 1.11+.
 	NativeUserSecretWo *string `pulumi:"nativeUserSecretWo"`
-	// Version trigger for `nativeUserSecretWo`. Increment this value to update the secret.
+	// Version trigger for `nativeUserSecretWo`. Increment this value, with `nativeUserSecretWo` set, to update the secret.
 	NativeUserSecretWoVersion *int `pulumi:"nativeUserSecretWoVersion"`
 	// The Sidecar ID for the resource this Native User is for.
 	ResourceId *string `pulumi:"resourceId"`
@@ -102,9 +102,9 @@ type NativeUserState struct {
 	// The password of the Native User. Prefer using `nativeUserSecretWo` to avoid storing the secret in Terraform state.
 	NativeUserSecret pulumi.StringPtrInput
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-	// Write-only password of the Native User. This value is not stored in Terraform state. Requires Terraform 1.11+.
+	// Write-only password of the Native User. This value is not stored in Terraform state, and is only needed when `nativeUserSecretWoVersion` changes. Requires Terraform 1.11+.
 	NativeUserSecretWo pulumi.StringPtrInput
-	// Version trigger for `nativeUserSecretWo`. Increment this value to update the secret.
+	// Version trigger for `nativeUserSecretWo`. Increment this value, with `nativeUserSecretWo` set, to update the secret.
 	NativeUserSecretWoVersion pulumi.IntPtrInput
 	// The Sidecar ID for the resource this Native User is for.
 	ResourceId pulumi.StringPtrInput
@@ -130,9 +130,9 @@ type nativeUserArgs struct {
 	// The password of the Native User. Prefer using `nativeUserSecretWo` to avoid storing the secret in Terraform state.
 	NativeUserSecret *string `pulumi:"nativeUserSecret"`
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-	// Write-only password of the Native User. This value is not stored in Terraform state. Requires Terraform 1.11+.
+	// Write-only password of the Native User. This value is not stored in Terraform state, and is only needed when `nativeUserSecretWoVersion` changes. Requires Terraform 1.11+.
 	NativeUserSecretWo *string `pulumi:"nativeUserSecretWo"`
-	// Version trigger for `nativeUserSecretWo`. Increment this value to update the secret.
+	// Version trigger for `nativeUserSecretWo`. Increment this value, with `nativeUserSecretWo` set, to update the secret.
 	NativeUserSecretWoVersion *int `pulumi:"nativeUserSecretWoVersion"`
 	// The Sidecar ID for the resource this Native User is for.
 	ResourceId string `pulumi:"resourceId"`
@@ -149,9 +149,9 @@ type NativeUserArgs struct {
 	// The password of the Native User. Prefer using `nativeUserSecretWo` to avoid storing the secret in Terraform state.
 	NativeUserSecret pulumi.StringPtrInput
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-	// Write-only password of the Native User. This value is not stored in Terraform state. Requires Terraform 1.11+.
+	// Write-only password of the Native User. This value is not stored in Terraform state, and is only needed when `nativeUserSecretWoVersion` changes. Requires Terraform 1.11+.
 	NativeUserSecretWo pulumi.StringPtrInput
-	// Version trigger for `nativeUserSecretWo`. Increment this value to update the secret.
+	// Version trigger for `nativeUserSecretWo`. Increment this value, with `nativeUserSecretWo` set, to update the secret.
 	NativeUserSecretWoVersion pulumi.IntPtrInput
 	// The Sidecar ID for the resource this Native User is for.
 	ResourceId pulumi.StringInput
@@ -259,12 +259,12 @@ func (o NativeUserOutput) NativeUserSecret() pulumi.StringPtrOutput {
 }
 
 // **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-// Write-only password of the Native User. This value is not stored in Terraform state. Requires Terraform 1.11+.
+// Write-only password of the Native User. This value is not stored in Terraform state, and is only needed when `nativeUserSecretWoVersion` changes. Requires Terraform 1.11+.
 func (o NativeUserOutput) NativeUserSecretWo() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NativeUser) pulumi.StringPtrOutput { return v.NativeUserSecretWo }).(pulumi.StringPtrOutput)
 }
 
-// Version trigger for `nativeUserSecretWo`. Increment this value to update the secret.
+// Version trigger for `nativeUserSecretWo`. Increment this value, with `nativeUserSecretWo` set, to update the secret.
 func (o NativeUserOutput) NativeUserSecretWoVersion() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *NativeUser) pulumi.IntPtrOutput { return v.NativeUserSecretWoVersion }).(pulumi.IntPtrOutput)
 }
