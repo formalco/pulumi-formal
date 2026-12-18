@@ -27,13 +27,13 @@ namespace Formal.Pulumi
 
         /// <summary>
         /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-        /// Write-only password of the Native User. This value is not stored in Terraform state. Requires Terraform 1.11+.
+        /// Write-only password of the Native User. This value is not stored in Terraform state, and is only needed when `NativeUserSecretWoVersion` changes. Requires Terraform 1.11+.
         /// </summary>
         [Output("nativeUserSecretWo")]
         public Output<string?> NativeUserSecretWo { get; private set; } = null!;
 
         /// <summary>
-        /// Version trigger for `NativeUserSecretWo`. Increment this value to update the secret.
+        /// Version trigger for `NativeUserSecretWo`. Increment this value, with `NativeUserSecretWo` set, to update the secret.
         /// </summary>
         [Output("nativeUserSecretWoVersion")]
         public Output<int?> NativeUserSecretWoVersion { get; private set; } = null!;
@@ -135,7 +135,7 @@ namespace Formal.Pulumi
 
         /// <summary>
         /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-        /// Write-only password of the Native User. This value is not stored in Terraform state. Requires Terraform 1.11+.
+        /// Write-only password of the Native User. This value is not stored in Terraform state, and is only needed when `NativeUserSecretWoVersion` changes. Requires Terraform 1.11+.
         /// </summary>
         public Input<string>? NativeUserSecretWo
         {
@@ -148,7 +148,7 @@ namespace Formal.Pulumi
         }
 
         /// <summary>
-        /// Version trigger for `NativeUserSecretWo`. Increment this value to update the secret.
+        /// Version trigger for `NativeUserSecretWo`. Increment this value, with `NativeUserSecretWo` set, to update the secret.
         /// </summary>
         [Input("nativeUserSecretWoVersion")]
         public Input<int>? NativeUserSecretWoVersion { get; set; }
@@ -206,7 +206,7 @@ namespace Formal.Pulumi
 
         /// <summary>
         /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-        /// Write-only password of the Native User. This value is not stored in Terraform state. Requires Terraform 1.11+.
+        /// Write-only password of the Native User. This value is not stored in Terraform state, and is only needed when `NativeUserSecretWoVersion` changes. Requires Terraform 1.11+.
         /// </summary>
         public Input<string>? NativeUserSecretWo
         {
@@ -219,7 +219,7 @@ namespace Formal.Pulumi
         }
 
         /// <summary>
-        /// Version trigger for `NativeUserSecretWo`. Increment this value to update the secret.
+        /// Version trigger for `NativeUserSecretWo`. Increment this value, with `NativeUserSecretWo` set, to update the secret.
         /// </summary>
         [Input("nativeUserSecretWoVersion")]
         public Input<int>? NativeUserSecretWoVersion { get; set; }

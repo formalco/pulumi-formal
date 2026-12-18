@@ -34,8 +34,8 @@ class ResourceOauthSettingsArgs:
         :param pulumi.Input[_builtins.str] client_id: The client ID of your OAuth app. Required when `upstream_oauth_mode` is `pre_registered`, and not allowed otherwise. Register the Formal redirect URI shown in the console with the authorization server.
         :param pulumi.Input[_builtins.str] client_secret: The client secret of your OAuth app. Leave unset for a public client, which authenticates with PKCE alone. Only allowed when `upstream_oauth_mode` is `pre_registered`. The API never returns it, so it is not read back, and Terraform only sends it when it changes. Rotating or removing it keeps linked accounts. Prefer `client_secret_wo` to keep the secret out of Terraform state.
         :param pulumi.Input[_builtins.str] client_secret_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-               Write-only client secret of your OAuth app. This value is not stored in Terraform state, so it must stay in the configuration. Requires Terraform 1.11+ and `client_secret_wo_version`. Leave unset for a public client, which authenticates with PKCE alone. Only allowed when `upstream_oauth_mode` is `pre_registered`. Set it to an empty string and increment `client_secret_wo_version` to make the client public. Rotating or removing the secret keeps linked accounts.
-        :param pulumi.Input[_builtins.int] client_secret_wo_version: Version trigger for `client_secret_wo`. Increment this value to update the secret.
+               Write-only client secret of your OAuth app. This value is not stored in Terraform state, and is only needed when `client_secret_wo_version` changes. Requires Terraform 1.11+ and `client_secret_wo_version`. Leave unset for a public client, which authenticates with PKCE alone. Only allowed when `upstream_oauth_mode` is `pre_registered`. Set it to an empty string and increment `client_secret_wo_version` to make the client public. Rotating or removing the secret keeps linked accounts.
+        :param pulumi.Input[_builtins.int] client_secret_wo_version: Version trigger for `client_secret_wo`. Increment this value, with `client_secret_wo` set, to update the secret.
         :param pulumi.Input[_builtins.str] issuer: The upstream authorization server's issuer, such as `https://github.com/login/oauth` for the GitHub REST API. Set it when the upstream publishes no protected resource metadata (RFC 9728): Formal then reads the issuer's authorization server metadata directly. It must use https, have no query or fragment, and exactly match the issuer the metadata reports. When unset, the authorization server is discovered from the upstream itself. Not allowed when `upstream_oauth_mode` is `none`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] requested_scopes: Scopes to request from the upstream authorization server. When empty, the scope parameter is omitted and the provider's defaults apply. Must be empty when `upstream_oauth_mode` is `none`. Existing linked accounts keep the scopes they were granted; users get these scopes the next time they link.
         :param pulumi.Input[_builtins.str] upstream_oauth_mode: How Formal identifies itself to the upstream authorization server when users link their accounts. `formal` (the default) uses Formal's OAuth app: a client Formal registered with the authorization server when there is one, and otherwise its Client ID Metadata Document client. `pre_registered` uses an OAuth app your organization registered with the authorization server, set with `client_id` and `client_secret` or `client_secret_wo`. `dcr` registers a client for these settings with the authorization server's dynamic client registration endpoint (RFC 7591) on create, and fails if the server offers none or rejects the registration; its ID is `registered_client_id`. `none` links no upstream account: the Connector authenticates upstream with the user's native user.
@@ -97,7 +97,7 @@ class ResourceOauthSettingsArgs:
     def client_secret_wo(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-        Write-only client secret of your OAuth app. This value is not stored in Terraform state, so it must stay in the configuration. Requires Terraform 1.11+ and `client_secret_wo_version`. Leave unset for a public client, which authenticates with PKCE alone. Only allowed when `upstream_oauth_mode` is `pre_registered`. Set it to an empty string and increment `client_secret_wo_version` to make the client public. Rotating or removing the secret keeps linked accounts.
+        Write-only client secret of your OAuth app. This value is not stored in Terraform state, and is only needed when `client_secret_wo_version` changes. Requires Terraform 1.11+ and `client_secret_wo_version`. Leave unset for a public client, which authenticates with PKCE alone. Only allowed when `upstream_oauth_mode` is `pre_registered`. Set it to an empty string and increment `client_secret_wo_version` to make the client public. Rotating or removing the secret keeps linked accounts.
         """
         return pulumi.get(self, "client_secret_wo")
 
@@ -109,7 +109,7 @@ class ResourceOauthSettingsArgs:
     @pulumi.getter(name="clientSecretWoVersion")
     def client_secret_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Version trigger for `client_secret_wo`. Increment this value to update the secret.
+        Version trigger for `client_secret_wo`. Increment this value, with `client_secret_wo` set, to update the secret.
         """
         return pulumi.get(self, "client_secret_wo_version")
 
@@ -177,8 +177,8 @@ class _ResourceOauthSettingsState:
         :param pulumi.Input[_builtins.str] client_secret: The client secret of your OAuth app. Leave unset for a public client, which authenticates with PKCE alone. Only allowed when `upstream_oauth_mode` is `pre_registered`. The API never returns it, so it is not read back, and Terraform only sends it when it changes. Rotating or removing it keeps linked accounts. Prefer `client_secret_wo` to keep the secret out of Terraform state.
         :param pulumi.Input[_builtins.bool] client_secret_set: Whether the OAuth app, or the dynamically registered client, has a client secret.
         :param pulumi.Input[_builtins.str] client_secret_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-               Write-only client secret of your OAuth app. This value is not stored in Terraform state, so it must stay in the configuration. Requires Terraform 1.11+ and `client_secret_wo_version`. Leave unset for a public client, which authenticates with PKCE alone. Only allowed when `upstream_oauth_mode` is `pre_registered`. Set it to an empty string and increment `client_secret_wo_version` to make the client public. Rotating or removing the secret keeps linked accounts.
-        :param pulumi.Input[_builtins.int] client_secret_wo_version: Version trigger for `client_secret_wo`. Increment this value to update the secret.
+               Write-only client secret of your OAuth app. This value is not stored in Terraform state, and is only needed when `client_secret_wo_version` changes. Requires Terraform 1.11+ and `client_secret_wo_version`. Leave unset for a public client, which authenticates with PKCE alone. Only allowed when `upstream_oauth_mode` is `pre_registered`. Set it to an empty string and increment `client_secret_wo_version` to make the client public. Rotating or removing the secret keeps linked accounts.
+        :param pulumi.Input[_builtins.int] client_secret_wo_version: Version trigger for `client_secret_wo`. Increment this value, with `client_secret_wo` set, to update the secret.
         :param pulumi.Input[_builtins.str] created_at: When the OAuth settings were created.
         :param pulumi.Input[_builtins.str] issuer: The upstream authorization server's issuer, such as `https://github.com/login/oauth` for the GitHub REST API. Set it when the upstream publishes no protected resource metadata (RFC 9728): Formal then reads the issuer's authorization server metadata directly. It must use https, have no query or fragment, and exactly match the issuer the metadata reports. When unset, the authorization server is discovered from the upstream itself. Not allowed when `upstream_oauth_mode` is `none`.
         :param pulumi.Input[_builtins.str] oauth_settings_id: The ID of the OAuth settings.
@@ -256,7 +256,7 @@ class _ResourceOauthSettingsState:
     def client_secret_wo(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-        Write-only client secret of your OAuth app. This value is not stored in Terraform state, so it must stay in the configuration. Requires Terraform 1.11+ and `client_secret_wo_version`. Leave unset for a public client, which authenticates with PKCE alone. Only allowed when `upstream_oauth_mode` is `pre_registered`. Set it to an empty string and increment `client_secret_wo_version` to make the client public. Rotating or removing the secret keeps linked accounts.
+        Write-only client secret of your OAuth app. This value is not stored in Terraform state, and is only needed when `client_secret_wo_version` changes. Requires Terraform 1.11+ and `client_secret_wo_version`. Leave unset for a public client, which authenticates with PKCE alone. Only allowed when `upstream_oauth_mode` is `pre_registered`. Set it to an empty string and increment `client_secret_wo_version` to make the client public. Rotating or removing the secret keeps linked accounts.
         """
         return pulumi.get(self, "client_secret_wo")
 
@@ -268,7 +268,7 @@ class _ResourceOauthSettingsState:
     @pulumi.getter(name="clientSecretWoVersion")
     def client_secret_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Version trigger for `client_secret_wo`. Increment this value to update the secret.
+        Version trigger for `client_secret_wo`. Increment this value, with `client_secret_wo` set, to update the secret.
         """
         return pulumi.get(self, "client_secret_wo_version")
 
@@ -449,8 +449,8 @@ class ResourceOauthSettings(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] client_id: The client ID of your OAuth app. Required when `upstream_oauth_mode` is `pre_registered`, and not allowed otherwise. Register the Formal redirect URI shown in the console with the authorization server.
         :param pulumi.Input[_builtins.str] client_secret: The client secret of your OAuth app. Leave unset for a public client, which authenticates with PKCE alone. Only allowed when `upstream_oauth_mode` is `pre_registered`. The API never returns it, so it is not read back, and Terraform only sends it when it changes. Rotating or removing it keeps linked accounts. Prefer `client_secret_wo` to keep the secret out of Terraform state.
         :param pulumi.Input[_builtins.str] client_secret_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-               Write-only client secret of your OAuth app. This value is not stored in Terraform state, so it must stay in the configuration. Requires Terraform 1.11+ and `client_secret_wo_version`. Leave unset for a public client, which authenticates with PKCE alone. Only allowed when `upstream_oauth_mode` is `pre_registered`. Set it to an empty string and increment `client_secret_wo_version` to make the client public. Rotating or removing the secret keeps linked accounts.
-        :param pulumi.Input[_builtins.int] client_secret_wo_version: Version trigger for `client_secret_wo`. Increment this value to update the secret.
+               Write-only client secret of your OAuth app. This value is not stored in Terraform state, and is only needed when `client_secret_wo_version` changes. Requires Terraform 1.11+ and `client_secret_wo_version`. Leave unset for a public client, which authenticates with PKCE alone. Only allowed when `upstream_oauth_mode` is `pre_registered`. Set it to an empty string and increment `client_secret_wo_version` to make the client public. Rotating or removing the secret keeps linked accounts.
+        :param pulumi.Input[_builtins.int] client_secret_wo_version: Version trigger for `client_secret_wo`. Increment this value, with `client_secret_wo` set, to update the secret.
         :param pulumi.Input[_builtins.str] issuer: The upstream authorization server's issuer, such as `https://github.com/login/oauth` for the GitHub REST API. Set it when the upstream publishes no protected resource metadata (RFC 9728): Formal then reads the issuer's authorization server metadata directly. It must use https, have no query or fragment, and exactly match the issuer the metadata reports. When unset, the authorization server is discovered from the upstream itself. Not allowed when `upstream_oauth_mode` is `none`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] requested_scopes: Scopes to request from the upstream authorization server. When empty, the scope parameter is omitted and the provider's defaults apply. Must be empty when `upstream_oauth_mode` is `none`. Existing linked accounts keep the scopes they were granted; users get these scopes the next time they link.
         :param pulumi.Input[_builtins.str] resource_id: The ID of the Resource to enable OAuth on. Its technology must be `mcp`, `http`, `grpc` or `llm`.
@@ -601,8 +601,8 @@ class ResourceOauthSettings(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] client_secret: The client secret of your OAuth app. Leave unset for a public client, which authenticates with PKCE alone. Only allowed when `upstream_oauth_mode` is `pre_registered`. The API never returns it, so it is not read back, and Terraform only sends it when it changes. Rotating or removing it keeps linked accounts. Prefer `client_secret_wo` to keep the secret out of Terraform state.
         :param pulumi.Input[_builtins.bool] client_secret_set: Whether the OAuth app, or the dynamically registered client, has a client secret.
         :param pulumi.Input[_builtins.str] client_secret_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-               Write-only client secret of your OAuth app. This value is not stored in Terraform state, so it must stay in the configuration. Requires Terraform 1.11+ and `client_secret_wo_version`. Leave unset for a public client, which authenticates with PKCE alone. Only allowed when `upstream_oauth_mode` is `pre_registered`. Set it to an empty string and increment `client_secret_wo_version` to make the client public. Rotating or removing the secret keeps linked accounts.
-        :param pulumi.Input[_builtins.int] client_secret_wo_version: Version trigger for `client_secret_wo`. Increment this value to update the secret.
+               Write-only client secret of your OAuth app. This value is not stored in Terraform state, and is only needed when `client_secret_wo_version` changes. Requires Terraform 1.11+ and `client_secret_wo_version`. Leave unset for a public client, which authenticates with PKCE alone. Only allowed when `upstream_oauth_mode` is `pre_registered`. Set it to an empty string and increment `client_secret_wo_version` to make the client public. Rotating or removing the secret keeps linked accounts.
+        :param pulumi.Input[_builtins.int] client_secret_wo_version: Version trigger for `client_secret_wo`. Increment this value, with `client_secret_wo` set, to update the secret.
         :param pulumi.Input[_builtins.str] created_at: When the OAuth settings were created.
         :param pulumi.Input[_builtins.str] issuer: The upstream authorization server's issuer, such as `https://github.com/login/oauth` for the GitHub REST API. Set it when the upstream publishes no protected resource metadata (RFC 9728): Formal then reads the issuer's authorization server metadata directly. It must use https, have no query or fragment, and exactly match the issuer the metadata reports. When unset, the authorization server is discovered from the upstream itself. Not allowed when `upstream_oauth_mode` is `none`.
         :param pulumi.Input[_builtins.str] oauth_settings_id: The ID of the OAuth settings.
@@ -692,7 +692,7 @@ class ResourceOauthSettings(pulumi.CustomResource):
     def client_secret_wo(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-        Write-only client secret of your OAuth app. This value is not stored in Terraform state, so it must stay in the configuration. Requires Terraform 1.11+ and `client_secret_wo_version`. Leave unset for a public client, which authenticates with PKCE alone. Only allowed when `upstream_oauth_mode` is `pre_registered`. Set it to an empty string and increment `client_secret_wo_version` to make the client public. Rotating or removing the secret keeps linked accounts.
+        Write-only client secret of your OAuth app. This value is not stored in Terraform state, and is only needed when `client_secret_wo_version` changes. Requires Terraform 1.11+ and `client_secret_wo_version`. Leave unset for a public client, which authenticates with PKCE alone. Only allowed when `upstream_oauth_mode` is `pre_registered`. Set it to an empty string and increment `client_secret_wo_version` to make the client public. Rotating or removing the secret keeps linked accounts.
         """
         return pulumi.get(self, "client_secret_wo")
 
@@ -700,7 +700,7 @@ class ResourceOauthSettings(pulumi.CustomResource):
     @pulumi.getter(name="clientSecretWoVersion")
     def client_secret_wo_version(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        Version trigger for `client_secret_wo`. Increment this value to update the secret.
+        Version trigger for `client_secret_wo`. Increment this value, with `client_secret_wo` set, to update the secret.
         """
         return pulumi.get(self, "client_secret_wo_version")
 

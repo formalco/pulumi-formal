@@ -33,8 +33,8 @@ class NativeUserArgs:
         :param pulumi.Input[_builtins.str] resource_id: The Sidecar ID for the resource this Native User is for.
         :param pulumi.Input[_builtins.str] native_user_secret: The password of the Native User. Prefer using `native_user_secret_wo` to avoid storing the secret in Terraform state.
         :param pulumi.Input[_builtins.str] native_user_secret_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-               Write-only password of the Native User. This value is not stored in Terraform state. Requires Terraform 1.11+.
-        :param pulumi.Input[_builtins.int] native_user_secret_wo_version: Version trigger for `native_user_secret_wo`. Increment this value to update the secret.
+               Write-only password of the Native User. This value is not stored in Terraform state, and is only needed when `native_user_secret_wo_version` changes. Requires Terraform 1.11+.
+        :param pulumi.Input[_builtins.int] native_user_secret_wo_version: Version trigger for `native_user_secret_wo`. Increment this value, with `native_user_secret_wo` set, to update the secret.
         :param pulumi.Input[_builtins.bool] termination_protection: If set to true, this Native User cannot be deleted.
         :param pulumi.Input[_builtins.bool] use_as_default: Whether the Connector uses this Native User when a connection does not name one. Defaults to false, so a Resource whose Native Users all leave this unset has no default.
         """
@@ -92,7 +92,7 @@ class NativeUserArgs:
     def native_user_secret_wo(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-        Write-only password of the Native User. This value is not stored in Terraform state. Requires Terraform 1.11+.
+        Write-only password of the Native User. This value is not stored in Terraform state, and is only needed when `native_user_secret_wo_version` changes. Requires Terraform 1.11+.
         """
         return pulumi.get(self, "native_user_secret_wo")
 
@@ -104,7 +104,7 @@ class NativeUserArgs:
     @pulumi.getter(name="nativeUserSecretWoVersion")
     def native_user_secret_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Version trigger for `native_user_secret_wo`. Increment this value to update the secret.
+        Version trigger for `native_user_secret_wo`. Increment this value, with `native_user_secret_wo` set, to update the secret.
         """
         return pulumi.get(self, "native_user_secret_wo_version")
 
@@ -153,8 +153,8 @@ class _NativeUserState:
         :param pulumi.Input[_builtins.str] native_user_id: The username of the Native User.
         :param pulumi.Input[_builtins.str] native_user_secret: The password of the Native User. Prefer using `native_user_secret_wo` to avoid storing the secret in Terraform state.
         :param pulumi.Input[_builtins.str] native_user_secret_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-               Write-only password of the Native User. This value is not stored in Terraform state. Requires Terraform 1.11+.
-        :param pulumi.Input[_builtins.int] native_user_secret_wo_version: Version trigger for `native_user_secret_wo`. Increment this value to update the secret.
+               Write-only password of the Native User. This value is not stored in Terraform state, and is only needed when `native_user_secret_wo_version` changes. Requires Terraform 1.11+.
+        :param pulumi.Input[_builtins.int] native_user_secret_wo_version: Version trigger for `native_user_secret_wo`. Increment this value, with `native_user_secret_wo` set, to update the secret.
         :param pulumi.Input[_builtins.str] resource_id: The Sidecar ID for the resource this Native User is for.
         :param pulumi.Input[_builtins.bool] termination_protection: If set to true, this Native User cannot be deleted.
         :param pulumi.Input[_builtins.bool] use_as_default: Whether the Connector uses this Native User when a connection does not name one. Defaults to false, so a Resource whose Native Users all leave this unset has no default.
@@ -203,7 +203,7 @@ class _NativeUserState:
     def native_user_secret_wo(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-        Write-only password of the Native User. This value is not stored in Terraform state. Requires Terraform 1.11+.
+        Write-only password of the Native User. This value is not stored in Terraform state, and is only needed when `native_user_secret_wo_version` changes. Requires Terraform 1.11+.
         """
         return pulumi.get(self, "native_user_secret_wo")
 
@@ -215,7 +215,7 @@ class _NativeUserState:
     @pulumi.getter(name="nativeUserSecretWoVersion")
     def native_user_secret_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Version trigger for `native_user_secret_wo`. Increment this value to update the secret.
+        Version trigger for `native_user_secret_wo`. Increment this value, with `native_user_secret_wo` set, to update the secret.
         """
         return pulumi.get(self, "native_user_secret_wo_version")
 
@@ -282,8 +282,8 @@ class NativeUser(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] native_user_id: The username of the Native User.
         :param pulumi.Input[_builtins.str] native_user_secret: The password of the Native User. Prefer using `native_user_secret_wo` to avoid storing the secret in Terraform state.
         :param pulumi.Input[_builtins.str] native_user_secret_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-               Write-only password of the Native User. This value is not stored in Terraform state. Requires Terraform 1.11+.
-        :param pulumi.Input[_builtins.int] native_user_secret_wo_version: Version trigger for `native_user_secret_wo`. Increment this value to update the secret.
+               Write-only password of the Native User. This value is not stored in Terraform state, and is only needed when `native_user_secret_wo_version` changes. Requires Terraform 1.11+.
+        :param pulumi.Input[_builtins.int] native_user_secret_wo_version: Version trigger for `native_user_secret_wo`. Increment this value, with `native_user_secret_wo` set, to update the secret.
         :param pulumi.Input[_builtins.str] resource_id: The Sidecar ID for the resource this Native User is for.
         :param pulumi.Input[_builtins.bool] termination_protection: If set to true, this Native User cannot be deleted.
         :param pulumi.Input[_builtins.bool] use_as_default: Whether the Connector uses this Native User when a connection does not name one. Defaults to false, so a Resource whose Native Users all leave this unset has no default.
@@ -368,8 +368,8 @@ class NativeUser(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] native_user_id: The username of the Native User.
         :param pulumi.Input[_builtins.str] native_user_secret: The password of the Native User. Prefer using `native_user_secret_wo` to avoid storing the secret in Terraform state.
         :param pulumi.Input[_builtins.str] native_user_secret_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-               Write-only password of the Native User. This value is not stored in Terraform state. Requires Terraform 1.11+.
-        :param pulumi.Input[_builtins.int] native_user_secret_wo_version: Version trigger for `native_user_secret_wo`. Increment this value to update the secret.
+               Write-only password of the Native User. This value is not stored in Terraform state, and is only needed when `native_user_secret_wo_version` changes. Requires Terraform 1.11+.
+        :param pulumi.Input[_builtins.int] native_user_secret_wo_version: Version trigger for `native_user_secret_wo`. Increment this value, with `native_user_secret_wo` set, to update the secret.
         :param pulumi.Input[_builtins.str] resource_id: The Sidecar ID for the resource this Native User is for.
         :param pulumi.Input[_builtins.bool] termination_protection: If set to true, this Native User cannot be deleted.
         :param pulumi.Input[_builtins.bool] use_as_default: Whether the Connector uses this Native User when a connection does not name one. Defaults to false, so a Resource whose Native Users all leave this unset has no default.
@@ -428,7 +428,7 @@ class NativeUser(pulumi.CustomResource):
     def native_user_secret_wo(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-        Write-only password of the Native User. This value is not stored in Terraform state. Requires Terraform 1.11+.
+        Write-only password of the Native User. This value is not stored in Terraform state, and is only needed when `native_user_secret_wo_version` changes. Requires Terraform 1.11+.
         """
         return pulumi.get(self, "native_user_secret_wo")
 
@@ -436,7 +436,7 @@ class NativeUser(pulumi.CustomResource):
     @pulumi.getter(name="nativeUserSecretWoVersion")
     def native_user_secret_wo_version(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        Version trigger for `native_user_secret_wo`. Increment this value to update the secret.
+        Version trigger for `native_user_secret_wo`. Increment this value, with `native_user_secret_wo` set, to update the secret.
         """
         return pulumi.get(self, "native_user_secret_wo_version")
 

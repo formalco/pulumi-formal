@@ -53,13 +53,13 @@ namespace Formal.Pulumi
 
         /// <summary>
         /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-        /// Write-only value of the secret. This value is not stored in Terraform state, so it must stay in the configuration. Requires Terraform 1.11+ and `ValueWoVersion`.
+        /// Write-only value of the secret. This value is not stored in Terraform state, and is only needed when `ValueWoVersion` changes. Requires Terraform 1.11+ and `ValueWoVersion`.
         /// </summary>
         [Output("valueWo")]
         public Output<string?> ValueWo { get; private set; } = null!;
 
         /// <summary>
-        /// Version trigger for `ValueWo`. Increment this value to update the secret.
+        /// Version trigger for `ValueWo`. Increment this value, with `ValueWo` set, to update the secret.
         /// </summary>
         [Output("valueWoVersion")]
         public Output<int?> ValueWoVersion { get; private set; } = null!;
@@ -149,7 +149,7 @@ namespace Formal.Pulumi
 
         /// <summary>
         /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-        /// Write-only value of the secret. This value is not stored in Terraform state, so it must stay in the configuration. Requires Terraform 1.11+ and `ValueWoVersion`.
+        /// Write-only value of the secret. This value is not stored in Terraform state, and is only needed when `ValueWoVersion` changes. Requires Terraform 1.11+ and `ValueWoVersion`.
         /// </summary>
         public Input<string>? ValueWo
         {
@@ -162,7 +162,7 @@ namespace Formal.Pulumi
         }
 
         /// <summary>
-        /// Version trigger for `ValueWo`. Increment this value to update the secret.
+        /// Version trigger for `ValueWo`. Increment this value, with `ValueWo` set, to update the secret.
         /// </summary>
         [Input("valueWoVersion")]
         public Input<int>? ValueWoVersion { get; set; }
@@ -220,7 +220,7 @@ namespace Formal.Pulumi
 
         /// <summary>
         /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-        /// Write-only value of the secret. This value is not stored in Terraform state, so it must stay in the configuration. Requires Terraform 1.11+ and `ValueWoVersion`.
+        /// Write-only value of the secret. This value is not stored in Terraform state, and is only needed when `ValueWoVersion` changes. Requires Terraform 1.11+ and `ValueWoVersion`.
         /// </summary>
         public Input<string>? ValueWo
         {
@@ -233,7 +233,7 @@ namespace Formal.Pulumi
         }
 
         /// <summary>
-        /// Version trigger for `ValueWo`. Increment this value to update the secret.
+        /// Version trigger for `ValueWo`. Increment this value, with `ValueWo` set, to update the secret.
         /// </summary>
         [Input("valueWoVersion")]
         public Input<int>? ValueWoVersion { get; set; }

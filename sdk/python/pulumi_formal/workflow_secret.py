@@ -31,8 +31,8 @@ class WorkflowSecretArgs:
         :param pulumi.Input[_builtins.str] name: The name workflows reference the secret by, as `secrets.<name>`. Must be unique within the workflow, start with a letter or underscore, and contain only letters, digits and underscores.
         :param pulumi.Input[_builtins.str] value: The value of the secret. The API never returns it, so it is not read back. Prefer `value_wo` to keep the secret out of Terraform state.
         :param pulumi.Input[_builtins.str] value_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-               Write-only value of the secret. This value is not stored in Terraform state, so it must stay in the configuration. Requires Terraform 1.11+ and `value_wo_version`.
-        :param pulumi.Input[_builtins.int] value_wo_version: Version trigger for `value_wo`. Increment this value to update the secret.
+               Write-only value of the secret. This value is not stored in Terraform state, and is only needed when `value_wo_version` changes. Requires Terraform 1.11+ and `value_wo_version`.
+        :param pulumi.Input[_builtins.int] value_wo_version: Version trigger for `value_wo`. Increment this value, with `value_wo` set, to update the secret.
         """
         pulumi.set(__self__, "workflow_id", workflow_id)
         if name is not None:
@@ -85,7 +85,7 @@ class WorkflowSecretArgs:
     def value_wo(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-        Write-only value of the secret. This value is not stored in Terraform state, so it must stay in the configuration. Requires Terraform 1.11+ and `value_wo_version`.
+        Write-only value of the secret. This value is not stored in Terraform state, and is only needed when `value_wo_version` changes. Requires Terraform 1.11+ and `value_wo_version`.
         """
         return pulumi.get(self, "value_wo")
 
@@ -97,7 +97,7 @@ class WorkflowSecretArgs:
     @pulumi.getter(name="valueWoVersion")
     def value_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Version trigger for `value_wo`. Increment this value to update the secret.
+        Version trigger for `value_wo`. Increment this value, with `value_wo` set, to update the secret.
         """
         return pulumi.get(self, "value_wo_version")
 
@@ -124,8 +124,8 @@ class _WorkflowSecretState:
         :param pulumi.Input[_builtins.str] updated_at: When the workflow secret was last updated.
         :param pulumi.Input[_builtins.str] value: The value of the secret. The API never returns it, so it is not read back. Prefer `value_wo` to keep the secret out of Terraform state.
         :param pulumi.Input[_builtins.str] value_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-               Write-only value of the secret. This value is not stored in Terraform state, so it must stay in the configuration. Requires Terraform 1.11+ and `value_wo_version`.
-        :param pulumi.Input[_builtins.int] value_wo_version: Version trigger for `value_wo`. Increment this value to update the secret.
+               Write-only value of the secret. This value is not stored in Terraform state, and is only needed when `value_wo_version` changes. Requires Terraform 1.11+ and `value_wo_version`.
+        :param pulumi.Input[_builtins.int] value_wo_version: Version trigger for `value_wo`. Increment this value, with `value_wo` set, to update the secret.
         :param pulumi.Input[_builtins.str] workflow_id: The ID of the workflow that can reference the secret.
         """
         if created_at is not None:
@@ -196,7 +196,7 @@ class _WorkflowSecretState:
     def value_wo(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-        Write-only value of the secret. This value is not stored in Terraform state, so it must stay in the configuration. Requires Terraform 1.11+ and `value_wo_version`.
+        Write-only value of the secret. This value is not stored in Terraform state, and is only needed when `value_wo_version` changes. Requires Terraform 1.11+ and `value_wo_version`.
         """
         return pulumi.get(self, "value_wo")
 
@@ -208,7 +208,7 @@ class _WorkflowSecretState:
     @pulumi.getter(name="valueWoVersion")
     def value_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Version trigger for `value_wo`. Increment this value to update the secret.
+        Version trigger for `value_wo`. Increment this value, with `value_wo` set, to update the secret.
         """
         return pulumi.get(self, "value_wo_version")
 
@@ -261,8 +261,8 @@ class WorkflowSecret(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] name: The name workflows reference the secret by, as `secrets.<name>`. Must be unique within the workflow, start with a letter or underscore, and contain only letters, digits and underscores.
         :param pulumi.Input[_builtins.str] value: The value of the secret. The API never returns it, so it is not read back. Prefer `value_wo` to keep the secret out of Terraform state.
         :param pulumi.Input[_builtins.str] value_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-               Write-only value of the secret. This value is not stored in Terraform state, so it must stay in the configuration. Requires Terraform 1.11+ and `value_wo_version`.
-        :param pulumi.Input[_builtins.int] value_wo_version: Version trigger for `value_wo`. Increment this value to update the secret.
+               Write-only value of the secret. This value is not stored in Terraform state, and is only needed when `value_wo_version` changes. Requires Terraform 1.11+ and `value_wo_version`.
+        :param pulumi.Input[_builtins.int] value_wo_version: Version trigger for `value_wo`. Increment this value, with `value_wo` set, to update the secret.
         :param pulumi.Input[_builtins.str] workflow_id: The ID of the workflow that can reference the secret.
         """
         ...
@@ -355,8 +355,8 @@ class WorkflowSecret(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] updated_at: When the workflow secret was last updated.
         :param pulumi.Input[_builtins.str] value: The value of the secret. The API never returns it, so it is not read back. Prefer `value_wo` to keep the secret out of Terraform state.
         :param pulumi.Input[_builtins.str] value_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-               Write-only value of the secret. This value is not stored in Terraform state, so it must stay in the configuration. Requires Terraform 1.11+ and `value_wo_version`.
-        :param pulumi.Input[_builtins.int] value_wo_version: Version trigger for `value_wo`. Increment this value to update the secret.
+               Write-only value of the secret. This value is not stored in Terraform state, and is only needed when `value_wo_version` changes. Requires Terraform 1.11+ and `value_wo_version`.
+        :param pulumi.Input[_builtins.int] value_wo_version: Version trigger for `value_wo`. Increment this value, with `value_wo` set, to update the secret.
         :param pulumi.Input[_builtins.str] workflow_id: The ID of the workflow that can reference the secret.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -429,7 +429,7 @@ class WorkflowSecret(pulumi.CustomResource):
     def value_wo(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-        Write-only value of the secret. This value is not stored in Terraform state, so it must stay in the configuration. Requires Terraform 1.11+ and `value_wo_version`.
+        Write-only value of the secret. This value is not stored in Terraform state, and is only needed when `value_wo_version` changes. Requires Terraform 1.11+ and `value_wo_version`.
         """
         return pulumi.get(self, "value_wo")
 
@@ -437,7 +437,7 @@ class WorkflowSecret(pulumi.CustomResource):
     @pulumi.getter(name="valueWoVersion")
     def value_wo_version(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        Version trigger for `value_wo`. Increment this value to update the secret.
+        Version trigger for `value_wo`. Increment this value, with `value_wo` set, to update the secret.
         """
         return pulumi.get(self, "value_wo_version")
 

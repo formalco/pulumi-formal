@@ -75,11 +75,11 @@ export class WorkflowSecret extends pulumi.CustomResource {
     declare public readonly value: pulumi.Output<string | undefined>;
     /**
      * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-     * Write-only value of the secret. This value is not stored in Terraform state, so it must stay in the configuration. Requires Terraform 1.11+ and `valueWoVersion`.
+     * Write-only value of the secret. This value is not stored in Terraform state, and is only needed when `valueWoVersion` changes. Requires Terraform 1.11+ and `valueWoVersion`.
      */
     declare public readonly valueWo: pulumi.Output<string | undefined>;
     /**
-     * Version trigger for `valueWo`. Increment this value to update the secret.
+     * Version trigger for `valueWo`. Increment this value, with `valueWo` set, to update the secret.
      */
     declare public readonly valueWoVersion: pulumi.Output<number | undefined>;
     /**
@@ -149,11 +149,11 @@ export interface WorkflowSecretState {
     value?: pulumi.Input<string | undefined>;
     /**
      * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-     * Write-only value of the secret. This value is not stored in Terraform state, so it must stay in the configuration. Requires Terraform 1.11+ and `valueWoVersion`.
+     * Write-only value of the secret. This value is not stored in Terraform state, and is only needed when `valueWoVersion` changes. Requires Terraform 1.11+ and `valueWoVersion`.
      */
     valueWo?: pulumi.Input<string | undefined>;
     /**
-     * Version trigger for `valueWo`. Increment this value to update the secret.
+     * Version trigger for `valueWo`. Increment this value, with `valueWo` set, to update the secret.
      */
     valueWoVersion?: pulumi.Input<number | undefined>;
     /**
@@ -176,11 +176,11 @@ export interface WorkflowSecretArgs {
     value?: pulumi.Input<string | undefined>;
     /**
      * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-     * Write-only value of the secret. This value is not stored in Terraform state, so it must stay in the configuration. Requires Terraform 1.11+ and `valueWoVersion`.
+     * Write-only value of the secret. This value is not stored in Terraform state, and is only needed when `valueWoVersion` changes. Requires Terraform 1.11+ and `valueWoVersion`.
      */
     valueWo?: pulumi.Input<string | undefined>;
     /**
-     * Version trigger for `valueWo`. Increment this value to update the secret.
+     * Version trigger for `valueWo`. Increment this value, with `valueWo` set, to update the secret.
      */
     valueWoVersion?: pulumi.Input<number | undefined>;
     /**
