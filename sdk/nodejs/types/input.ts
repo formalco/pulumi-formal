@@ -580,6 +580,77 @@ export interface LogSchemaPathTruncate {
     maxSizeBytes: pulumi.Input<number>;
 }
 
+export interface NativeUserV3AwsAccessKey {
+    /**
+     * The access key ID.
+     */
+    accessKeyId: pulumi.Input<string>;
+    /**
+     * The secret access key. Set exactly one of `literal`, `literalWo`, `environmentVariable` or `secretManager`.
+     */
+    secretAccessKey: pulumi.Input<inputs.NativeUserV3AwsAccessKeySecretAccessKey>;
+}
+
+export interface NativeUserV3AwsAccessKeySecretAccessKey {
+    /**
+     * The name of an environment variable the connector reads the secret from.
+     */
+    environmentVariable?: pulumi.Input<string | undefined>;
+    /**
+     * The secret value itself. Stored in Terraform state; prefer `literalWo` or `environmentVariable` where possible.
+     */
+    literal?: pulumi.Input<string | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only secret value. This value is not stored in Terraform state, so it must stay in the configuration: any later change to this credential resends it. Requires Terraform 1.11+ and `literalWoVersion`.
+     */
+    literalWo?: pulumi.Input<string | undefined>;
+    /**
+     * Version trigger for `literalWo`. Increment this value to update the secret.
+     */
+    literalWoVersion?: pulumi.Input<number | undefined>;
+    /**
+     * A secret held in a cloud secret manager, fetched by the connector using its own cloud identity.
+     */
+    secretManager?: pulumi.Input<inputs.NativeUserV3AwsAccessKeySecretAccessKeySecretManager | undefined>;
+}
+
+export interface NativeUserV3AwsAccessKeySecretAccessKeySecretManager {
+    /**
+     * An AWS Secrets Manager secret. Set exactly one of `awsSecret`, `gcpSecret` or `azureSecret`.
+     */
+    awsSecret?: pulumi.Input<inputs.NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecret | undefined>;
+    /**
+     * An Azure Key Vault secret. Set exactly one of `awsSecret`, `gcpSecret` or `azureSecret`.
+     */
+    azureSecret?: pulumi.Input<inputs.NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecret | undefined>;
+    /**
+     * A GCP Secret Manager secret version. Set exactly one of `awsSecret`, `gcpSecret` or `azureSecret`.
+     */
+    gcpSecret?: pulumi.Input<inputs.NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecret | undefined>;
+}
+
+export interface NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecret {
+    /**
+     * The ARN of the secret. Use the extended form `<arn>:<json-key>:<version-stage>:<version-id>`, as in ECS task definitions, to select a JSON key or a version.
+     */
+    arn: pulumi.Input<string>;
+}
+
+export interface NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecret {
+    /**
+     * The secret identifier, as `https://<vault-name>.vault.azure.net/secrets/<name>[/<version>]`. Omitting the version reads the latest version.
+     */
+    url: pulumi.Input<string>;
+}
+
+export interface NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecret {
+    /**
+     * The resource name of the secret version, as `projects/*&#47;secrets/*&#47;versions/*` or `projects/*&#47;locations/*&#47;secrets/*&#47;versions/*`.
+     */
+    name: pulumi.Input<string>;
+}
+
 export interface NativeUserV3AwsIam {
     /**
      * The database username mapped to the IAM identity.

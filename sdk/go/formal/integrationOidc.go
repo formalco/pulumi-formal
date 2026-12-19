@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Registers an OIDC trust configuration used to authenticate externally signed JWTs to the Formal control plane as a machine user.
+// Registers an OIDC trust configuration used to authenticate externally signed JWTs to the Formal control plane as a machine user. Set `machineUserId` to map every accepted token to one machine user, or `subjectExpression` to map subjects to machine users with `IntegrationOidcBinding`.
 type IntegrationOidc struct {
 	pulumi.CustomResourceState
 
@@ -22,20 +22,22 @@ type IntegrationOidc struct {
 	ClaimCondition pulumi.StringPtrOutput `pulumi:"claimCondition"`
 	// When the integration was created.
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
-	// Optional CEL expression over verified token claims that must evaluate to a string email. When set, federation mint resolves a Formal human by case-insensitive email. Leave unset for machine-only trusts. Examples: `claims.owner_email` (Cursor); `claims.sub.split('/').last()` (AWSReservedSSO session name when the session name is an email).
+	// Optional CEL expression over verified token claims that must evaluate to a string email. When set, federation mint resolves a Formal human by case-insensitive email. Leave unset for machine-only trusts. Examples: `claims.owner_email` (Cursor); `claims.sub.split('/').last()` (AWSReservedSSO session name when the session name is an email). Conflicts with `subjectExpression`: subject-mapped integrations set it on each `IntegrationOidcBinding`.
 	EndUserEmailExpression pulumi.StringPtrOutput `pulumi:"endUserEmailExpression"`
 	// OIDC issuer URL. Must be absolute HTTPS (path preserved). In local `ENV=dev`, the configured fake OIDC provider origin may use HTTP.
 	Issuer pulumi.StringOutput `pulumi:"issuer"`
 	// Optional JWKS URI. When unset, Formal uses OIDC Discovery from the issuer. Must be absolute HTTPS when set.
 	JwksUri pulumi.StringPtrOutput `pulumi:"jwksUri"`
-	// ID of the Formal machine user that authenticated OIDC tokens map to.
-	MachineUserId pulumi.StringOutput `pulumi:"machineUserId"`
+	// ID of the Formal machine user that every authenticated OIDC token maps to. Conflicts with `subjectExpression`.
+	MachineUserId pulumi.StringPtrOutput `pulumi:"machineUserId"`
 	// Friendly name for the OIDC integration. Must be unique within the organization.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// Audience that the provider's tokens carry when they select this integration with the `X-Formal-OIDC-Integration-Id` header, for providers that cannot set the audience to `audience` (e.g. `oidc.modal.com`, or `<account>.app.spacelift.io` for Spacelift). When set, Formal rejects header-selected tokens whose `aud` does not match. Must not start with `oidc.formal.ai/`. When unset, Formal does not check the audience of header-selected tokens; a future release will require it for header selection. Removing it from the configuration clears it.
 	ProviderAudience pulumi.StringPtrOutput `pulumi:"providerAudience"`
 	// Integration status. Accepted values are `active` and `draft`. Draft disables authentication.
 	Status pulumi.StringPtrOutput `pulumi:"status"`
+	// CEL expression over verified token claims that must evaluate to a string. Its result must exactly match the `subject` of a `IntegrationOidcBinding`, which selects the machine user. Example: `claims.sub`. Conflicts with `machineUserId`.
+	SubjectExpression pulumi.StringPtrOutput `pulumi:"subjectExpression"`
 	// When the integration was last updated.
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
 }
@@ -49,9 +51,6 @@ func NewIntegrationOidc(ctx *pulumi.Context,
 
 	if args.Issuer == nil {
 		return nil, errors.New("invalid value for required argument 'Issuer'")
-	}
-	if args.MachineUserId == nil {
-		return nil, errors.New("invalid value for required argument 'MachineUserId'")
 	}
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource IntegrationOidc
@@ -82,13 +81,13 @@ type integrationOidcState struct {
 	ClaimCondition *string `pulumi:"claimCondition"`
 	// When the integration was created.
 	CreatedAt *string `pulumi:"createdAt"`
-	// Optional CEL expression over verified token claims that must evaluate to a string email. When set, federation mint resolves a Formal human by case-insensitive email. Leave unset for machine-only trusts. Examples: `claims.owner_email` (Cursor); `claims.sub.split('/').last()` (AWSReservedSSO session name when the session name is an email).
+	// Optional CEL expression over verified token claims that must evaluate to a string email. When set, federation mint resolves a Formal human by case-insensitive email. Leave unset for machine-only trusts. Examples: `claims.owner_email` (Cursor); `claims.sub.split('/').last()` (AWSReservedSSO session name when the session name is an email). Conflicts with `subjectExpression`: subject-mapped integrations set it on each `IntegrationOidcBinding`.
 	EndUserEmailExpression *string `pulumi:"endUserEmailExpression"`
 	// OIDC issuer URL. Must be absolute HTTPS (path preserved). In local `ENV=dev`, the configured fake OIDC provider origin may use HTTP.
 	Issuer *string `pulumi:"issuer"`
 	// Optional JWKS URI. When unset, Formal uses OIDC Discovery from the issuer. Must be absolute HTTPS when set.
 	JwksUri *string `pulumi:"jwksUri"`
-	// ID of the Formal machine user that authenticated OIDC tokens map to.
+	// ID of the Formal machine user that every authenticated OIDC token maps to. Conflicts with `subjectExpression`.
 	MachineUserId *string `pulumi:"machineUserId"`
 	// Friendly name for the OIDC integration. Must be unique within the organization.
 	Name *string `pulumi:"name"`
@@ -96,6 +95,8 @@ type integrationOidcState struct {
 	ProviderAudience *string `pulumi:"providerAudience"`
 	// Integration status. Accepted values are `active` and `draft`. Draft disables authentication.
 	Status *string `pulumi:"status"`
+	// CEL expression over verified token claims that must evaluate to a string. Its result must exactly match the `subject` of a `IntegrationOidcBinding`, which selects the machine user. Example: `claims.sub`. Conflicts with `machineUserId`.
+	SubjectExpression *string `pulumi:"subjectExpression"`
 	// When the integration was last updated.
 	UpdatedAt *string `pulumi:"updatedAt"`
 }
@@ -107,13 +108,13 @@ type IntegrationOidcState struct {
 	ClaimCondition pulumi.StringPtrInput
 	// When the integration was created.
 	CreatedAt pulumi.StringPtrInput
-	// Optional CEL expression over verified token claims that must evaluate to a string email. When set, federation mint resolves a Formal human by case-insensitive email. Leave unset for machine-only trusts. Examples: `claims.owner_email` (Cursor); `claims.sub.split('/').last()` (AWSReservedSSO session name when the session name is an email).
+	// Optional CEL expression over verified token claims that must evaluate to a string email. When set, federation mint resolves a Formal human by case-insensitive email. Leave unset for machine-only trusts. Examples: `claims.owner_email` (Cursor); `claims.sub.split('/').last()` (AWSReservedSSO session name when the session name is an email). Conflicts with `subjectExpression`: subject-mapped integrations set it on each `IntegrationOidcBinding`.
 	EndUserEmailExpression pulumi.StringPtrInput
 	// OIDC issuer URL. Must be absolute HTTPS (path preserved). In local `ENV=dev`, the configured fake OIDC provider origin may use HTTP.
 	Issuer pulumi.StringPtrInput
 	// Optional JWKS URI. When unset, Formal uses OIDC Discovery from the issuer. Must be absolute HTTPS when set.
 	JwksUri pulumi.StringPtrInput
-	// ID of the Formal machine user that authenticated OIDC tokens map to.
+	// ID of the Formal machine user that every authenticated OIDC token maps to. Conflicts with `subjectExpression`.
 	MachineUserId pulumi.StringPtrInput
 	// Friendly name for the OIDC integration. Must be unique within the organization.
 	Name pulumi.StringPtrInput
@@ -121,6 +122,8 @@ type IntegrationOidcState struct {
 	ProviderAudience pulumi.StringPtrInput
 	// Integration status. Accepted values are `active` and `draft`. Draft disables authentication.
 	Status pulumi.StringPtrInput
+	// CEL expression over verified token claims that must evaluate to a string. Its result must exactly match the `subject` of a `IntegrationOidcBinding`, which selects the machine user. Example: `claims.sub`. Conflicts with `machineUserId`.
+	SubjectExpression pulumi.StringPtrInput
 	// When the integration was last updated.
 	UpdatedAt pulumi.StringPtrInput
 }
@@ -138,40 +141,44 @@ func IntegrationOidcExists(ctx *pulumi.Context,
 type integrationOidcArgs struct {
 	// CEL expression evaluated against verified token claims. Must return a boolean. Defaults to `true`. When selecting the integration with `X-Formal-OIDC-Integration-Id`, this condition must validate the provider's identity claims (e.g. the Modal workspace or Spacelift stack), since provider audiences can be shared across that provider's customers; it must also validate the audience when `providerAudience` is unset.
 	ClaimCondition *string `pulumi:"claimCondition"`
-	// Optional CEL expression over verified token claims that must evaluate to a string email. When set, federation mint resolves a Formal human by case-insensitive email. Leave unset for machine-only trusts. Examples: `claims.owner_email` (Cursor); `claims.sub.split('/').last()` (AWSReservedSSO session name when the session name is an email).
+	// Optional CEL expression over verified token claims that must evaluate to a string email. When set, federation mint resolves a Formal human by case-insensitive email. Leave unset for machine-only trusts. Examples: `claims.owner_email` (Cursor); `claims.sub.split('/').last()` (AWSReservedSSO session name when the session name is an email). Conflicts with `subjectExpression`: subject-mapped integrations set it on each `IntegrationOidcBinding`.
 	EndUserEmailExpression *string `pulumi:"endUserEmailExpression"`
 	// OIDC issuer URL. Must be absolute HTTPS (path preserved). In local `ENV=dev`, the configured fake OIDC provider origin may use HTTP.
 	Issuer string `pulumi:"issuer"`
 	// Optional JWKS URI. When unset, Formal uses OIDC Discovery from the issuer. Must be absolute HTTPS when set.
 	JwksUri *string `pulumi:"jwksUri"`
-	// ID of the Formal machine user that authenticated OIDC tokens map to.
-	MachineUserId string `pulumi:"machineUserId"`
+	// ID of the Formal machine user that every authenticated OIDC token maps to. Conflicts with `subjectExpression`.
+	MachineUserId *string `pulumi:"machineUserId"`
 	// Friendly name for the OIDC integration. Must be unique within the organization.
 	Name *string `pulumi:"name"`
 	// Audience that the provider's tokens carry when they select this integration with the `X-Formal-OIDC-Integration-Id` header, for providers that cannot set the audience to `audience` (e.g. `oidc.modal.com`, or `<account>.app.spacelift.io` for Spacelift). When set, Formal rejects header-selected tokens whose `aud` does not match. Must not start with `oidc.formal.ai/`. When unset, Formal does not check the audience of header-selected tokens; a future release will require it for header selection. Removing it from the configuration clears it.
 	ProviderAudience *string `pulumi:"providerAudience"`
 	// Integration status. Accepted values are `active` and `draft`. Draft disables authentication.
 	Status *string `pulumi:"status"`
+	// CEL expression over verified token claims that must evaluate to a string. Its result must exactly match the `subject` of a `IntegrationOidcBinding`, which selects the machine user. Example: `claims.sub`. Conflicts with `machineUserId`.
+	SubjectExpression *string `pulumi:"subjectExpression"`
 }
 
 // The set of arguments for constructing a IntegrationOidc resource.
 type IntegrationOidcArgs struct {
 	// CEL expression evaluated against verified token claims. Must return a boolean. Defaults to `true`. When selecting the integration with `X-Formal-OIDC-Integration-Id`, this condition must validate the provider's identity claims (e.g. the Modal workspace or Spacelift stack), since provider audiences can be shared across that provider's customers; it must also validate the audience when `providerAudience` is unset.
 	ClaimCondition pulumi.StringPtrInput
-	// Optional CEL expression over verified token claims that must evaluate to a string email. When set, federation mint resolves a Formal human by case-insensitive email. Leave unset for machine-only trusts. Examples: `claims.owner_email` (Cursor); `claims.sub.split('/').last()` (AWSReservedSSO session name when the session name is an email).
+	// Optional CEL expression over verified token claims that must evaluate to a string email. When set, federation mint resolves a Formal human by case-insensitive email. Leave unset for machine-only trusts. Examples: `claims.owner_email` (Cursor); `claims.sub.split('/').last()` (AWSReservedSSO session name when the session name is an email). Conflicts with `subjectExpression`: subject-mapped integrations set it on each `IntegrationOidcBinding`.
 	EndUserEmailExpression pulumi.StringPtrInput
 	// OIDC issuer URL. Must be absolute HTTPS (path preserved). In local `ENV=dev`, the configured fake OIDC provider origin may use HTTP.
 	Issuer pulumi.StringInput
 	// Optional JWKS URI. When unset, Formal uses OIDC Discovery from the issuer. Must be absolute HTTPS when set.
 	JwksUri pulumi.StringPtrInput
-	// ID of the Formal machine user that authenticated OIDC tokens map to.
-	MachineUserId pulumi.StringInput
+	// ID of the Formal machine user that every authenticated OIDC token maps to. Conflicts with `subjectExpression`.
+	MachineUserId pulumi.StringPtrInput
 	// Friendly name for the OIDC integration. Must be unique within the organization.
 	Name pulumi.StringPtrInput
 	// Audience that the provider's tokens carry when they select this integration with the `X-Formal-OIDC-Integration-Id` header, for providers that cannot set the audience to `audience` (e.g. `oidc.modal.com`, or `<account>.app.spacelift.io` for Spacelift). When set, Formal rejects header-selected tokens whose `aud` does not match. Must not start with `oidc.formal.ai/`. When unset, Formal does not check the audience of header-selected tokens; a future release will require it for header selection. Removing it from the configuration clears it.
 	ProviderAudience pulumi.StringPtrInput
 	// Integration status. Accepted values are `active` and `draft`. Draft disables authentication.
 	Status pulumi.StringPtrInput
+	// CEL expression over verified token claims that must evaluate to a string. Its result must exactly match the `subject` of a `IntegrationOidcBinding`, which selects the machine user. Example: `claims.sub`. Conflicts with `machineUserId`.
+	SubjectExpression pulumi.StringPtrInput
 }
 
 func (IntegrationOidcArgs) ElementType() reflect.Type {
@@ -276,7 +283,7 @@ func (o IntegrationOidcOutput) CreatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *IntegrationOidc) pulumi.StringOutput { return v.CreatedAt }).(pulumi.StringOutput)
 }
 
-// Optional CEL expression over verified token claims that must evaluate to a string email. When set, federation mint resolves a Formal human by case-insensitive email. Leave unset for machine-only trusts. Examples: `claims.owner_email` (Cursor); `claims.sub.split('/').last()` (AWSReservedSSO session name when the session name is an email).
+// Optional CEL expression over verified token claims that must evaluate to a string email. When set, federation mint resolves a Formal human by case-insensitive email. Leave unset for machine-only trusts. Examples: `claims.owner_email` (Cursor); `claims.sub.split('/').last()` (AWSReservedSSO session name when the session name is an email). Conflicts with `subjectExpression`: subject-mapped integrations set it on each `IntegrationOidcBinding`.
 func (o IntegrationOidcOutput) EndUserEmailExpression() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *IntegrationOidc) pulumi.StringPtrOutput { return v.EndUserEmailExpression }).(pulumi.StringPtrOutput)
 }
@@ -291,9 +298,9 @@ func (o IntegrationOidcOutput) JwksUri() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *IntegrationOidc) pulumi.StringPtrOutput { return v.JwksUri }).(pulumi.StringPtrOutput)
 }
 
-// ID of the Formal machine user that authenticated OIDC tokens map to.
-func (o IntegrationOidcOutput) MachineUserId() pulumi.StringOutput {
-	return o.ApplyT(func(v *IntegrationOidc) pulumi.StringOutput { return v.MachineUserId }).(pulumi.StringOutput)
+// ID of the Formal machine user that every authenticated OIDC token maps to. Conflicts with `subjectExpression`.
+func (o IntegrationOidcOutput) MachineUserId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationOidc) pulumi.StringPtrOutput { return v.MachineUserId }).(pulumi.StringPtrOutput)
 }
 
 // Friendly name for the OIDC integration. Must be unique within the organization.
@@ -309,6 +316,11 @@ func (o IntegrationOidcOutput) ProviderAudience() pulumi.StringPtrOutput {
 // Integration status. Accepted values are `active` and `draft`. Draft disables authentication.
 func (o IntegrationOidcOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *IntegrationOidc) pulumi.StringPtrOutput { return v.Status }).(pulumi.StringPtrOutput)
+}
+
+// CEL expression over verified token claims that must evaluate to a string. Its result must exactly match the `subject` of a `IntegrationOidcBinding`, which selects the machine user. Example: `claims.sub`. Conflicts with `machineUserId`.
+func (o IntegrationOidcOutput) SubjectExpression() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IntegrationOidc) pulumi.StringPtrOutput { return v.SubjectExpression }).(pulumi.StringPtrOutput)
 }
 
 // When the integration was last updated.

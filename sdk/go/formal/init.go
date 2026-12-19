@@ -71,6 +71,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &IntegrationMdm{}
 	case "formal:index/integrationOidc:IntegrationOidc":
 		r = &IntegrationOidc{}
+	case "formal:index/integrationOidcBinding:IntegrationOidcBinding":
+		r = &IntegrationOidcBinding{}
 	case "formal:index/inventoryObject:InventoryObject":
 		r = &InventoryObject{}
 	case "formal:index/inventoryObjectDataLabelLink:InventoryObjectDataLabelLink":
@@ -285,6 +287,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"formal",
 		"index/integrationOidc",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"formal",
+		"index/integrationOidcBinding",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

@@ -243,6 +243,8 @@ import (
 type NativeUserV3 struct {
 	pulumi.CustomResourceState
 
+	// Static AWS-style access keys for S3 authentication.
+	AwsAccessKey NativeUserV3AwsAccessKeyPtrOutput `pulumi:"awsAccessKey"`
 	// AWS IAM authentication.
 	AwsIam NativeUserV3AwsIamPtrOutput `pulumi:"awsIam"`
 	// AWS IAM authentication using an assumed role.
@@ -327,6 +329,8 @@ func GetNativeUserV3(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering NativeUserV3 resources.
 type nativeUserV3State struct {
+	// Static AWS-style access keys for S3 authentication.
+	AwsAccessKey *NativeUserV3AwsAccessKey `pulumi:"awsAccessKey"`
 	// AWS IAM authentication.
 	AwsIam *NativeUserV3AwsIam `pulumi:"awsIam"`
 	// AWS IAM authentication using an assumed role.
@@ -376,6 +380,8 @@ type nativeUserV3State struct {
 }
 
 type NativeUserV3State struct {
+	// Static AWS-style access keys for S3 authentication.
+	AwsAccessKey NativeUserV3AwsAccessKeyPtrInput
 	// AWS IAM authentication.
 	AwsIam NativeUserV3AwsIamPtrInput
 	// AWS IAM authentication using an assumed role.
@@ -435,6 +441,8 @@ func NativeUserV3Exists(ctx *pulumi.Context,
 }
 
 type nativeUserV3Args struct {
+	// Static AWS-style access keys for S3 authentication.
+	AwsAccessKey *NativeUserV3AwsAccessKey `pulumi:"awsAccessKey"`
 	// AWS IAM authentication.
 	AwsIam *NativeUserV3AwsIam `pulumi:"awsIam"`
 	// AWS IAM authentication using an assumed role.
@@ -481,6 +489,8 @@ type nativeUserV3Args struct {
 
 // The set of arguments for constructing a NativeUserV3 resource.
 type NativeUserV3Args struct {
+	// Static AWS-style access keys for S3 authentication.
+	AwsAccessKey NativeUserV3AwsAccessKeyPtrInput
 	// AWS IAM authentication.
 	AwsIam NativeUserV3AwsIamPtrInput
 	// AWS IAM authentication using an assumed role.
@@ -610,6 +620,11 @@ func (o NativeUserV3Output) ToNativeUserV3Output() NativeUserV3Output {
 
 func (o NativeUserV3Output) ToNativeUserV3OutputWithContext(ctx context.Context) NativeUserV3Output {
 	return o
+}
+
+// Static AWS-style access keys for S3 authentication.
+func (o NativeUserV3Output) AwsAccessKey() NativeUserV3AwsAccessKeyPtrOutput {
+	return o.ApplyT(func(v *NativeUserV3) NativeUserV3AwsAccessKeyPtrOutput { return v.AwsAccessKey }).(NativeUserV3AwsAccessKeyPtrOutput)
 }
 
 // AWS IAM authentication.

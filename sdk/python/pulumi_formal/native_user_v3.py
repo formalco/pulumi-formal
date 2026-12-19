@@ -23,6 +23,7 @@ class NativeUserV3Args:
     def __init__(__self__, *,
                  label: pulumi.Input[_builtins.str],
                  resource_id: pulumi.Input[_builtins.str],
+                 aws_access_key: pulumi.Input[Optional['NativeUserV3AwsAccessKeyArgs']] = None,
                  aws_iam: pulumi.Input[Optional['NativeUserV3AwsIamArgs']] = None,
                  aws_iam_role: pulumi.Input[Optional['NativeUserV3AwsIamRoleArgs']] = None,
                  azure_iam: pulumi.Input[Optional['NativeUserV3AzureIamArgs']] = None,
@@ -47,6 +48,7 @@ class NativeUserV3Args:
 
         :param pulumi.Input[_builtins.str] label: A name for this Native User, unique within the Resource. Selection expressions reference the Native User by ID, so the label is safe to rename.
         :param pulumi.Input[_builtins.str] resource_id: The ID of the Resource this Native User authenticates to.
+        :param pulumi.Input['NativeUserV3AwsAccessKeyArgs'] aws_access_key: Static AWS-style access keys for S3 authentication.
         :param pulumi.Input['NativeUserV3AwsIamArgs'] aws_iam: AWS IAM authentication.
         :param pulumi.Input['NativeUserV3AwsIamRoleArgs'] aws_iam_role: AWS IAM authentication using an assumed role.
         :param pulumi.Input['NativeUserV3AzureIamArgs'] azure_iam: Azure IAM authentication.
@@ -69,6 +71,8 @@ class NativeUserV3Args:
         """
         pulumi.set(__self__, "label", label)
         pulumi.set(__self__, "resource_id", resource_id)
+        if aws_access_key is not None:
+            pulumi.set(__self__, "aws_access_key", aws_access_key)
         if aws_iam is not None:
             pulumi.set(__self__, "aws_iam", aws_iam)
         if aws_iam_role is not None:
@@ -131,6 +135,18 @@ class NativeUserV3Args:
     @resource_id.setter
     def resource_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "resource_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="awsAccessKey")
+    def aws_access_key(self) -> pulumi.Input[Optional['NativeUserV3AwsAccessKeyArgs']]:
+        """
+        Static AWS-style access keys for S3 authentication.
+        """
+        return pulumi.get(self, "aws_access_key")
+
+    @aws_access_key.setter
+    def aws_access_key(self, value: pulumi.Input[Optional['NativeUserV3AwsAccessKeyArgs']]):
+        pulumi.set(self, "aws_access_key", value)
 
     @_builtins.property
     @pulumi.getter(name="awsIam")
@@ -364,6 +380,7 @@ class NativeUserV3Args:
 @pulumi.input_type
 class _NativeUserV3State:
     def __init__(__self__, *,
+                 aws_access_key: pulumi.Input[Optional['NativeUserV3AwsAccessKeyArgs']] = None,
                  aws_iam: pulumi.Input[Optional['NativeUserV3AwsIamArgs']] = None,
                  aws_iam_role: pulumi.Input[Optional['NativeUserV3AwsIamRoleArgs']] = None,
                  azure_iam: pulumi.Input[Optional['NativeUserV3AzureIamArgs']] = None,
@@ -390,6 +407,7 @@ class _NativeUserV3State:
         """
         Input properties used for looking up and filtering NativeUserV3 resources.
 
+        :param pulumi.Input['NativeUserV3AwsAccessKeyArgs'] aws_access_key: Static AWS-style access keys for S3 authentication.
         :param pulumi.Input['NativeUserV3AwsIamArgs'] aws_iam: AWS IAM authentication.
         :param pulumi.Input['NativeUserV3AwsIamRoleArgs'] aws_iam_role: AWS IAM authentication using an assumed role.
         :param pulumi.Input['NativeUserV3AzureIamArgs'] azure_iam: Azure IAM authentication.
@@ -414,6 +432,8 @@ class _NativeUserV3State:
         :param pulumi.Input[_builtins.bool] termination_protection: If set to true, this Native User cannot be deleted.
         :param pulumi.Input[_builtins.str] updated_at: Last update time of the Native User.
         """
+        if aws_access_key is not None:
+            pulumi.set(__self__, "aws_access_key", aws_access_key)
         if aws_iam is not None:
             pulumi.set(__self__, "aws_iam", aws_iam)
         if aws_iam_role is not None:
@@ -460,6 +480,18 @@ class _NativeUserV3State:
             pulumi.set(__self__, "termination_protection", termination_protection)
         if updated_at is not None:
             pulumi.set(__self__, "updated_at", updated_at)
+
+    @_builtins.property
+    @pulumi.getter(name="awsAccessKey")
+    def aws_access_key(self) -> pulumi.Input[Optional['NativeUserV3AwsAccessKeyArgs']]:
+        """
+        Static AWS-style access keys for S3 authentication.
+        """
+        return pulumi.get(self, "aws_access_key")
+
+    @aws_access_key.setter
+    def aws_access_key(self, value: pulumi.Input[Optional['NativeUserV3AwsAccessKeyArgs']]):
+        pulumi.set(self, "aws_access_key", value)
 
     @_builtins.property
     @pulumi.getter(name="awsIam")
@@ -744,6 +776,7 @@ class NativeUserV3(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 aws_access_key: pulumi.Input[Optional[Union['NativeUserV3AwsAccessKeyArgs', 'NativeUserV3AwsAccessKeyArgsDict', 'outputs.NativeUserV3AwsAccessKey']]] = None,
                  aws_iam: pulumi.Input[Optional[Union['NativeUserV3AwsIamArgs', 'NativeUserV3AwsIamArgsDict', 'outputs.NativeUserV3AwsIam']]] = None,
                  aws_iam_role: pulumi.Input[Optional[Union['NativeUserV3AwsIamRoleArgs', 'NativeUserV3AwsIamRoleArgsDict', 'outputs.NativeUserV3AwsIamRole']]] = None,
                  azure_iam: pulumi.Input[Optional[Union['NativeUserV3AzureIamArgs', 'NativeUserV3AzureIamArgsDict', 'outputs.NativeUserV3AzureIam']]] = None,
@@ -927,6 +960,7 @@ class NativeUserV3(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[Union['NativeUserV3AwsAccessKeyArgs', 'NativeUserV3AwsAccessKeyArgsDict', 'outputs.NativeUserV3AwsAccessKey']] aws_access_key: Static AWS-style access keys for S3 authentication.
         :param pulumi.Input[Union['NativeUserV3AwsIamArgs', 'NativeUserV3AwsIamArgsDict', 'outputs.NativeUserV3AwsIam']] aws_iam: AWS IAM authentication.
         :param pulumi.Input[Union['NativeUserV3AwsIamRoleArgs', 'NativeUserV3AwsIamRoleArgsDict', 'outputs.NativeUserV3AwsIamRole']] aws_iam_role: AWS IAM authentication using an assumed role.
         :param pulumi.Input[Union['NativeUserV3AzureIamArgs', 'NativeUserV3AzureIamArgsDict', 'outputs.NativeUserV3AzureIam']] azure_iam: Azure IAM authentication.
@@ -1129,6 +1163,7 @@ class NativeUserV3(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 aws_access_key: pulumi.Input[Optional[Union['NativeUserV3AwsAccessKeyArgs', 'NativeUserV3AwsAccessKeyArgsDict', 'outputs.NativeUserV3AwsAccessKey']]] = None,
                  aws_iam: pulumi.Input[Optional[Union['NativeUserV3AwsIamArgs', 'NativeUserV3AwsIamArgsDict', 'outputs.NativeUserV3AwsIam']]] = None,
                  aws_iam_role: pulumi.Input[Optional[Union['NativeUserV3AwsIamRoleArgs', 'NativeUserV3AwsIamRoleArgsDict', 'outputs.NativeUserV3AwsIamRole']]] = None,
                  azure_iam: pulumi.Input[Optional[Union['NativeUserV3AzureIamArgs', 'NativeUserV3AzureIamArgsDict', 'outputs.NativeUserV3AzureIam']]] = None,
@@ -1159,6 +1194,7 @@ class NativeUserV3(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = NativeUserV3Args.__new__(NativeUserV3Args)
 
+            __props__.__dict__["aws_access_key"] = aws_access_key
             __props__.__dict__["aws_iam"] = aws_iam
             __props__.__dict__["aws_iam_role"] = aws_iam_role
             __props__.__dict__["azure_iam"] = azure_iam
@@ -1196,6 +1232,7 @@ class NativeUserV3(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            aws_access_key: pulumi.Input[Optional[Union['NativeUserV3AwsAccessKeyArgs', 'NativeUserV3AwsAccessKeyArgsDict', 'outputs.NativeUserV3AwsAccessKey']]] = None,
             aws_iam: pulumi.Input[Optional[Union['NativeUserV3AwsIamArgs', 'NativeUserV3AwsIamArgsDict', 'outputs.NativeUserV3AwsIam']]] = None,
             aws_iam_role: pulumi.Input[Optional[Union['NativeUserV3AwsIamRoleArgs', 'NativeUserV3AwsIamRoleArgsDict', 'outputs.NativeUserV3AwsIamRole']]] = None,
             azure_iam: pulumi.Input[Optional[Union['NativeUserV3AzureIamArgs', 'NativeUserV3AzureIamArgsDict', 'outputs.NativeUserV3AzureIam']]] = None,
@@ -1226,6 +1263,7 @@ class NativeUserV3(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[Union['NativeUserV3AwsAccessKeyArgs', 'NativeUserV3AwsAccessKeyArgsDict', 'outputs.NativeUserV3AwsAccessKey']] aws_access_key: Static AWS-style access keys for S3 authentication.
         :param pulumi.Input[Union['NativeUserV3AwsIamArgs', 'NativeUserV3AwsIamArgsDict', 'outputs.NativeUserV3AwsIam']] aws_iam: AWS IAM authentication.
         :param pulumi.Input[Union['NativeUserV3AwsIamRoleArgs', 'NativeUserV3AwsIamRoleArgsDict', 'outputs.NativeUserV3AwsIamRole']] aws_iam_role: AWS IAM authentication using an assumed role.
         :param pulumi.Input[Union['NativeUserV3AzureIamArgs', 'NativeUserV3AzureIamArgsDict', 'outputs.NativeUserV3AzureIam']] azure_iam: Azure IAM authentication.
@@ -1254,6 +1292,7 @@ class NativeUserV3(pulumi.CustomResource):
 
         __props__ = _NativeUserV3State.__new__(_NativeUserV3State)
 
+        __props__.__dict__["aws_access_key"] = aws_access_key
         __props__.__dict__["aws_iam"] = aws_iam
         __props__.__dict__["aws_iam_role"] = aws_iam_role
         __props__.__dict__["azure_iam"] = azure_iam
@@ -1282,6 +1321,7 @@ class NativeUserV3(pulumi.CustomResource):
     @staticmethod
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            aws_access_key: pulumi.Input[Optional[Union['NativeUserV3AwsAccessKeyArgs', 'NativeUserV3AwsAccessKeyArgsDict', 'outputs.NativeUserV3AwsAccessKey']]] = None,
             aws_iam: pulumi.Input[Optional[Union['NativeUserV3AwsIamArgs', 'NativeUserV3AwsIamArgsDict', 'outputs.NativeUserV3AwsIam']]] = None,
             aws_iam_role: pulumi.Input[Optional[Union['NativeUserV3AwsIamRoleArgs', 'NativeUserV3AwsIamRoleArgsDict', 'outputs.NativeUserV3AwsIamRole']]] = None,
             azure_iam: pulumi.Input[Optional[Union['NativeUserV3AzureIamArgs', 'NativeUserV3AzureIamArgsDict', 'outputs.NativeUserV3AzureIam']]] = None,
@@ -1306,6 +1346,7 @@ class NativeUserV3(pulumi.CustomResource):
             termination_protection: pulumi.Input[Optional[_builtins.bool]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
+        __props__["awsAccessKey"] = aws_access_key
         __props__["awsIam"] = aws_iam
         __props__["awsIamRole"] = aws_iam_role
         __props__["azureIam"] = azure_iam
@@ -1330,6 +1371,14 @@ class NativeUserV3(pulumi.CustomResource):
         __props__["terminationProtection"] = termination_protection
         __props__["updatedAt"] = updated_at
         return pulumi.runtime.exists_resource(None, 'formal:index/nativeUserV3:NativeUserV3', id, __props__, opts or pulumi.ResourceOptions())
+
+    @_builtins.property
+    @pulumi.getter(name="awsAccessKey")
+    def aws_access_key(self) -> pulumi.Output[Optional['outputs.NativeUserV3AwsAccessKey']]:
+        """
+        Static AWS-style access keys for S3 authentication.
+        """
+        return pulumi.get(self, "aws_access_key")
 
     @_builtins.property
     @pulumi.getter(name="awsIam")

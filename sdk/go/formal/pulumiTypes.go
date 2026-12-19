@@ -6006,6 +6006,973 @@ func (o LogSchemaPathTruncatePtrOutput) MaxSizeBytes() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
+type NativeUserV3AwsAccessKey struct {
+	// The access key ID.
+	AccessKeyId string `pulumi:"accessKeyId"`
+	// The secret access key. Set exactly one of `literal`, `literalWo`, `environmentVariable` or `secretManager`.
+	SecretAccessKey NativeUserV3AwsAccessKeySecretAccessKey `pulumi:"secretAccessKey"`
+}
+
+// NativeUserV3AwsAccessKeyInput is an input type that accepts NativeUserV3AwsAccessKeyArgs and NativeUserV3AwsAccessKeyOutput values.
+// You can construct a concrete instance of `NativeUserV3AwsAccessKeyInput` via:
+//
+//	NativeUserV3AwsAccessKeyArgs{...}
+type NativeUserV3AwsAccessKeyInput interface {
+	pulumi.Input
+
+	ToNativeUserV3AwsAccessKeyOutput() NativeUserV3AwsAccessKeyOutput
+	ToNativeUserV3AwsAccessKeyOutputWithContext(context.Context) NativeUserV3AwsAccessKeyOutput
+}
+
+type NativeUserV3AwsAccessKeyArgs struct {
+	// The access key ID.
+	AccessKeyId pulumi.StringInput `pulumi:"accessKeyId"`
+	// The secret access key. Set exactly one of `literal`, `literalWo`, `environmentVariable` or `secretManager`.
+	SecretAccessKey NativeUserV3AwsAccessKeySecretAccessKeyInput `pulumi:"secretAccessKey"`
+}
+
+func (NativeUserV3AwsAccessKeyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NativeUserV3AwsAccessKey)(nil)).Elem()
+}
+
+func (i NativeUserV3AwsAccessKeyArgs) ToNativeUserV3AwsAccessKeyOutput() NativeUserV3AwsAccessKeyOutput {
+	return i.ToNativeUserV3AwsAccessKeyOutputWithContext(context.Background())
+}
+
+func (i NativeUserV3AwsAccessKeyArgs) ToNativeUserV3AwsAccessKeyOutputWithContext(ctx context.Context) NativeUserV3AwsAccessKeyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NativeUserV3AwsAccessKeyOutput)
+}
+
+func (i NativeUserV3AwsAccessKeyArgs) ToNativeUserV3AwsAccessKeyPtrOutput() NativeUserV3AwsAccessKeyPtrOutput {
+	return i.ToNativeUserV3AwsAccessKeyPtrOutputWithContext(context.Background())
+}
+
+func (i NativeUserV3AwsAccessKeyArgs) ToNativeUserV3AwsAccessKeyPtrOutputWithContext(ctx context.Context) NativeUserV3AwsAccessKeyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NativeUserV3AwsAccessKeyOutput).ToNativeUserV3AwsAccessKeyPtrOutputWithContext(ctx)
+}
+
+// NativeUserV3AwsAccessKeyPtrInput is an input type that accepts NativeUserV3AwsAccessKeyArgs, NativeUserV3AwsAccessKeyPtr and NativeUserV3AwsAccessKeyPtrOutput values.
+// You can construct a concrete instance of `NativeUserV3AwsAccessKeyPtrInput` via:
+//
+//	        NativeUserV3AwsAccessKeyArgs{...}
+//
+//	or:
+//
+//	        nil
+type NativeUserV3AwsAccessKeyPtrInput interface {
+	pulumi.Input
+
+	ToNativeUserV3AwsAccessKeyPtrOutput() NativeUserV3AwsAccessKeyPtrOutput
+	ToNativeUserV3AwsAccessKeyPtrOutputWithContext(context.Context) NativeUserV3AwsAccessKeyPtrOutput
+}
+
+type nativeUserV3AwsAccessKeyPtrType NativeUserV3AwsAccessKeyArgs
+
+func NativeUserV3AwsAccessKeyPtr(v *NativeUserV3AwsAccessKeyArgs) NativeUserV3AwsAccessKeyPtrInput {
+	return (*nativeUserV3AwsAccessKeyPtrType)(v)
+}
+
+func (*nativeUserV3AwsAccessKeyPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NativeUserV3AwsAccessKey)(nil)).Elem()
+}
+
+func (i *nativeUserV3AwsAccessKeyPtrType) ToNativeUserV3AwsAccessKeyPtrOutput() NativeUserV3AwsAccessKeyPtrOutput {
+	return i.ToNativeUserV3AwsAccessKeyPtrOutputWithContext(context.Background())
+}
+
+func (i *nativeUserV3AwsAccessKeyPtrType) ToNativeUserV3AwsAccessKeyPtrOutputWithContext(ctx context.Context) NativeUserV3AwsAccessKeyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NativeUserV3AwsAccessKeyPtrOutput)
+}
+
+type NativeUserV3AwsAccessKeyOutput struct{ *pulumi.OutputState }
+
+func (NativeUserV3AwsAccessKeyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NativeUserV3AwsAccessKey)(nil)).Elem()
+}
+
+func (o NativeUserV3AwsAccessKeyOutput) ToNativeUserV3AwsAccessKeyOutput() NativeUserV3AwsAccessKeyOutput {
+	return o
+}
+
+func (o NativeUserV3AwsAccessKeyOutput) ToNativeUserV3AwsAccessKeyOutputWithContext(ctx context.Context) NativeUserV3AwsAccessKeyOutput {
+	return o
+}
+
+func (o NativeUserV3AwsAccessKeyOutput) ToNativeUserV3AwsAccessKeyPtrOutput() NativeUserV3AwsAccessKeyPtrOutput {
+	return o.ToNativeUserV3AwsAccessKeyPtrOutputWithContext(context.Background())
+}
+
+func (o NativeUserV3AwsAccessKeyOutput) ToNativeUserV3AwsAccessKeyPtrOutputWithContext(ctx context.Context) NativeUserV3AwsAccessKeyPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NativeUserV3AwsAccessKey) *NativeUserV3AwsAccessKey {
+		return &v
+	}).(NativeUserV3AwsAccessKeyPtrOutput)
+}
+
+// The access key ID.
+func (o NativeUserV3AwsAccessKeyOutput) AccessKeyId() pulumi.StringOutput {
+	return o.ApplyT(func(v NativeUserV3AwsAccessKey) string { return v.AccessKeyId }).(pulumi.StringOutput)
+}
+
+// The secret access key. Set exactly one of `literal`, `literalWo`, `environmentVariable` or `secretManager`.
+func (o NativeUserV3AwsAccessKeyOutput) SecretAccessKey() NativeUserV3AwsAccessKeySecretAccessKeyOutput {
+	return o.ApplyT(func(v NativeUserV3AwsAccessKey) NativeUserV3AwsAccessKeySecretAccessKey { return v.SecretAccessKey }).(NativeUserV3AwsAccessKeySecretAccessKeyOutput)
+}
+
+type NativeUserV3AwsAccessKeyPtrOutput struct{ *pulumi.OutputState }
+
+func (NativeUserV3AwsAccessKeyPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NativeUserV3AwsAccessKey)(nil)).Elem()
+}
+
+func (o NativeUserV3AwsAccessKeyPtrOutput) ToNativeUserV3AwsAccessKeyPtrOutput() NativeUserV3AwsAccessKeyPtrOutput {
+	return o
+}
+
+func (o NativeUserV3AwsAccessKeyPtrOutput) ToNativeUserV3AwsAccessKeyPtrOutputWithContext(ctx context.Context) NativeUserV3AwsAccessKeyPtrOutput {
+	return o
+}
+
+func (o NativeUserV3AwsAccessKeyPtrOutput) Elem() NativeUserV3AwsAccessKeyOutput {
+	return o.ApplyT(func(v *NativeUserV3AwsAccessKey) NativeUserV3AwsAccessKey {
+		if v != nil {
+			return *v
+		}
+		var ret NativeUserV3AwsAccessKey
+		return ret
+	}).(NativeUserV3AwsAccessKeyOutput)
+}
+
+// The access key ID.
+func (o NativeUserV3AwsAccessKeyPtrOutput) AccessKeyId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NativeUserV3AwsAccessKey) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.AccessKeyId
+	}).(pulumi.StringPtrOutput)
+}
+
+// The secret access key. Set exactly one of `literal`, `literalWo`, `environmentVariable` or `secretManager`.
+func (o NativeUserV3AwsAccessKeyPtrOutput) SecretAccessKey() NativeUserV3AwsAccessKeySecretAccessKeyPtrOutput {
+	return o.ApplyT(func(v *NativeUserV3AwsAccessKey) *NativeUserV3AwsAccessKeySecretAccessKey {
+		if v == nil {
+			return nil
+		}
+		return &v.SecretAccessKey
+	}).(NativeUserV3AwsAccessKeySecretAccessKeyPtrOutput)
+}
+
+type NativeUserV3AwsAccessKeySecretAccessKey struct {
+	// The name of an environment variable the connector reads the secret from.
+	EnvironmentVariable *string `pulumi:"environmentVariable"`
+	// The secret value itself. Stored in Terraform state; prefer `literalWo` or `environmentVariable` where possible.
+	Literal *string `pulumi:"literal"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Write-only secret value. This value is not stored in Terraform state, so it must stay in the configuration: any later change to this credential resends it. Requires Terraform 1.11+ and `literalWoVersion`.
+	LiteralWo *string `pulumi:"literalWo"`
+	// Version trigger for `literalWo`. Increment this value to update the secret.
+	LiteralWoVersion *int `pulumi:"literalWoVersion"`
+	// A secret held in a cloud secret manager, fetched by the connector using its own cloud identity.
+	SecretManager *NativeUserV3AwsAccessKeySecretAccessKeySecretManager `pulumi:"secretManager"`
+}
+
+// NativeUserV3AwsAccessKeySecretAccessKeyInput is an input type that accepts NativeUserV3AwsAccessKeySecretAccessKeyArgs and NativeUserV3AwsAccessKeySecretAccessKeyOutput values.
+// You can construct a concrete instance of `NativeUserV3AwsAccessKeySecretAccessKeyInput` via:
+//
+//	NativeUserV3AwsAccessKeySecretAccessKeyArgs{...}
+type NativeUserV3AwsAccessKeySecretAccessKeyInput interface {
+	pulumi.Input
+
+	ToNativeUserV3AwsAccessKeySecretAccessKeyOutput() NativeUserV3AwsAccessKeySecretAccessKeyOutput
+	ToNativeUserV3AwsAccessKeySecretAccessKeyOutputWithContext(context.Context) NativeUserV3AwsAccessKeySecretAccessKeyOutput
+}
+
+type NativeUserV3AwsAccessKeySecretAccessKeyArgs struct {
+	// The name of an environment variable the connector reads the secret from.
+	EnvironmentVariable pulumi.StringPtrInput `pulumi:"environmentVariable"`
+	// The secret value itself. Stored in Terraform state; prefer `literalWo` or `environmentVariable` where possible.
+	Literal pulumi.StringPtrInput `pulumi:"literal"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Write-only secret value. This value is not stored in Terraform state, so it must stay in the configuration: any later change to this credential resends it. Requires Terraform 1.11+ and `literalWoVersion`.
+	LiteralWo pulumi.StringPtrInput `pulumi:"literalWo"`
+	// Version trigger for `literalWo`. Increment this value to update the secret.
+	LiteralWoVersion pulumi.IntPtrInput `pulumi:"literalWoVersion"`
+	// A secret held in a cloud secret manager, fetched by the connector using its own cloud identity.
+	SecretManager NativeUserV3AwsAccessKeySecretAccessKeySecretManagerPtrInput `pulumi:"secretManager"`
+}
+
+func (NativeUserV3AwsAccessKeySecretAccessKeyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NativeUserV3AwsAccessKeySecretAccessKey)(nil)).Elem()
+}
+
+func (i NativeUserV3AwsAccessKeySecretAccessKeyArgs) ToNativeUserV3AwsAccessKeySecretAccessKeyOutput() NativeUserV3AwsAccessKeySecretAccessKeyOutput {
+	return i.ToNativeUserV3AwsAccessKeySecretAccessKeyOutputWithContext(context.Background())
+}
+
+func (i NativeUserV3AwsAccessKeySecretAccessKeyArgs) ToNativeUserV3AwsAccessKeySecretAccessKeyOutputWithContext(ctx context.Context) NativeUserV3AwsAccessKeySecretAccessKeyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NativeUserV3AwsAccessKeySecretAccessKeyOutput)
+}
+
+func (i NativeUserV3AwsAccessKeySecretAccessKeyArgs) ToNativeUserV3AwsAccessKeySecretAccessKeyPtrOutput() NativeUserV3AwsAccessKeySecretAccessKeyPtrOutput {
+	return i.ToNativeUserV3AwsAccessKeySecretAccessKeyPtrOutputWithContext(context.Background())
+}
+
+func (i NativeUserV3AwsAccessKeySecretAccessKeyArgs) ToNativeUserV3AwsAccessKeySecretAccessKeyPtrOutputWithContext(ctx context.Context) NativeUserV3AwsAccessKeySecretAccessKeyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NativeUserV3AwsAccessKeySecretAccessKeyOutput).ToNativeUserV3AwsAccessKeySecretAccessKeyPtrOutputWithContext(ctx)
+}
+
+// NativeUserV3AwsAccessKeySecretAccessKeyPtrInput is an input type that accepts NativeUserV3AwsAccessKeySecretAccessKeyArgs, NativeUserV3AwsAccessKeySecretAccessKeyPtr and NativeUserV3AwsAccessKeySecretAccessKeyPtrOutput values.
+// You can construct a concrete instance of `NativeUserV3AwsAccessKeySecretAccessKeyPtrInput` via:
+//
+//	        NativeUserV3AwsAccessKeySecretAccessKeyArgs{...}
+//
+//	or:
+//
+//	        nil
+type NativeUserV3AwsAccessKeySecretAccessKeyPtrInput interface {
+	pulumi.Input
+
+	ToNativeUserV3AwsAccessKeySecretAccessKeyPtrOutput() NativeUserV3AwsAccessKeySecretAccessKeyPtrOutput
+	ToNativeUserV3AwsAccessKeySecretAccessKeyPtrOutputWithContext(context.Context) NativeUserV3AwsAccessKeySecretAccessKeyPtrOutput
+}
+
+type nativeUserV3AwsAccessKeySecretAccessKeyPtrType NativeUserV3AwsAccessKeySecretAccessKeyArgs
+
+func NativeUserV3AwsAccessKeySecretAccessKeyPtr(v *NativeUserV3AwsAccessKeySecretAccessKeyArgs) NativeUserV3AwsAccessKeySecretAccessKeyPtrInput {
+	return (*nativeUserV3AwsAccessKeySecretAccessKeyPtrType)(v)
+}
+
+func (*nativeUserV3AwsAccessKeySecretAccessKeyPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NativeUserV3AwsAccessKeySecretAccessKey)(nil)).Elem()
+}
+
+func (i *nativeUserV3AwsAccessKeySecretAccessKeyPtrType) ToNativeUserV3AwsAccessKeySecretAccessKeyPtrOutput() NativeUserV3AwsAccessKeySecretAccessKeyPtrOutput {
+	return i.ToNativeUserV3AwsAccessKeySecretAccessKeyPtrOutputWithContext(context.Background())
+}
+
+func (i *nativeUserV3AwsAccessKeySecretAccessKeyPtrType) ToNativeUserV3AwsAccessKeySecretAccessKeyPtrOutputWithContext(ctx context.Context) NativeUserV3AwsAccessKeySecretAccessKeyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NativeUserV3AwsAccessKeySecretAccessKeyPtrOutput)
+}
+
+type NativeUserV3AwsAccessKeySecretAccessKeyOutput struct{ *pulumi.OutputState }
+
+func (NativeUserV3AwsAccessKeySecretAccessKeyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NativeUserV3AwsAccessKeySecretAccessKey)(nil)).Elem()
+}
+
+func (o NativeUserV3AwsAccessKeySecretAccessKeyOutput) ToNativeUserV3AwsAccessKeySecretAccessKeyOutput() NativeUserV3AwsAccessKeySecretAccessKeyOutput {
+	return o
+}
+
+func (o NativeUserV3AwsAccessKeySecretAccessKeyOutput) ToNativeUserV3AwsAccessKeySecretAccessKeyOutputWithContext(ctx context.Context) NativeUserV3AwsAccessKeySecretAccessKeyOutput {
+	return o
+}
+
+func (o NativeUserV3AwsAccessKeySecretAccessKeyOutput) ToNativeUserV3AwsAccessKeySecretAccessKeyPtrOutput() NativeUserV3AwsAccessKeySecretAccessKeyPtrOutput {
+	return o.ToNativeUserV3AwsAccessKeySecretAccessKeyPtrOutputWithContext(context.Background())
+}
+
+func (o NativeUserV3AwsAccessKeySecretAccessKeyOutput) ToNativeUserV3AwsAccessKeySecretAccessKeyPtrOutputWithContext(ctx context.Context) NativeUserV3AwsAccessKeySecretAccessKeyPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NativeUserV3AwsAccessKeySecretAccessKey) *NativeUserV3AwsAccessKeySecretAccessKey {
+		return &v
+	}).(NativeUserV3AwsAccessKeySecretAccessKeyPtrOutput)
+}
+
+// The name of an environment variable the connector reads the secret from.
+func (o NativeUserV3AwsAccessKeySecretAccessKeyOutput) EnvironmentVariable() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NativeUserV3AwsAccessKeySecretAccessKey) *string { return v.EnvironmentVariable }).(pulumi.StringPtrOutput)
+}
+
+// The secret value itself. Stored in Terraform state; prefer `literalWo` or `environmentVariable` where possible.
+func (o NativeUserV3AwsAccessKeySecretAccessKeyOutput) Literal() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NativeUserV3AwsAccessKeySecretAccessKey) *string { return v.Literal }).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// Write-only secret value. This value is not stored in Terraform state, so it must stay in the configuration: any later change to this credential resends it. Requires Terraform 1.11+ and `literalWoVersion`.
+func (o NativeUserV3AwsAccessKeySecretAccessKeyOutput) LiteralWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NativeUserV3AwsAccessKeySecretAccessKey) *string { return v.LiteralWo }).(pulumi.StringPtrOutput)
+}
+
+// Version trigger for `literalWo`. Increment this value to update the secret.
+func (o NativeUserV3AwsAccessKeySecretAccessKeyOutput) LiteralWoVersion() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v NativeUserV3AwsAccessKeySecretAccessKey) *int { return v.LiteralWoVersion }).(pulumi.IntPtrOutput)
+}
+
+// A secret held in a cloud secret manager, fetched by the connector using its own cloud identity.
+func (o NativeUserV3AwsAccessKeySecretAccessKeyOutput) SecretManager() NativeUserV3AwsAccessKeySecretAccessKeySecretManagerPtrOutput {
+	return o.ApplyT(func(v NativeUserV3AwsAccessKeySecretAccessKey) *NativeUserV3AwsAccessKeySecretAccessKeySecretManager {
+		return v.SecretManager
+	}).(NativeUserV3AwsAccessKeySecretAccessKeySecretManagerPtrOutput)
+}
+
+type NativeUserV3AwsAccessKeySecretAccessKeyPtrOutput struct{ *pulumi.OutputState }
+
+func (NativeUserV3AwsAccessKeySecretAccessKeyPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NativeUserV3AwsAccessKeySecretAccessKey)(nil)).Elem()
+}
+
+func (o NativeUserV3AwsAccessKeySecretAccessKeyPtrOutput) ToNativeUserV3AwsAccessKeySecretAccessKeyPtrOutput() NativeUserV3AwsAccessKeySecretAccessKeyPtrOutput {
+	return o
+}
+
+func (o NativeUserV3AwsAccessKeySecretAccessKeyPtrOutput) ToNativeUserV3AwsAccessKeySecretAccessKeyPtrOutputWithContext(ctx context.Context) NativeUserV3AwsAccessKeySecretAccessKeyPtrOutput {
+	return o
+}
+
+func (o NativeUserV3AwsAccessKeySecretAccessKeyPtrOutput) Elem() NativeUserV3AwsAccessKeySecretAccessKeyOutput {
+	return o.ApplyT(func(v *NativeUserV3AwsAccessKeySecretAccessKey) NativeUserV3AwsAccessKeySecretAccessKey {
+		if v != nil {
+			return *v
+		}
+		var ret NativeUserV3AwsAccessKeySecretAccessKey
+		return ret
+	}).(NativeUserV3AwsAccessKeySecretAccessKeyOutput)
+}
+
+// The name of an environment variable the connector reads the secret from.
+func (o NativeUserV3AwsAccessKeySecretAccessKeyPtrOutput) EnvironmentVariable() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NativeUserV3AwsAccessKeySecretAccessKey) *string {
+		if v == nil {
+			return nil
+		}
+		return v.EnvironmentVariable
+	}).(pulumi.StringPtrOutput)
+}
+
+// The secret value itself. Stored in Terraform state; prefer `literalWo` or `environmentVariable` where possible.
+func (o NativeUserV3AwsAccessKeySecretAccessKeyPtrOutput) Literal() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NativeUserV3AwsAccessKeySecretAccessKey) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Literal
+	}).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// Write-only secret value. This value is not stored in Terraform state, so it must stay in the configuration: any later change to this credential resends it. Requires Terraform 1.11+ and `literalWoVersion`.
+func (o NativeUserV3AwsAccessKeySecretAccessKeyPtrOutput) LiteralWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NativeUserV3AwsAccessKeySecretAccessKey) *string {
+		if v == nil {
+			return nil
+		}
+		return v.LiteralWo
+	}).(pulumi.StringPtrOutput)
+}
+
+// Version trigger for `literalWo`. Increment this value to update the secret.
+func (o NativeUserV3AwsAccessKeySecretAccessKeyPtrOutput) LiteralWoVersion() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *NativeUserV3AwsAccessKeySecretAccessKey) *int {
+		if v == nil {
+			return nil
+		}
+		return v.LiteralWoVersion
+	}).(pulumi.IntPtrOutput)
+}
+
+// A secret held in a cloud secret manager, fetched by the connector using its own cloud identity.
+func (o NativeUserV3AwsAccessKeySecretAccessKeyPtrOutput) SecretManager() NativeUserV3AwsAccessKeySecretAccessKeySecretManagerPtrOutput {
+	return o.ApplyT(func(v *NativeUserV3AwsAccessKeySecretAccessKey) *NativeUserV3AwsAccessKeySecretAccessKeySecretManager {
+		if v == nil {
+			return nil
+		}
+		return v.SecretManager
+	}).(NativeUserV3AwsAccessKeySecretAccessKeySecretManagerPtrOutput)
+}
+
+type NativeUserV3AwsAccessKeySecretAccessKeySecretManager struct {
+	// An AWS Secrets Manager secret. Set exactly one of `awsSecret`, `gcpSecret` or `azureSecret`.
+	AwsSecret *NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecret `pulumi:"awsSecret"`
+	// An Azure Key Vault secret. Set exactly one of `awsSecret`, `gcpSecret` or `azureSecret`.
+	AzureSecret *NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecret `pulumi:"azureSecret"`
+	// A GCP Secret Manager secret version. Set exactly one of `awsSecret`, `gcpSecret` or `azureSecret`.
+	GcpSecret *NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecret `pulumi:"gcpSecret"`
+}
+
+// NativeUserV3AwsAccessKeySecretAccessKeySecretManagerInput is an input type that accepts NativeUserV3AwsAccessKeySecretAccessKeySecretManagerArgs and NativeUserV3AwsAccessKeySecretAccessKeySecretManagerOutput values.
+// You can construct a concrete instance of `NativeUserV3AwsAccessKeySecretAccessKeySecretManagerInput` via:
+//
+//	NativeUserV3AwsAccessKeySecretAccessKeySecretManagerArgs{...}
+type NativeUserV3AwsAccessKeySecretAccessKeySecretManagerInput interface {
+	pulumi.Input
+
+	ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerOutput() NativeUserV3AwsAccessKeySecretAccessKeySecretManagerOutput
+	ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerOutputWithContext(context.Context) NativeUserV3AwsAccessKeySecretAccessKeySecretManagerOutput
+}
+
+type NativeUserV3AwsAccessKeySecretAccessKeySecretManagerArgs struct {
+	// An AWS Secrets Manager secret. Set exactly one of `awsSecret`, `gcpSecret` or `azureSecret`.
+	AwsSecret NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretPtrInput `pulumi:"awsSecret"`
+	// An Azure Key Vault secret. Set exactly one of `awsSecret`, `gcpSecret` or `azureSecret`.
+	AzureSecret NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretPtrInput `pulumi:"azureSecret"`
+	// A GCP Secret Manager secret version. Set exactly one of `awsSecret`, `gcpSecret` or `azureSecret`.
+	GcpSecret NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretPtrInput `pulumi:"gcpSecret"`
+}
+
+func (NativeUserV3AwsAccessKeySecretAccessKeySecretManagerArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NativeUserV3AwsAccessKeySecretAccessKeySecretManager)(nil)).Elem()
+}
+
+func (i NativeUserV3AwsAccessKeySecretAccessKeySecretManagerArgs) ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerOutput() NativeUserV3AwsAccessKeySecretAccessKeySecretManagerOutput {
+	return i.ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerOutputWithContext(context.Background())
+}
+
+func (i NativeUserV3AwsAccessKeySecretAccessKeySecretManagerArgs) ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerOutputWithContext(ctx context.Context) NativeUserV3AwsAccessKeySecretAccessKeySecretManagerOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NativeUserV3AwsAccessKeySecretAccessKeySecretManagerOutput)
+}
+
+func (i NativeUserV3AwsAccessKeySecretAccessKeySecretManagerArgs) ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerPtrOutput() NativeUserV3AwsAccessKeySecretAccessKeySecretManagerPtrOutput {
+	return i.ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerPtrOutputWithContext(context.Background())
+}
+
+func (i NativeUserV3AwsAccessKeySecretAccessKeySecretManagerArgs) ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerPtrOutputWithContext(ctx context.Context) NativeUserV3AwsAccessKeySecretAccessKeySecretManagerPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NativeUserV3AwsAccessKeySecretAccessKeySecretManagerOutput).ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerPtrOutputWithContext(ctx)
+}
+
+// NativeUserV3AwsAccessKeySecretAccessKeySecretManagerPtrInput is an input type that accepts NativeUserV3AwsAccessKeySecretAccessKeySecretManagerArgs, NativeUserV3AwsAccessKeySecretAccessKeySecretManagerPtr and NativeUserV3AwsAccessKeySecretAccessKeySecretManagerPtrOutput values.
+// You can construct a concrete instance of `NativeUserV3AwsAccessKeySecretAccessKeySecretManagerPtrInput` via:
+//
+//	        NativeUserV3AwsAccessKeySecretAccessKeySecretManagerArgs{...}
+//
+//	or:
+//
+//	        nil
+type NativeUserV3AwsAccessKeySecretAccessKeySecretManagerPtrInput interface {
+	pulumi.Input
+
+	ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerPtrOutput() NativeUserV3AwsAccessKeySecretAccessKeySecretManagerPtrOutput
+	ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerPtrOutputWithContext(context.Context) NativeUserV3AwsAccessKeySecretAccessKeySecretManagerPtrOutput
+}
+
+type nativeUserV3AwsAccessKeySecretAccessKeySecretManagerPtrType NativeUserV3AwsAccessKeySecretAccessKeySecretManagerArgs
+
+func NativeUserV3AwsAccessKeySecretAccessKeySecretManagerPtr(v *NativeUserV3AwsAccessKeySecretAccessKeySecretManagerArgs) NativeUserV3AwsAccessKeySecretAccessKeySecretManagerPtrInput {
+	return (*nativeUserV3AwsAccessKeySecretAccessKeySecretManagerPtrType)(v)
+}
+
+func (*nativeUserV3AwsAccessKeySecretAccessKeySecretManagerPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NativeUserV3AwsAccessKeySecretAccessKeySecretManager)(nil)).Elem()
+}
+
+func (i *nativeUserV3AwsAccessKeySecretAccessKeySecretManagerPtrType) ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerPtrOutput() NativeUserV3AwsAccessKeySecretAccessKeySecretManagerPtrOutput {
+	return i.ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerPtrOutputWithContext(context.Background())
+}
+
+func (i *nativeUserV3AwsAccessKeySecretAccessKeySecretManagerPtrType) ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerPtrOutputWithContext(ctx context.Context) NativeUserV3AwsAccessKeySecretAccessKeySecretManagerPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NativeUserV3AwsAccessKeySecretAccessKeySecretManagerPtrOutput)
+}
+
+type NativeUserV3AwsAccessKeySecretAccessKeySecretManagerOutput struct{ *pulumi.OutputState }
+
+func (NativeUserV3AwsAccessKeySecretAccessKeySecretManagerOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NativeUserV3AwsAccessKeySecretAccessKeySecretManager)(nil)).Elem()
+}
+
+func (o NativeUserV3AwsAccessKeySecretAccessKeySecretManagerOutput) ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerOutput() NativeUserV3AwsAccessKeySecretAccessKeySecretManagerOutput {
+	return o
+}
+
+func (o NativeUserV3AwsAccessKeySecretAccessKeySecretManagerOutput) ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerOutputWithContext(ctx context.Context) NativeUserV3AwsAccessKeySecretAccessKeySecretManagerOutput {
+	return o
+}
+
+func (o NativeUserV3AwsAccessKeySecretAccessKeySecretManagerOutput) ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerPtrOutput() NativeUserV3AwsAccessKeySecretAccessKeySecretManagerPtrOutput {
+	return o.ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerPtrOutputWithContext(context.Background())
+}
+
+func (o NativeUserV3AwsAccessKeySecretAccessKeySecretManagerOutput) ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerPtrOutputWithContext(ctx context.Context) NativeUserV3AwsAccessKeySecretAccessKeySecretManagerPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NativeUserV3AwsAccessKeySecretAccessKeySecretManager) *NativeUserV3AwsAccessKeySecretAccessKeySecretManager {
+		return &v
+	}).(NativeUserV3AwsAccessKeySecretAccessKeySecretManagerPtrOutput)
+}
+
+// An AWS Secrets Manager secret. Set exactly one of `awsSecret`, `gcpSecret` or `azureSecret`.
+func (o NativeUserV3AwsAccessKeySecretAccessKeySecretManagerOutput) AwsSecret() NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretPtrOutput {
+	return o.ApplyT(func(v NativeUserV3AwsAccessKeySecretAccessKeySecretManager) *NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecret {
+		return v.AwsSecret
+	}).(NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretPtrOutput)
+}
+
+// An Azure Key Vault secret. Set exactly one of `awsSecret`, `gcpSecret` or `azureSecret`.
+func (o NativeUserV3AwsAccessKeySecretAccessKeySecretManagerOutput) AzureSecret() NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretPtrOutput {
+	return o.ApplyT(func(v NativeUserV3AwsAccessKeySecretAccessKeySecretManager) *NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecret {
+		return v.AzureSecret
+	}).(NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretPtrOutput)
+}
+
+// A GCP Secret Manager secret version. Set exactly one of `awsSecret`, `gcpSecret` or `azureSecret`.
+func (o NativeUserV3AwsAccessKeySecretAccessKeySecretManagerOutput) GcpSecret() NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretPtrOutput {
+	return o.ApplyT(func(v NativeUserV3AwsAccessKeySecretAccessKeySecretManager) *NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecret {
+		return v.GcpSecret
+	}).(NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretPtrOutput)
+}
+
+type NativeUserV3AwsAccessKeySecretAccessKeySecretManagerPtrOutput struct{ *pulumi.OutputState }
+
+func (NativeUserV3AwsAccessKeySecretAccessKeySecretManagerPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NativeUserV3AwsAccessKeySecretAccessKeySecretManager)(nil)).Elem()
+}
+
+func (o NativeUserV3AwsAccessKeySecretAccessKeySecretManagerPtrOutput) ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerPtrOutput() NativeUserV3AwsAccessKeySecretAccessKeySecretManagerPtrOutput {
+	return o
+}
+
+func (o NativeUserV3AwsAccessKeySecretAccessKeySecretManagerPtrOutput) ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerPtrOutputWithContext(ctx context.Context) NativeUserV3AwsAccessKeySecretAccessKeySecretManagerPtrOutput {
+	return o
+}
+
+func (o NativeUserV3AwsAccessKeySecretAccessKeySecretManagerPtrOutput) Elem() NativeUserV3AwsAccessKeySecretAccessKeySecretManagerOutput {
+	return o.ApplyT(func(v *NativeUserV3AwsAccessKeySecretAccessKeySecretManager) NativeUserV3AwsAccessKeySecretAccessKeySecretManager {
+		if v != nil {
+			return *v
+		}
+		var ret NativeUserV3AwsAccessKeySecretAccessKeySecretManager
+		return ret
+	}).(NativeUserV3AwsAccessKeySecretAccessKeySecretManagerOutput)
+}
+
+// An AWS Secrets Manager secret. Set exactly one of `awsSecret`, `gcpSecret` or `azureSecret`.
+func (o NativeUserV3AwsAccessKeySecretAccessKeySecretManagerPtrOutput) AwsSecret() NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretPtrOutput {
+	return o.ApplyT(func(v *NativeUserV3AwsAccessKeySecretAccessKeySecretManager) *NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecret {
+		if v == nil {
+			return nil
+		}
+		return v.AwsSecret
+	}).(NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretPtrOutput)
+}
+
+// An Azure Key Vault secret. Set exactly one of `awsSecret`, `gcpSecret` or `azureSecret`.
+func (o NativeUserV3AwsAccessKeySecretAccessKeySecretManagerPtrOutput) AzureSecret() NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretPtrOutput {
+	return o.ApplyT(func(v *NativeUserV3AwsAccessKeySecretAccessKeySecretManager) *NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecret {
+		if v == nil {
+			return nil
+		}
+		return v.AzureSecret
+	}).(NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretPtrOutput)
+}
+
+// A GCP Secret Manager secret version. Set exactly one of `awsSecret`, `gcpSecret` or `azureSecret`.
+func (o NativeUserV3AwsAccessKeySecretAccessKeySecretManagerPtrOutput) GcpSecret() NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretPtrOutput {
+	return o.ApplyT(func(v *NativeUserV3AwsAccessKeySecretAccessKeySecretManager) *NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecret {
+		if v == nil {
+			return nil
+		}
+		return v.GcpSecret
+	}).(NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretPtrOutput)
+}
+
+type NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecret struct {
+	// The ARN of the secret. Use the extended form `<arn>:<json-key>:<version-stage>:<version-id>`, as in ECS task definitions, to select a JSON key or a version.
+	Arn string `pulumi:"arn"`
+}
+
+// NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretInput is an input type that accepts NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretArgs and NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretOutput values.
+// You can construct a concrete instance of `NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretInput` via:
+//
+//	NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretArgs{...}
+type NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretInput interface {
+	pulumi.Input
+
+	ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretOutput() NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretOutput
+	ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretOutputWithContext(context.Context) NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretOutput
+}
+
+type NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretArgs struct {
+	// The ARN of the secret. Use the extended form `<arn>:<json-key>:<version-stage>:<version-id>`, as in ECS task definitions, to select a JSON key or a version.
+	Arn pulumi.StringInput `pulumi:"arn"`
+}
+
+func (NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecret)(nil)).Elem()
+}
+
+func (i NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretArgs) ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretOutput() NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretOutput {
+	return i.ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretOutputWithContext(context.Background())
+}
+
+func (i NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretArgs) ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretOutputWithContext(ctx context.Context) NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretOutput)
+}
+
+func (i NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretArgs) ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretPtrOutput() NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretPtrOutput {
+	return i.ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretPtrOutputWithContext(context.Background())
+}
+
+func (i NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretArgs) ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretPtrOutputWithContext(ctx context.Context) NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretOutput).ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretPtrOutputWithContext(ctx)
+}
+
+// NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretPtrInput is an input type that accepts NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretArgs, NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretPtr and NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretPtrOutput values.
+// You can construct a concrete instance of `NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretPtrInput` via:
+//
+//	        NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretArgs{...}
+//
+//	or:
+//
+//	        nil
+type NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretPtrInput interface {
+	pulumi.Input
+
+	ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretPtrOutput() NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretPtrOutput
+	ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretPtrOutputWithContext(context.Context) NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretPtrOutput
+}
+
+type nativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretPtrType NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretArgs
+
+func NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretPtr(v *NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretArgs) NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretPtrInput {
+	return (*nativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretPtrType)(v)
+}
+
+func (*nativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecret)(nil)).Elem()
+}
+
+func (i *nativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretPtrType) ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretPtrOutput() NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretPtrOutput {
+	return i.ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretPtrOutputWithContext(context.Background())
+}
+
+func (i *nativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretPtrType) ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretPtrOutputWithContext(ctx context.Context) NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretPtrOutput)
+}
+
+type NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretOutput struct{ *pulumi.OutputState }
+
+func (NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecret)(nil)).Elem()
+}
+
+func (o NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretOutput) ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretOutput() NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretOutput {
+	return o
+}
+
+func (o NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretOutput) ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretOutputWithContext(ctx context.Context) NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretOutput {
+	return o
+}
+
+func (o NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretOutput) ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretPtrOutput() NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretPtrOutput {
+	return o.ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretPtrOutputWithContext(context.Background())
+}
+
+func (o NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretOutput) ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretPtrOutputWithContext(ctx context.Context) NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecret) *NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecret {
+		return &v
+	}).(NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretPtrOutput)
+}
+
+// The ARN of the secret. Use the extended form `<arn>:<json-key>:<version-stage>:<version-id>`, as in ECS task definitions, to select a JSON key or a version.
+func (o NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretOutput) Arn() pulumi.StringOutput {
+	return o.ApplyT(func(v NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecret) string { return v.Arn }).(pulumi.StringOutput)
+}
+
+type NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretPtrOutput struct{ *pulumi.OutputState }
+
+func (NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecret)(nil)).Elem()
+}
+
+func (o NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretPtrOutput) ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretPtrOutput() NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretPtrOutput {
+	return o
+}
+
+func (o NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretPtrOutput) ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretPtrOutputWithContext(ctx context.Context) NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretPtrOutput {
+	return o
+}
+
+func (o NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretPtrOutput) Elem() NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretOutput {
+	return o.ApplyT(func(v *NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecret) NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecret {
+		if v != nil {
+			return *v
+		}
+		var ret NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecret
+		return ret
+	}).(NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretOutput)
+}
+
+// The ARN of the secret. Use the extended form `<arn>:<json-key>:<version-stage>:<version-id>`, as in ECS task definitions, to select a JSON key or a version.
+func (o NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretPtrOutput) Arn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecret) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Arn
+	}).(pulumi.StringPtrOutput)
+}
+
+type NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecret struct {
+	// The secret identifier, as `https://<vault-name>.vault.azure.net/secrets/<name>[/<version>]`. Omitting the version reads the latest version.
+	Url string `pulumi:"url"`
+}
+
+// NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretInput is an input type that accepts NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretArgs and NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretOutput values.
+// You can construct a concrete instance of `NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretInput` via:
+//
+//	NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretArgs{...}
+type NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretInput interface {
+	pulumi.Input
+
+	ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretOutput() NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretOutput
+	ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretOutputWithContext(context.Context) NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretOutput
+}
+
+type NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretArgs struct {
+	// The secret identifier, as `https://<vault-name>.vault.azure.net/secrets/<name>[/<version>]`. Omitting the version reads the latest version.
+	Url pulumi.StringInput `pulumi:"url"`
+}
+
+func (NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecret)(nil)).Elem()
+}
+
+func (i NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretArgs) ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretOutput() NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretOutput {
+	return i.ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretOutputWithContext(context.Background())
+}
+
+func (i NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretArgs) ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretOutputWithContext(ctx context.Context) NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretOutput)
+}
+
+func (i NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretArgs) ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretPtrOutput() NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretPtrOutput {
+	return i.ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretPtrOutputWithContext(context.Background())
+}
+
+func (i NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretArgs) ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretPtrOutputWithContext(ctx context.Context) NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretOutput).ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretPtrOutputWithContext(ctx)
+}
+
+// NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretPtrInput is an input type that accepts NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretArgs, NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretPtr and NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretPtrOutput values.
+// You can construct a concrete instance of `NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretPtrInput` via:
+//
+//	        NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretArgs{...}
+//
+//	or:
+//
+//	        nil
+type NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretPtrInput interface {
+	pulumi.Input
+
+	ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretPtrOutput() NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretPtrOutput
+	ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretPtrOutputWithContext(context.Context) NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretPtrOutput
+}
+
+type nativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretPtrType NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretArgs
+
+func NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretPtr(v *NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretArgs) NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretPtrInput {
+	return (*nativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretPtrType)(v)
+}
+
+func (*nativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecret)(nil)).Elem()
+}
+
+func (i *nativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretPtrType) ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretPtrOutput() NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretPtrOutput {
+	return i.ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretPtrOutputWithContext(context.Background())
+}
+
+func (i *nativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretPtrType) ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretPtrOutputWithContext(ctx context.Context) NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretPtrOutput)
+}
+
+type NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretOutput struct{ *pulumi.OutputState }
+
+func (NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecret)(nil)).Elem()
+}
+
+func (o NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretOutput) ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretOutput() NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretOutput {
+	return o
+}
+
+func (o NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretOutput) ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretOutputWithContext(ctx context.Context) NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretOutput {
+	return o
+}
+
+func (o NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretOutput) ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretPtrOutput() NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretPtrOutput {
+	return o.ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretPtrOutputWithContext(context.Background())
+}
+
+func (o NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretOutput) ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretPtrOutputWithContext(ctx context.Context) NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecret) *NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecret {
+		return &v
+	}).(NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretPtrOutput)
+}
+
+// The secret identifier, as `https://<vault-name>.vault.azure.net/secrets/<name>[/<version>]`. Omitting the version reads the latest version.
+func (o NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretOutput) Url() pulumi.StringOutput {
+	return o.ApplyT(func(v NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecret) string { return v.Url }).(pulumi.StringOutput)
+}
+
+type NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretPtrOutput struct{ *pulumi.OutputState }
+
+func (NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecret)(nil)).Elem()
+}
+
+func (o NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretPtrOutput) ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretPtrOutput() NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretPtrOutput {
+	return o
+}
+
+func (o NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretPtrOutput) ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretPtrOutputWithContext(ctx context.Context) NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretPtrOutput {
+	return o
+}
+
+func (o NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretPtrOutput) Elem() NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretOutput {
+	return o.ApplyT(func(v *NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecret) NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecret {
+		if v != nil {
+			return *v
+		}
+		var ret NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecret
+		return ret
+	}).(NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretOutput)
+}
+
+// The secret identifier, as `https://<vault-name>.vault.azure.net/secrets/<name>[/<version>]`. Omitting the version reads the latest version.
+func (o NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretPtrOutput) Url() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecret) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Url
+	}).(pulumi.StringPtrOutput)
+}
+
+type NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecret struct {
+	// The resource name of the secret version, as `projects/*/secrets/*/versions/*` or `projects/*/locations/*/secrets/*/versions/*`.
+	Name string `pulumi:"name"`
+}
+
+// NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretInput is an input type that accepts NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretArgs and NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretOutput values.
+// You can construct a concrete instance of `NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretInput` via:
+//
+//	NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretArgs{...}
+type NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretInput interface {
+	pulumi.Input
+
+	ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretOutput() NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretOutput
+	ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretOutputWithContext(context.Context) NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretOutput
+}
+
+type NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretArgs struct {
+	// The resource name of the secret version, as `projects/*/secrets/*/versions/*` or `projects/*/locations/*/secrets/*/versions/*`.
+	Name pulumi.StringInput `pulumi:"name"`
+}
+
+func (NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecret)(nil)).Elem()
+}
+
+func (i NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretArgs) ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretOutput() NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretOutput {
+	return i.ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretOutputWithContext(context.Background())
+}
+
+func (i NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretArgs) ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretOutputWithContext(ctx context.Context) NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretOutput)
+}
+
+func (i NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretArgs) ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretPtrOutput() NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretPtrOutput {
+	return i.ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretPtrOutputWithContext(context.Background())
+}
+
+func (i NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretArgs) ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretPtrOutputWithContext(ctx context.Context) NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretOutput).ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretPtrOutputWithContext(ctx)
+}
+
+// NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretPtrInput is an input type that accepts NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretArgs, NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretPtr and NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretPtrOutput values.
+// You can construct a concrete instance of `NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretPtrInput` via:
+//
+//	        NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretArgs{...}
+//
+//	or:
+//
+//	        nil
+type NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretPtrInput interface {
+	pulumi.Input
+
+	ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretPtrOutput() NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretPtrOutput
+	ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretPtrOutputWithContext(context.Context) NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretPtrOutput
+}
+
+type nativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretPtrType NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretArgs
+
+func NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretPtr(v *NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretArgs) NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretPtrInput {
+	return (*nativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretPtrType)(v)
+}
+
+func (*nativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecret)(nil)).Elem()
+}
+
+func (i *nativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretPtrType) ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretPtrOutput() NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretPtrOutput {
+	return i.ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretPtrOutputWithContext(context.Background())
+}
+
+func (i *nativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretPtrType) ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretPtrOutputWithContext(ctx context.Context) NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretPtrOutput)
+}
+
+type NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretOutput struct{ *pulumi.OutputState }
+
+func (NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecret)(nil)).Elem()
+}
+
+func (o NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretOutput) ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretOutput() NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretOutput {
+	return o
+}
+
+func (o NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretOutput) ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretOutputWithContext(ctx context.Context) NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretOutput {
+	return o
+}
+
+func (o NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretOutput) ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretPtrOutput() NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretPtrOutput {
+	return o.ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretPtrOutputWithContext(context.Background())
+}
+
+func (o NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretOutput) ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretPtrOutputWithContext(ctx context.Context) NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecret) *NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecret {
+		return &v
+	}).(NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretPtrOutput)
+}
+
+// The resource name of the secret version, as `projects/*/secrets/*/versions/*` or `projects/*/locations/*/secrets/*/versions/*`.
+func (o NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecret) string { return v.Name }).(pulumi.StringOutput)
+}
+
+type NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretPtrOutput struct{ *pulumi.OutputState }
+
+func (NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecret)(nil)).Elem()
+}
+
+func (o NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretPtrOutput) ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretPtrOutput() NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretPtrOutput {
+	return o
+}
+
+func (o NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretPtrOutput) ToNativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretPtrOutputWithContext(ctx context.Context) NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretPtrOutput {
+	return o
+}
+
+func (o NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretPtrOutput) Elem() NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretOutput {
+	return o.ApplyT(func(v *NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecret) NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecret {
+		if v != nil {
+			return *v
+		}
+		var ret NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecret
+		return ret
+	}).(NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretOutput)
+}
+
+// The resource name of the secret version, as `projects/*/secrets/*/versions/*` or `projects/*/locations/*/secrets/*/versions/*`.
+func (o NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretPtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecret) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
 type NativeUserV3AwsIam struct {
 	// The database username mapped to the IAM identity.
 	Username string `pulumi:"username"`
@@ -22296,6 +23263,18 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*LogSchemaPathArrayInput)(nil)).Elem(), LogSchemaPathArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LogSchemaPathTruncateInput)(nil)).Elem(), LogSchemaPathTruncateArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LogSchemaPathTruncatePtrInput)(nil)).Elem(), LogSchemaPathTruncateArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NativeUserV3AwsAccessKeyInput)(nil)).Elem(), NativeUserV3AwsAccessKeyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NativeUserV3AwsAccessKeyPtrInput)(nil)).Elem(), NativeUserV3AwsAccessKeyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NativeUserV3AwsAccessKeySecretAccessKeyInput)(nil)).Elem(), NativeUserV3AwsAccessKeySecretAccessKeyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NativeUserV3AwsAccessKeySecretAccessKeyPtrInput)(nil)).Elem(), NativeUserV3AwsAccessKeySecretAccessKeyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NativeUserV3AwsAccessKeySecretAccessKeySecretManagerInput)(nil)).Elem(), NativeUserV3AwsAccessKeySecretAccessKeySecretManagerArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NativeUserV3AwsAccessKeySecretAccessKeySecretManagerPtrInput)(nil)).Elem(), NativeUserV3AwsAccessKeySecretAccessKeySecretManagerArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretInput)(nil)).Elem(), NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretPtrInput)(nil)).Elem(), NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretInput)(nil)).Elem(), NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretPtrInput)(nil)).Elem(), NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretInput)(nil)).Elem(), NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretPtrInput)(nil)).Elem(), NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NativeUserV3AwsIamInput)(nil)).Elem(), NativeUserV3AwsIamArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NativeUserV3AwsIamPtrInput)(nil)).Elem(), NativeUserV3AwsIamArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NativeUserV3AwsIamRoleInput)(nil)).Elem(), NativeUserV3AwsIamRoleArgs{})
@@ -22570,6 +23549,18 @@ func init() {
 	pulumi.RegisterOutputType(LogSchemaPathArrayOutput{})
 	pulumi.RegisterOutputType(LogSchemaPathTruncateOutput{})
 	pulumi.RegisterOutputType(LogSchemaPathTruncatePtrOutput{})
+	pulumi.RegisterOutputType(NativeUserV3AwsAccessKeyOutput{})
+	pulumi.RegisterOutputType(NativeUserV3AwsAccessKeyPtrOutput{})
+	pulumi.RegisterOutputType(NativeUserV3AwsAccessKeySecretAccessKeyOutput{})
+	pulumi.RegisterOutputType(NativeUserV3AwsAccessKeySecretAccessKeyPtrOutput{})
+	pulumi.RegisterOutputType(NativeUserV3AwsAccessKeySecretAccessKeySecretManagerOutput{})
+	pulumi.RegisterOutputType(NativeUserV3AwsAccessKeySecretAccessKeySecretManagerPtrOutput{})
+	pulumi.RegisterOutputType(NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretOutput{})
+	pulumi.RegisterOutputType(NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretPtrOutput{})
+	pulumi.RegisterOutputType(NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretOutput{})
+	pulumi.RegisterOutputType(NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretPtrOutput{})
+	pulumi.RegisterOutputType(NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretOutput{})
+	pulumi.RegisterOutputType(NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretPtrOutput{})
 	pulumi.RegisterOutputType(NativeUserV3AwsIamOutput{})
 	pulumi.RegisterOutputType(NativeUserV3AwsIamPtrOutput{})
 	pulumi.RegisterOutputType(NativeUserV3AwsIamRoleOutput{})

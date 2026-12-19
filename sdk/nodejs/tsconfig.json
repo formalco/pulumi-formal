@@ -54,6 +54,7 @@
         "integrationLog.ts",
         "integrationMdm.ts",
         "integrationOidc.ts",
+        "integrationOidcBinding.ts",
         "inventoryObject.ts",
         "inventoryObjectDataLabelLink.ts",
         "logConfiguration.ts",
