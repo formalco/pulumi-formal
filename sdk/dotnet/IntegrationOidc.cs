@@ -11,7 +11,7 @@ using Pulumi;
 namespace Formal.Pulumi
 {
     /// <summary>
-    /// Registers an OIDC trust configuration used to authenticate externally signed JWTs to the Formal control plane as a machine user.
+    /// Registers an OIDC trust configuration used to authenticate externally signed JWTs to the Formal control plane as a machine user. Set `MachineUserId` to map every accepted token to one machine user, or `SubjectExpression` to map subjects to machine users with `formal.IntegrationOidcBinding`.
     /// </summary>
     [PulumiResourceType("formal:index/integrationOidc:IntegrationOidc")]
     public partial class IntegrationOidc : global::Pulumi.CustomResource
@@ -35,7 +35,7 @@ namespace Formal.Pulumi
         public Output<string> CreatedAt { get; private set; } = null!;
 
         /// <summary>
-        /// Optional CEL expression over verified token claims that must evaluate to a string email. When set, federation mint resolves a Formal human by case-insensitive email. Leave unset for machine-only trusts. Examples: `claims.owner_email` (Cursor); `claims.sub.split('/').last()` (AWSReservedSSO session name when the session name is an email).
+        /// Optional CEL expression over verified token claims that must evaluate to a string email. When set, federation mint resolves a Formal human by case-insensitive email. Leave unset for machine-only trusts. Examples: `claims.owner_email` (Cursor); `claims.sub.split('/').last()` (AWSReservedSSO session name when the session name is an email). Conflicts with `SubjectExpression`: subject-mapped integrations set it on each `formal.IntegrationOidcBinding`.
         /// </summary>
         [Output("endUserEmailExpression")]
         public Output<string?> EndUserEmailExpression { get; private set; } = null!;
@@ -53,10 +53,10 @@ namespace Formal.Pulumi
         public Output<string?> JwksUri { get; private set; } = null!;
 
         /// <summary>
-        /// ID of the Formal machine user that authenticated OIDC tokens map to.
+        /// ID of the Formal machine user that every authenticated OIDC token maps to. Conflicts with `SubjectExpression`.
         /// </summary>
         [Output("machineUserId")]
-        public Output<string> MachineUserId { get; private set; } = null!;
+        public Output<string?> MachineUserId { get; private set; } = null!;
 
         /// <summary>
         /// Friendly name for the OIDC integration. Must be unique within the organization.
@@ -75,6 +75,12 @@ namespace Formal.Pulumi
         /// </summary>
         [Output("status")]
         public Output<string?> Status { get; private set; } = null!;
+
+        /// <summary>
+        /// CEL expression over verified token claims that must evaluate to a string. Its result must exactly match the `Subject` of a `formal.IntegrationOidcBinding`, which selects the machine user. Example: `claims.sub`. Conflicts with `MachineUserId`.
+        /// </summary>
+        [Output("subjectExpression")]
+        public Output<string?> SubjectExpression { get; private set; } = null!;
 
         /// <summary>
         /// When the integration was last updated.
@@ -136,7 +142,7 @@ namespace Formal.Pulumi
         public Input<string>? ClaimCondition { get; set; }
 
         /// <summary>
-        /// Optional CEL expression over verified token claims that must evaluate to a string email. When set, federation mint resolves a Formal human by case-insensitive email. Leave unset for machine-only trusts. Examples: `claims.owner_email` (Cursor); `claims.sub.split('/').last()` (AWSReservedSSO session name when the session name is an email).
+        /// Optional CEL expression over verified token claims that must evaluate to a string email. When set, federation mint resolves a Formal human by case-insensitive email. Leave unset for machine-only trusts. Examples: `claims.owner_email` (Cursor); `claims.sub.split('/').last()` (AWSReservedSSO session name when the session name is an email). Conflicts with `SubjectExpression`: subject-mapped integrations set it on each `formal.IntegrationOidcBinding`.
         /// </summary>
         [Input("endUserEmailExpression")]
         public Input<string>? EndUserEmailExpression { get; set; }
@@ -154,10 +160,10 @@ namespace Formal.Pulumi
         public Input<string>? JwksUri { get; set; }
 
         /// <summary>
-        /// ID of the Formal machine user that authenticated OIDC tokens map to.
+        /// ID of the Formal machine user that every authenticated OIDC token maps to. Conflicts with `SubjectExpression`.
         /// </summary>
-        [Input("machineUserId", required: true)]
-        public Input<string> MachineUserId { get; set; } = null!;
+        [Input("machineUserId")]
+        public Input<string>? MachineUserId { get; set; }
 
         /// <summary>
         /// Friendly name for the OIDC integration. Must be unique within the organization.
@@ -176,6 +182,12 @@ namespace Formal.Pulumi
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
+
+        /// <summary>
+        /// CEL expression over verified token claims that must evaluate to a string. Its result must exactly match the `Subject` of a `formal.IntegrationOidcBinding`, which selects the machine user. Example: `claims.sub`. Conflicts with `MachineUserId`.
+        /// </summary>
+        [Input("subjectExpression")]
+        public Input<string>? SubjectExpression { get; set; }
 
         public IntegrationOidcArgs()
         {
@@ -204,7 +216,7 @@ namespace Formal.Pulumi
         public Input<string>? CreatedAt { get; set; }
 
         /// <summary>
-        /// Optional CEL expression over verified token claims that must evaluate to a string email. When set, federation mint resolves a Formal human by case-insensitive email. Leave unset for machine-only trusts. Examples: `claims.owner_email` (Cursor); `claims.sub.split('/').last()` (AWSReservedSSO session name when the session name is an email).
+        /// Optional CEL expression over verified token claims that must evaluate to a string email. When set, federation mint resolves a Formal human by case-insensitive email. Leave unset for machine-only trusts. Examples: `claims.owner_email` (Cursor); `claims.sub.split('/').last()` (AWSReservedSSO session name when the session name is an email). Conflicts with `SubjectExpression`: subject-mapped integrations set it on each `formal.IntegrationOidcBinding`.
         /// </summary>
         [Input("endUserEmailExpression")]
         public Input<string>? EndUserEmailExpression { get; set; }
@@ -222,7 +234,7 @@ namespace Formal.Pulumi
         public Input<string>? JwksUri { get; set; }
 
         /// <summary>
-        /// ID of the Formal machine user that authenticated OIDC tokens map to.
+        /// ID of the Formal machine user that every authenticated OIDC token maps to. Conflicts with `SubjectExpression`.
         /// </summary>
         [Input("machineUserId")]
         public Input<string>? MachineUserId { get; set; }
@@ -244,6 +256,12 @@ namespace Formal.Pulumi
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
+
+        /// <summary>
+        /// CEL expression over verified token claims that must evaluate to a string. Its result must exactly match the `Subject` of a `formal.IntegrationOidcBinding`, which selects the machine user. Example: `claims.sub`. Conflicts with `MachineUserId`.
+        /// </summary>
+        [Input("subjectExpression")]
+        public Input<string>? SubjectExpression { get; set; }
 
         /// <summary>
         /// When the integration was last updated.

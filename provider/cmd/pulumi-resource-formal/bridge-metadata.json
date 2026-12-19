@@ -259,6 +259,10 @@
                 "current": "formal:index/integrationOidc:IntegrationOidc",
                 "majorVersion": 1
             },
+            "formal_integration_oidc_binding": {
+                "current": "formal:index/integrationOidcBinding:IntegrationOidcBinding",
+                "majorVersion": 1
+            },
             "formal_inventory_object": {
                 "current": "formal:index/inventoryObject:InventoryObject",
                 "majorVersion": 1
@@ -323,6 +327,36 @@
                 "current": "formal:index/nativeUserV3:NativeUserV3",
                 "majorVersion": 1,
                 "fields": {
+                    "aws_access_key": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "secret_access_key": {
+                                    "maxItemsOne": true,
+                                    "elem": {
+                                        "fields": {
+                                            "secret_manager": {
+                                                "maxItemsOne": true,
+                                                "elem": {
+                                                    "fields": {
+                                                        "aws_secret": {
+                                                            "maxItemsOne": true
+                                                        },
+                                                        "azure_secret": {
+                                                            "maxItemsOne": true
+                                                        },
+                                                        "gcp_secret": {
+                                                            "maxItemsOne": true
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
                     "aws_iam": {
                         "maxItemsOne": true
                     },

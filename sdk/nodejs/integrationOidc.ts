@@ -5,7 +5,7 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "./utilities";
 
 /**
- * Registers an OIDC trust configuration used to authenticate externally signed JWTs to the Formal control plane as a machine user.
+ * Registers an OIDC trust configuration used to authenticate externally signed JWTs to the Formal control plane as a machine user. Set `machineUserId` to map every accepted token to one machine user, or `subjectExpression` to map subjects to machine users with `formal.IntegrationOidcBinding`.
  */
 export class IntegrationOidc extends pulumi.CustomResource {
     /**
@@ -59,7 +59,7 @@ export class IntegrationOidc extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly createdAt: pulumi.Output<string>;
     /**
-     * Optional CEL expression over verified token claims that must evaluate to a string email. When set, federation mint resolves a Formal human by case-insensitive email. Leave unset for machine-only trusts. Examples: `claims.owner_email` (Cursor); `claims.sub.split('/').last()` (AWSReservedSSO session name when the session name is an email).
+     * Optional CEL expression over verified token claims that must evaluate to a string email. When set, federation mint resolves a Formal human by case-insensitive email. Leave unset for machine-only trusts. Examples: `claims.owner_email` (Cursor); `claims.sub.split('/').last()` (AWSReservedSSO session name when the session name is an email). Conflicts with `subjectExpression`: subject-mapped integrations set it on each `formal.IntegrationOidcBinding`.
      */
     declare public readonly endUserEmailExpression: pulumi.Output<string | undefined>;
     /**
@@ -71,9 +71,9 @@ export class IntegrationOidc extends pulumi.CustomResource {
      */
     declare public readonly jwksUri: pulumi.Output<string | undefined>;
     /**
-     * ID of the Formal machine user that authenticated OIDC tokens map to.
+     * ID of the Formal machine user that every authenticated OIDC token maps to. Conflicts with `subjectExpression`.
      */
-    declare public readonly machineUserId: pulumi.Output<string>;
+    declare public readonly machineUserId: pulumi.Output<string | undefined>;
     /**
      * Friendly name for the OIDC integration. Must be unique within the organization.
      */
@@ -86,6 +86,10 @@ export class IntegrationOidc extends pulumi.CustomResource {
      * Integration status. Accepted values are `active` and `draft`. Draft disables authentication.
      */
     declare public readonly status: pulumi.Output<string | undefined>;
+    /**
+     * CEL expression over verified token claims that must evaluate to a string. Its result must exactly match the `subject` of a `formal.IntegrationOidcBinding`, which selects the machine user. Example: `claims.sub`. Conflicts with `machineUserId`.
+     */
+    declare public readonly subjectExpression: pulumi.Output<string | undefined>;
     /**
      * When the integration was last updated.
      */
@@ -114,14 +118,12 @@ export class IntegrationOidc extends pulumi.CustomResource {
             resourceInputs["name"] = state?.name;
             resourceInputs["providerAudience"] = state?.providerAudience;
             resourceInputs["status"] = state?.status;
+            resourceInputs["subjectExpression"] = state?.subjectExpression;
             resourceInputs["updatedAt"] = state?.updatedAt;
         } else {
             const args = argsOrState as IntegrationOidcArgs | undefined;
             if (args?.issuer === undefined && !opts.urn) {
                 throw new Error("Missing required property 'issuer'");
-            }
-            if (args?.machineUserId === undefined && !opts.urn) {
-                throw new Error("Missing required property 'machineUserId'");
             }
             resourceInputs["claimCondition"] = args?.claimCondition;
             resourceInputs["endUserEmailExpression"] = args?.endUserEmailExpression;
@@ -131,6 +133,7 @@ export class IntegrationOidc extends pulumi.CustomResource {
             resourceInputs["name"] = args?.name;
             resourceInputs["providerAudience"] = args?.providerAudience;
             resourceInputs["status"] = args?.status;
+            resourceInputs["subjectExpression"] = args?.subjectExpression;
             resourceInputs["audience"] = undefined /*out*/;
             resourceInputs["createdAt"] = undefined /*out*/;
             resourceInputs["updatedAt"] = undefined /*out*/;
@@ -157,7 +160,7 @@ export interface IntegrationOidcState {
      */
     createdAt?: pulumi.Input<string | undefined>;
     /**
-     * Optional CEL expression over verified token claims that must evaluate to a string email. When set, federation mint resolves a Formal human by case-insensitive email. Leave unset for machine-only trusts. Examples: `claims.owner_email` (Cursor); `claims.sub.split('/').last()` (AWSReservedSSO session name when the session name is an email).
+     * Optional CEL expression over verified token claims that must evaluate to a string email. When set, federation mint resolves a Formal human by case-insensitive email. Leave unset for machine-only trusts. Examples: `claims.owner_email` (Cursor); `claims.sub.split('/').last()` (AWSReservedSSO session name when the session name is an email). Conflicts with `subjectExpression`: subject-mapped integrations set it on each `formal.IntegrationOidcBinding`.
      */
     endUserEmailExpression?: pulumi.Input<string | undefined>;
     /**
@@ -169,7 +172,7 @@ export interface IntegrationOidcState {
      */
     jwksUri?: pulumi.Input<string | undefined>;
     /**
-     * ID of the Formal machine user that authenticated OIDC tokens map to.
+     * ID of the Formal machine user that every authenticated OIDC token maps to. Conflicts with `subjectExpression`.
      */
     machineUserId?: pulumi.Input<string | undefined>;
     /**
@@ -185,6 +188,10 @@ export interface IntegrationOidcState {
      */
     status?: pulumi.Input<string | undefined>;
     /**
+     * CEL expression over verified token claims that must evaluate to a string. Its result must exactly match the `subject` of a `formal.IntegrationOidcBinding`, which selects the machine user. Example: `claims.sub`. Conflicts with `machineUserId`.
+     */
+    subjectExpression?: pulumi.Input<string | undefined>;
+    /**
      * When the integration was last updated.
      */
     updatedAt?: pulumi.Input<string | undefined>;
@@ -199,7 +206,7 @@ export interface IntegrationOidcArgs {
      */
     claimCondition?: pulumi.Input<string | undefined>;
     /**
-     * Optional CEL expression over verified token claims that must evaluate to a string email. When set, federation mint resolves a Formal human by case-insensitive email. Leave unset for machine-only trusts. Examples: `claims.owner_email` (Cursor); `claims.sub.split('/').last()` (AWSReservedSSO session name when the session name is an email).
+     * Optional CEL expression over verified token claims that must evaluate to a string email. When set, federation mint resolves a Formal human by case-insensitive email. Leave unset for machine-only trusts. Examples: `claims.owner_email` (Cursor); `claims.sub.split('/').last()` (AWSReservedSSO session name when the session name is an email). Conflicts with `subjectExpression`: subject-mapped integrations set it on each `formal.IntegrationOidcBinding`.
      */
     endUserEmailExpression?: pulumi.Input<string | undefined>;
     /**
@@ -211,9 +218,9 @@ export interface IntegrationOidcArgs {
      */
     jwksUri?: pulumi.Input<string | undefined>;
     /**
-     * ID of the Formal machine user that authenticated OIDC tokens map to.
+     * ID of the Formal machine user that every authenticated OIDC token maps to. Conflicts with `subjectExpression`.
      */
-    machineUserId: pulumi.Input<string>;
+    machineUserId?: pulumi.Input<string | undefined>;
     /**
      * Friendly name for the OIDC integration. Must be unique within the organization.
      */
@@ -226,4 +233,8 @@ export interface IntegrationOidcArgs {
      * Integration status. Accepted values are `active` and `draft`. Draft disables authentication.
      */
     status?: pulumi.Input<string | undefined>;
+    /**
+     * CEL expression over verified token claims that must evaluate to a string. Its result must exactly match the `subject` of a `formal.IntegrationOidcBinding`, which selects the machine user. Example: `claims.sub`. Conflicts with `machineUserId`.
+     */
+    subjectExpression?: pulumi.Input<string | undefined>;
 }

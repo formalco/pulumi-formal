@@ -38,6 +38,7 @@ from .integration_cloud_gcp_activation import *
 from .integration_log import *
 from .integration_mdm import *
 from .integration_oidc import *
+from .integration_oidc_binding import *
 from .inventory_object import *
 from .inventory_object_data_label_link import *
 from .log_configuration import *
@@ -280,6 +281,14 @@ _utilities.register(
   "fqn": "pulumi_formal",
   "classes": {
    "formal:index/integrationOidc:IntegrationOidc": "IntegrationOidc"
+  }
+ },
+ {
+  "pkg": "formal",
+  "mod": "index/integrationOidcBinding",
+  "fqn": "pulumi_formal",
+  "classes": {
+   "formal:index/integrationOidcBinding:IntegrationOidcBinding": "IntegrationOidcBinding"
   }
  },
  {

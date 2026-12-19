@@ -245,6 +245,12 @@ namespace Formal.Pulumi
     public partial class NativeUserV3 : global::Pulumi.CustomResource
     {
         /// <summary>
+        /// Static AWS-style access keys for S3 authentication.
+        /// </summary>
+        [Output("awsAccessKey")]
+        public Output<Outputs.NativeUserV3AwsAccessKey?> AwsAccessKey { get; private set; } = null!;
+
+        /// <summary>
         /// AWS IAM authentication.
         /// </summary>
         [Output("awsIam")]
@@ -430,6 +436,12 @@ namespace Formal.Pulumi
     public sealed class NativeUserV3Args : global::Pulumi.ResourceArgs
     {
         /// <summary>
+        /// Static AWS-style access keys for S3 authentication.
+        /// </summary>
+        [Input("awsAccessKey")]
+        public Input<Inputs.NativeUserV3AwsAccessKeyArgs>? AwsAccessKey { get; set; }
+
+        /// <summary>
         /// AWS IAM authentication.
         /// </summary>
         [Input("awsIam")]
@@ -563,6 +575,12 @@ namespace Formal.Pulumi
 
     public sealed class NativeUserV3State : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// Static AWS-style access keys for S3 authentication.
+        /// </summary>
+        [Input("awsAccessKey")]
+        public Input<Inputs.NativeUserV3AwsAccessKeyGetArgs>? AwsAccessKey { get; set; }
+
         /// <summary>
         /// AWS IAM authentication.
         /// </summary>

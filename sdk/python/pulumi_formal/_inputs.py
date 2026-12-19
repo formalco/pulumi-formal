@@ -83,6 +83,18 @@ __all__ = [
     'LogSchemaPathArgsDict',
     'LogSchemaPathTruncateArgs',
     'LogSchemaPathTruncateArgsDict',
+    'NativeUserV3AwsAccessKeyArgs',
+    'NativeUserV3AwsAccessKeyArgsDict',
+    'NativeUserV3AwsAccessKeySecretAccessKeyArgs',
+    'NativeUserV3AwsAccessKeySecretAccessKeyArgsDict',
+    'NativeUserV3AwsAccessKeySecretAccessKeySecretManagerArgs',
+    'NativeUserV3AwsAccessKeySecretAccessKeySecretManagerArgsDict',
+    'NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretArgs',
+    'NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretArgsDict',
+    'NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretArgs',
+    'NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretArgsDict',
+    'NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretArgs',
+    'NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretArgsDict',
     'NativeUserV3AwsIamArgs',
     'NativeUserV3AwsIamArgsDict',
     'NativeUserV3AwsIamRoleArgs',
@@ -2849,6 +2861,318 @@ class LogSchemaPathTruncateArgs:
     @max_size_bytes.setter
     def max_size_bytes(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "max_size_bytes", value)
+
+
+class NativeUserV3AwsAccessKeyArgsDict(TypedDict):
+    access_key_id: pulumi.Input[_builtins.str]
+    """
+    The access key ID.
+    """
+    secret_access_key: pulumi.Input['NativeUserV3AwsAccessKeySecretAccessKeyArgsDict']
+    """
+    The secret access key. Set exactly one of `literal`, `literal_wo`, `environment_variable` or `secret_manager`.
+    """
+
+@pulumi.input_type
+class NativeUserV3AwsAccessKeyArgs:
+    def __init__(__self__, *,
+                 access_key_id: pulumi.Input[_builtins.str],
+                 secret_access_key: pulumi.Input['NativeUserV3AwsAccessKeySecretAccessKeyArgs']):
+        """
+        :param pulumi.Input[_builtins.str] access_key_id: The access key ID.
+        :param pulumi.Input['NativeUserV3AwsAccessKeySecretAccessKeyArgs'] secret_access_key: The secret access key. Set exactly one of `literal`, `literal_wo`, `environment_variable` or `secret_manager`.
+        """
+        pulumi.set(__self__, "access_key_id", access_key_id)
+        pulumi.set(__self__, "secret_access_key", secret_access_key)
+
+    @_builtins.property
+    @pulumi.getter(name="accessKeyId")
+    def access_key_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        The access key ID.
+        """
+        return pulumi.get(self, "access_key_id")
+
+    @access_key_id.setter
+    def access_key_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "access_key_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="secretAccessKey")
+    def secret_access_key(self) -> pulumi.Input['NativeUserV3AwsAccessKeySecretAccessKeyArgs']:
+        """
+        The secret access key. Set exactly one of `literal`, `literal_wo`, `environment_variable` or `secret_manager`.
+        """
+        return pulumi.get(self, "secret_access_key")
+
+    @secret_access_key.setter
+    def secret_access_key(self, value: pulumi.Input['NativeUserV3AwsAccessKeySecretAccessKeyArgs']):
+        pulumi.set(self, "secret_access_key", value)
+
+
+class NativeUserV3AwsAccessKeySecretAccessKeyArgsDict(TypedDict):
+    environment_variable: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The name of an environment variable the connector reads the secret from.
+    """
+    literal: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The secret value itself. Stored in Terraform state; prefer `literal_wo` or `environment_variable` where possible.
+    """
+    literal_wo: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+    Write-only secret value. This value is not stored in Terraform state, so it must stay in the configuration: any later change to this credential resends it. Requires Terraform 1.11+ and `literal_wo_version`.
+    """
+    literal_wo_version: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Version trigger for `literal_wo`. Increment this value to update the secret.
+    """
+    secret_manager: NotRequired[pulumi.Input[Optional['NativeUserV3AwsAccessKeySecretAccessKeySecretManagerArgsDict']]]
+    """
+    A secret held in a cloud secret manager, fetched by the connector using its own cloud identity.
+    """
+
+@pulumi.input_type
+class NativeUserV3AwsAccessKeySecretAccessKeyArgs:
+    def __init__(__self__, *,
+                 environment_variable: pulumi.Input[Optional[_builtins.str]] = None,
+                 literal: pulumi.Input[Optional[_builtins.str]] = None,
+                 literal_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 literal_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
+                 secret_manager: pulumi.Input[Optional['NativeUserV3AwsAccessKeySecretAccessKeySecretManagerArgs']] = None):
+        """
+        :param pulumi.Input[_builtins.str] environment_variable: The name of an environment variable the connector reads the secret from.
+        :param pulumi.Input[_builtins.str] literal: The secret value itself. Stored in Terraform state; prefer `literal_wo` or `environment_variable` where possible.
+        :param pulumi.Input[_builtins.str] literal_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               Write-only secret value. This value is not stored in Terraform state, so it must stay in the configuration: any later change to this credential resends it. Requires Terraform 1.11+ and `literal_wo_version`.
+        :param pulumi.Input[_builtins.int] literal_wo_version: Version trigger for `literal_wo`. Increment this value to update the secret.
+        :param pulumi.Input['NativeUserV3AwsAccessKeySecretAccessKeySecretManagerArgs'] secret_manager: A secret held in a cloud secret manager, fetched by the connector using its own cloud identity.
+        """
+        if environment_variable is not None:
+            pulumi.set(__self__, "environment_variable", environment_variable)
+        if literal is not None:
+            pulumi.set(__self__, "literal", literal)
+        if literal_wo is not None:
+            pulumi.set(__self__, "literal_wo", literal_wo)
+        if literal_wo_version is not None:
+            pulumi.set(__self__, "literal_wo_version", literal_wo_version)
+        if secret_manager is not None:
+            pulumi.set(__self__, "secret_manager", secret_manager)
+
+    @_builtins.property
+    @pulumi.getter(name="environmentVariable")
+    def environment_variable(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The name of an environment variable the connector reads the secret from.
+        """
+        return pulumi.get(self, "environment_variable")
+
+    @environment_variable.setter
+    def environment_variable(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "environment_variable", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def literal(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The secret value itself. Stored in Terraform state; prefer `literal_wo` or `environment_variable` where possible.
+        """
+        return pulumi.get(self, "literal")
+
+    @literal.setter
+    def literal(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "literal", value)
+
+    @_builtins.property
+    @pulumi.getter(name="literalWo")
+    def literal_wo(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        Write-only secret value. This value is not stored in Terraform state, so it must stay in the configuration: any later change to this credential resends it. Requires Terraform 1.11+ and `literal_wo_version`.
+        """
+        return pulumi.get(self, "literal_wo")
+
+    @literal_wo.setter
+    def literal_wo(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "literal_wo", value)
+
+    @_builtins.property
+    @pulumi.getter(name="literalWoVersion")
+    def literal_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Version trigger for `literal_wo`. Increment this value to update the secret.
+        """
+        return pulumi.get(self, "literal_wo_version")
+
+    @literal_wo_version.setter
+    def literal_wo_version(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "literal_wo_version", value)
+
+    @_builtins.property
+    @pulumi.getter(name="secretManager")
+    def secret_manager(self) -> pulumi.Input[Optional['NativeUserV3AwsAccessKeySecretAccessKeySecretManagerArgs']]:
+        """
+        A secret held in a cloud secret manager, fetched by the connector using its own cloud identity.
+        """
+        return pulumi.get(self, "secret_manager")
+
+    @secret_manager.setter
+    def secret_manager(self, value: pulumi.Input[Optional['NativeUserV3AwsAccessKeySecretAccessKeySecretManagerArgs']]):
+        pulumi.set(self, "secret_manager", value)
+
+
+class NativeUserV3AwsAccessKeySecretAccessKeySecretManagerArgsDict(TypedDict):
+    aws_secret: NotRequired[pulumi.Input[Optional['NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretArgsDict']]]
+    """
+    An AWS Secrets Manager secret. Set exactly one of `aws_secret`, `gcp_secret` or `azure_secret`.
+    """
+    azure_secret: NotRequired[pulumi.Input[Optional['NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretArgsDict']]]
+    """
+    An Azure Key Vault secret. Set exactly one of `aws_secret`, `gcp_secret` or `azure_secret`.
+    """
+    gcp_secret: NotRequired[pulumi.Input[Optional['NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretArgsDict']]]
+    """
+    A GCP Secret Manager secret version. Set exactly one of `aws_secret`, `gcp_secret` or `azure_secret`.
+    """
+
+@pulumi.input_type
+class NativeUserV3AwsAccessKeySecretAccessKeySecretManagerArgs:
+    def __init__(__self__, *,
+                 aws_secret: pulumi.Input[Optional['NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretArgs']] = None,
+                 azure_secret: pulumi.Input[Optional['NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretArgs']] = None,
+                 gcp_secret: pulumi.Input[Optional['NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretArgs']] = None):
+        """
+        :param pulumi.Input['NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretArgs'] aws_secret: An AWS Secrets Manager secret. Set exactly one of `aws_secret`, `gcp_secret` or `azure_secret`.
+        :param pulumi.Input['NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretArgs'] azure_secret: An Azure Key Vault secret. Set exactly one of `aws_secret`, `gcp_secret` or `azure_secret`.
+        :param pulumi.Input['NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretArgs'] gcp_secret: A GCP Secret Manager secret version. Set exactly one of `aws_secret`, `gcp_secret` or `azure_secret`.
+        """
+        if aws_secret is not None:
+            pulumi.set(__self__, "aws_secret", aws_secret)
+        if azure_secret is not None:
+            pulumi.set(__self__, "azure_secret", azure_secret)
+        if gcp_secret is not None:
+            pulumi.set(__self__, "gcp_secret", gcp_secret)
+
+    @_builtins.property
+    @pulumi.getter(name="awsSecret")
+    def aws_secret(self) -> pulumi.Input[Optional['NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretArgs']]:
+        """
+        An AWS Secrets Manager secret. Set exactly one of `aws_secret`, `gcp_secret` or `azure_secret`.
+        """
+        return pulumi.get(self, "aws_secret")
+
+    @aws_secret.setter
+    def aws_secret(self, value: pulumi.Input[Optional['NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretArgs']]):
+        pulumi.set(self, "aws_secret", value)
+
+    @_builtins.property
+    @pulumi.getter(name="azureSecret")
+    def azure_secret(self) -> pulumi.Input[Optional['NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretArgs']]:
+        """
+        An Azure Key Vault secret. Set exactly one of `aws_secret`, `gcp_secret` or `azure_secret`.
+        """
+        return pulumi.get(self, "azure_secret")
+
+    @azure_secret.setter
+    def azure_secret(self, value: pulumi.Input[Optional['NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretArgs']]):
+        pulumi.set(self, "azure_secret", value)
+
+    @_builtins.property
+    @pulumi.getter(name="gcpSecret")
+    def gcp_secret(self) -> pulumi.Input[Optional['NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretArgs']]:
+        """
+        A GCP Secret Manager secret version. Set exactly one of `aws_secret`, `gcp_secret` or `azure_secret`.
+        """
+        return pulumi.get(self, "gcp_secret")
+
+    @gcp_secret.setter
+    def gcp_secret(self, value: pulumi.Input[Optional['NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretArgs']]):
+        pulumi.set(self, "gcp_secret", value)
+
+
+class NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretArgsDict(TypedDict):
+    arn: pulumi.Input[_builtins.str]
+    """
+    The ARN of the secret. Use the extended form `<arn>:<json-key>:<version-stage>:<version-id>`, as in ECS task definitions, to select a JSON key or a version.
+    """
+
+@pulumi.input_type
+class NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAwsSecretArgs:
+    def __init__(__self__, *,
+                 arn: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] arn: The ARN of the secret. Use the extended form `<arn>:<json-key>:<version-stage>:<version-id>`, as in ECS task definitions, to select a JSON key or a version.
+        """
+        pulumi.set(__self__, "arn", arn)
+
+    @_builtins.property
+    @pulumi.getter
+    def arn(self) -> pulumi.Input[_builtins.str]:
+        """
+        The ARN of the secret. Use the extended form `<arn>:<json-key>:<version-stage>:<version-id>`, as in ECS task definitions, to select a JSON key or a version.
+        """
+        return pulumi.get(self, "arn")
+
+    @arn.setter
+    def arn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "arn", value)
+
+
+class NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretArgsDict(TypedDict):
+    url: pulumi.Input[_builtins.str]
+    """
+    The secret identifier, as `https://<vault-name>.vault.azure.net/secrets/<name>[/<version>]`. Omitting the version reads the latest version.
+    """
+
+@pulumi.input_type
+class NativeUserV3AwsAccessKeySecretAccessKeySecretManagerAzureSecretArgs:
+    def __init__(__self__, *,
+                 url: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] url: The secret identifier, as `https://<vault-name>.vault.azure.net/secrets/<name>[/<version>]`. Omitting the version reads the latest version.
+        """
+        pulumi.set(__self__, "url", url)
+
+    @_builtins.property
+    @pulumi.getter
+    def url(self) -> pulumi.Input[_builtins.str]:
+        """
+        The secret identifier, as `https://<vault-name>.vault.azure.net/secrets/<name>[/<version>]`. Omitting the version reads the latest version.
+        """
+        return pulumi.get(self, "url")
+
+    @url.setter
+    def url(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "url", value)
+
+
+class NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretArgsDict(TypedDict):
+    name: pulumi.Input[_builtins.str]
+    """
+    The resource name of the secret version, as `projects/*/secrets/*/versions/*` or `projects/*/locations/*/secrets/*/versions/*`.
+    """
+
+@pulumi.input_type
+class NativeUserV3AwsAccessKeySecretAccessKeySecretManagerGcpSecretArgs:
+    def __init__(__self__, *,
+                 name: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] name: The resource name of the secret version, as `projects/*/secrets/*/versions/*` or `projects/*/locations/*/secrets/*/versions/*`.
+        """
+        pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        """
+        The resource name of the secret version, as `projects/*/secrets/*/versions/*` or `projects/*/locations/*/secrets/*/versions/*`.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
 
 
 class NativeUserV3AwsIamArgsDict(TypedDict):

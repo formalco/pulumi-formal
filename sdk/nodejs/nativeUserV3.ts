@@ -216,6 +216,10 @@ export class NativeUserV3 extends pulumi.CustomResource {
     }
 
     /**
+     * Static AWS-style access keys for S3 authentication.
+     */
+    declare public readonly awsAccessKey: pulumi.Output<outputs.NativeUserV3AwsAccessKey | undefined>;
+    /**
      * AWS IAM authentication.
      */
     declare public readonly awsIam: pulumi.Output<outputs.NativeUserV3AwsIam | undefined>;
@@ -321,6 +325,7 @@ export class NativeUserV3 extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as NativeUserV3State | undefined;
+            resourceInputs["awsAccessKey"] = state?.awsAccessKey;
             resourceInputs["awsIam"] = state?.awsIam;
             resourceInputs["awsIamRole"] = state?.awsIamRole;
             resourceInputs["azureIam"] = state?.azureIam;
@@ -352,6 +357,7 @@ export class NativeUserV3 extends pulumi.CustomResource {
             if (args?.resourceId === undefined && !opts.urn) {
                 throw new Error("Missing required property 'resourceId'");
             }
+            resourceInputs["awsAccessKey"] = args?.awsAccessKey;
             resourceInputs["awsIam"] = args?.awsIam;
             resourceInputs["awsIamRole"] = args?.awsIamRole;
             resourceInputs["azureIam"] = args?.azureIam;
@@ -385,6 +391,10 @@ export class NativeUserV3 extends pulumi.CustomResource {
  * Input properties used for looking up and filtering NativeUserV3 resources.
  */
 export interface NativeUserV3State {
+    /**
+     * Static AWS-style access keys for S3 authentication.
+     */
+    awsAccessKey?: pulumi.Input<inputs.NativeUserV3AwsAccessKey | undefined>;
     /**
      * AWS IAM authentication.
      */
@@ -483,6 +493,10 @@ export interface NativeUserV3State {
  * The set of arguments for constructing a NativeUserV3 resource.
  */
 export interface NativeUserV3Args {
+    /**
+     * Static AWS-style access keys for S3 authentication.
+     */
+    awsAccessKey?: pulumi.Input<inputs.NativeUserV3AwsAccessKey | undefined>;
     /**
      * AWS IAM authentication.
      */
