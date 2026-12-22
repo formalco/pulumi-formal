@@ -293,7 +293,7 @@ namespace Formal.Pulumi
         public Output<Outputs.NativeUserV3Hook?> Hook { get; private set; } = null!;
 
         /// <summary>
-        /// HTTP authentication injecting one or more headers, query parameters, JSON body paths, or form-encoded body fields. Body targets overwrite only values the client already sent.
+        /// HTTP authentication injecting one or more headers, query parameters, JSON body paths, form-encoded body fields, or URL path placeholders. Body targets overwrite only values the client already sent.
         /// </summary>
         [Output("http")]
         public Output<Outputs.NativeUserV3Http?> Http { get; private set; } = null!;
@@ -478,7 +478,7 @@ namespace Formal.Pulumi
         public Input<Inputs.NativeUserV3HookArgs>? Hook { get; set; }
 
         /// <summary>
-        /// HTTP authentication injecting one or more headers, query parameters, JSON body paths, or form-encoded body fields. Body targets overwrite only values the client already sent.
+        /// HTTP authentication injecting one or more headers, query parameters, JSON body paths, form-encoded body fields, or URL path placeholders. Body targets overwrite only values the client already sent.
         /// </summary>
         [Input("http")]
         public Input<Inputs.NativeUserV3HttpArgs>? Http { get; set; }
@@ -624,7 +624,7 @@ namespace Formal.Pulumi
         public Input<Inputs.NativeUserV3HookGetArgs>? Hook { get; set; }
 
         /// <summary>
-        /// HTTP authentication injecting one or more headers, query parameters, JSON body paths, or form-encoded body fields. Body targets overwrite only values the client already sent.
+        /// HTTP authentication injecting one or more headers, query parameters, JSON body paths, form-encoded body fields, or URL path placeholders. Body targets overwrite only values the client already sent.
         /// </summary>
         [Input("http")]
         public Input<Inputs.NativeUserV3HttpGetArgs>? Http { get; set; }

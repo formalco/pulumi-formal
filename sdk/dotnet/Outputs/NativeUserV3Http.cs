@@ -15,7 +15,7 @@ namespace Formal.Pulumi.Outputs
     public sealed class NativeUserV3Http
     {
         /// <summary>
-        /// A credential field to inject. Set exactly one of `Header`, `QueryParam`, `JsonPath`, or `FormField`.
+        /// A credential field to inject. Set exactly one of `Header`, `QueryParam`, `JsonPath`, `FormField`, or `Path`.
         /// </summary>
         public readonly ImmutableArray<Outputs.NativeUserV3HttpField> Fields;
 

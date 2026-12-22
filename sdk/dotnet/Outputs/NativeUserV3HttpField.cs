@@ -15,19 +15,23 @@ namespace Formal.Pulumi.Outputs
     public sealed class NativeUserV3HttpField
     {
         /// <summary>
-        /// Overwrite a field in an `application/x-www-form-urlencoded` request body when the client already sent that field. Set exactly one of `Header`, `QueryParam`, `JsonPath`, or `FormField`.
+        /// Overwrite a field in an `application/x-www-form-urlencoded` request body when the client already sent that field. Set exactly one of `Header`, `QueryParam`, `JsonPath`, `FormField`, or `Path`.
         /// </summary>
         public readonly Outputs.NativeUserV3HttpFieldFormField? FormField;
         /// <summary>
-        /// Inject the secret as an HTTP request header. Set exactly one of `Header`, `QueryParam`, `JsonPath`, or `FormField`.
+        /// Inject the secret as an HTTP request header. Set exactly one of `Header`, `QueryParam`, `JsonPath`, `FormField`, or `Path`.
         /// </summary>
         public readonly Outputs.NativeUserV3HttpFieldHeader? Header;
         /// <summary>
-        /// Overwrite every match of an RFC 9535 JSONPath in a JSON request body. Leaves the body unchanged when nothing matches. Set exactly one of `Header`, `QueryParam`, `JsonPath`, or `FormField`.
+        /// Overwrite every match of an RFC 9535 JSONPath in a JSON request body. Leaves the body unchanged when nothing matches. Set exactly one of `Header`, `QueryParam`, `JsonPath`, `FormField`, or `Path`.
         /// </summary>
         public readonly Outputs.NativeUserV3HttpFieldJsonPath? JsonPath;
         /// <summary>
-        /// Inject the secret as an HTTP query parameter. Set exactly one of `Header`, `QueryParam`, `JsonPath`, or `FormField`.
+        /// Replace URL path segments that exactly match `Segment`. Audit logs keep the client's original URL. Set exactly one of `Header`, `QueryParam`, `JsonPath`, `FormField`, or `Path`.
+        /// </summary>
+        public readonly Outputs.NativeUserV3HttpFieldPath? Path;
+        /// <summary>
+        /// Inject the secret as an HTTP query parameter. Set exactly one of `Header`, `QueryParam`, `JsonPath`, `FormField`, or `Path`.
         /// </summary>
         public readonly Outputs.NativeUserV3HttpFieldQueryParam? QueryParam;
 
@@ -39,11 +43,14 @@ namespace Formal.Pulumi.Outputs
 
             Outputs.NativeUserV3HttpFieldJsonPath? jsonPath,
 
+            Outputs.NativeUserV3HttpFieldPath? path,
+
             Outputs.NativeUserV3HttpFieldQueryParam? queryParam)
         {
             FormField = formField;
             Header = header;
             JsonPath = jsonPath;
+            Path = path;
             QueryParam = queryParam;
         }
     }

@@ -819,7 +819,7 @@ export interface NativeUserV3HookSecretGcpSecret {
 
 export interface NativeUserV3Http {
     /**
-     * A credential field to inject. Set exactly one of `header`, `queryParam`, `jsonPath`, or `formField`.
+     * A credential field to inject. Set exactly one of `header`, `queryParam`, `jsonPath`, `formField`, or `path`.
      */
     fields?: pulumi.Input<pulumi.Input<inputs.NativeUserV3HttpField>[] | undefined>;
 }
@@ -1114,19 +1114,23 @@ export interface NativeUserV3HttpBearerTokenSecretManagerGcpSecret {
 
 export interface NativeUserV3HttpField {
     /**
-     * Overwrite a field in an `application/x-www-form-urlencoded` request body when the client already sent that field. Set exactly one of `header`, `queryParam`, `jsonPath`, or `formField`.
+     * Overwrite a field in an `application/x-www-form-urlencoded` request body when the client already sent that field. Set exactly one of `header`, `queryParam`, `jsonPath`, `formField`, or `path`.
      */
     formField?: pulumi.Input<inputs.NativeUserV3HttpFieldFormField | undefined>;
     /**
-     * Inject the secret as an HTTP request header. Set exactly one of `header`, `queryParam`, `jsonPath`, or `formField`.
+     * Inject the secret as an HTTP request header. Set exactly one of `header`, `queryParam`, `jsonPath`, `formField`, or `path`.
      */
     header?: pulumi.Input<inputs.NativeUserV3HttpFieldHeader | undefined>;
     /**
-     * Overwrite every match of an RFC 9535 JSONPath in a JSON request body. Leaves the body unchanged when nothing matches. Set exactly one of `header`, `queryParam`, `jsonPath`, or `formField`.
+     * Overwrite every match of an RFC 9535 JSONPath in a JSON request body. Leaves the body unchanged when nothing matches. Set exactly one of `header`, `queryParam`, `jsonPath`, `formField`, or `path`.
      */
     jsonPath?: pulumi.Input<inputs.NativeUserV3HttpFieldJsonPath | undefined>;
     /**
-     * Inject the secret as an HTTP query parameter. Set exactly one of `header`, `queryParam`, `jsonPath`, or `formField`.
+     * Replace URL path segments that exactly match `segment`. Audit logs keep the client's original URL. Set exactly one of `header`, `queryParam`, `jsonPath`, `formField`, or `path`.
+     */
+    path?: pulumi.Input<inputs.NativeUserV3HttpFieldPath | undefined>;
+    /**
+     * Inject the secret as an HTTP query parameter. Set exactly one of `header`, `queryParam`, `jsonPath`, `formField`, or `path`.
      */
     queryParam?: pulumi.Input<inputs.NativeUserV3HttpFieldQueryParam | undefined>;
 }
@@ -1338,6 +1342,77 @@ export interface NativeUserV3HttpFieldJsonPathValueSecretManagerAzureSecret {
 }
 
 export interface NativeUserV3HttpFieldJsonPathValueSecretManagerGcpSecret {
+    /**
+     * The resource name of the secret version, as `projects/*&#47;secrets/*&#47;versions/*` or `projects/*&#47;locations/*&#47;secrets/*&#47;versions/*`.
+     */
+    name: pulumi.Input<string>;
+}
+
+export interface NativeUserV3HttpFieldPath {
+    /**
+     * The exact URL path segment to replace, for example `{bot_token}`.
+     */
+    segment: pulumi.Input<string>;
+    /**
+     * The replacement value to write for matching path segments. Set exactly one of `literal`, `literalWo`, `environmentVariable` or `secretManager`.
+     */
+    value: pulumi.Input<inputs.NativeUserV3HttpFieldPathValue>;
+}
+
+export interface NativeUserV3HttpFieldPathValue {
+    /**
+     * The name of an environment variable the connector reads the secret from.
+     */
+    environmentVariable?: pulumi.Input<string | undefined>;
+    /**
+     * The secret value itself. Stored in Terraform state; prefer `literalWo` or `environmentVariable` where possible.
+     */
+    literal?: pulumi.Input<string | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * Write-only secret value. This value is not stored in Terraform state, so it must stay in the configuration: any later change to this credential resends it. Requires Terraform 1.11+ and `literalWoVersion`.
+     */
+    literalWo?: pulumi.Input<string | undefined>;
+    /**
+     * Version trigger for `literalWo`. Increment this value to update the secret.
+     */
+    literalWoVersion?: pulumi.Input<number | undefined>;
+    /**
+     * A secret held in a cloud secret manager, fetched by the connector using its own cloud identity.
+     */
+    secretManager?: pulumi.Input<inputs.NativeUserV3HttpFieldPathValueSecretManager | undefined>;
+}
+
+export interface NativeUserV3HttpFieldPathValueSecretManager {
+    /**
+     * An AWS Secrets Manager secret. Set exactly one of `awsSecret`, `gcpSecret` or `azureSecret`.
+     */
+    awsSecret?: pulumi.Input<inputs.NativeUserV3HttpFieldPathValueSecretManagerAwsSecret | undefined>;
+    /**
+     * An Azure Key Vault secret. Set exactly one of `awsSecret`, `gcpSecret` or `azureSecret`.
+     */
+    azureSecret?: pulumi.Input<inputs.NativeUserV3HttpFieldPathValueSecretManagerAzureSecret | undefined>;
+    /**
+     * A GCP Secret Manager secret version. Set exactly one of `awsSecret`, `gcpSecret` or `azureSecret`.
+     */
+    gcpSecret?: pulumi.Input<inputs.NativeUserV3HttpFieldPathValueSecretManagerGcpSecret | undefined>;
+}
+
+export interface NativeUserV3HttpFieldPathValueSecretManagerAwsSecret {
+    /**
+     * The ARN of the secret. Use the extended form `<arn>:<json-key>:<version-stage>:<version-id>`, as in ECS task definitions, to select a JSON key or a version.
+     */
+    arn: pulumi.Input<string>;
+}
+
+export interface NativeUserV3HttpFieldPathValueSecretManagerAzureSecret {
+    /**
+     * The secret identifier, as `https://<vault-name>.vault.azure.net/secrets/<name>[/<version>]`. Omitting the version reads the latest version.
+     */
+    url: pulumi.Input<string>;
+}
+
+export interface NativeUserV3HttpFieldPathValueSecretManagerGcpSecret {
     /**
      * The resource name of the secret version, as `projects/*&#47;secrets/*&#47;versions/*` or `projects/*&#47;locations/*&#47;secrets/*&#47;versions/*`.
      */

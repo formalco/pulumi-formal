@@ -55,7 +55,7 @@ class NativeUserV3Args:
         :param pulumi.Input['NativeUserV3BasicArgs'] basic: Username and password authentication, for example Postgres or MySQL.
         :param pulumi.Input['NativeUserV3GcpIamArgs'] gcp_iam: GCP IAM authentication.
         :param pulumi.Input['NativeUserV3HookArgs'] hook: Credentials resolved on the connector by running a hook.
-        :param pulumi.Input['NativeUserV3HttpArgs'] http: HTTP authentication injecting one or more headers, query parameters, JSON body paths, or form-encoded body fields. Body targets overwrite only values the client already sent.
+        :param pulumi.Input['NativeUserV3HttpArgs'] http: HTTP authentication injecting one or more headers, query parameters, JSON body paths, form-encoded body fields, or URL path placeholders. Body targets overwrite only values the client already sent.
         :param pulumi.Input['NativeUserV3HttpApiKeyHeaderArgs'] http_api_key_header: HTTP API key authentication, sent as a header.
         :param pulumi.Input['NativeUserV3HttpApiKeyQueryArgs'] http_api_key_query: HTTP API key authentication, sent as a query parameter.
         :param pulumi.Input['NativeUserV3HttpBasicArgs'] http_basic: HTTP Basic authentication, injected on a named header.
@@ -224,7 +224,7 @@ class NativeUserV3Args:
     @pulumi.getter
     def http(self) -> pulumi.Input[Optional['NativeUserV3HttpArgs']]:
         """
-        HTTP authentication injecting one or more headers, query parameters, JSON body paths, or form-encoded body fields. Body targets overwrite only values the client already sent.
+        HTTP authentication injecting one or more headers, query parameters, JSON body paths, form-encoded body fields, or URL path placeholders. Body targets overwrite only values the client already sent.
         """
         return pulumi.get(self, "http")
 
@@ -415,7 +415,7 @@ class _NativeUserV3State:
         :param pulumi.Input[_builtins.str] created_at: Creation time of the Native User.
         :param pulumi.Input['NativeUserV3GcpIamArgs'] gcp_iam: GCP IAM authentication.
         :param pulumi.Input['NativeUserV3HookArgs'] hook: Credentials resolved on the connector by running a hook.
-        :param pulumi.Input['NativeUserV3HttpArgs'] http: HTTP authentication injecting one or more headers, query parameters, JSON body paths, or form-encoded body fields. Body targets overwrite only values the client already sent.
+        :param pulumi.Input['NativeUserV3HttpArgs'] http: HTTP authentication injecting one or more headers, query parameters, JSON body paths, form-encoded body fields, or URL path placeholders. Body targets overwrite only values the client already sent.
         :param pulumi.Input['NativeUserV3HttpApiKeyHeaderArgs'] http_api_key_header: HTTP API key authentication, sent as a header.
         :param pulumi.Input['NativeUserV3HttpApiKeyQueryArgs'] http_api_key_query: HTTP API key authentication, sent as a query parameter.
         :param pulumi.Input['NativeUserV3HttpBasicArgs'] http_basic: HTTP Basic authentication, injected on a named header.
@@ -581,7 +581,7 @@ class _NativeUserV3State:
     @pulumi.getter
     def http(self) -> pulumi.Input[Optional['NativeUserV3HttpArgs']]:
         """
-        HTTP authentication injecting one or more headers, query parameters, JSON body paths, or form-encoded body fields. Body targets overwrite only values the client already sent.
+        HTTP authentication injecting one or more headers, query parameters, JSON body paths, form-encoded body fields, or URL path placeholders. Body targets overwrite only values the client already sent.
         """
         return pulumi.get(self, "http")
 
@@ -967,7 +967,7 @@ class NativeUserV3(pulumi.CustomResource):
         :param pulumi.Input[Union['NativeUserV3BasicArgs', 'NativeUserV3BasicArgsDict', 'outputs.NativeUserV3Basic']] basic: Username and password authentication, for example Postgres or MySQL.
         :param pulumi.Input[Union['NativeUserV3GcpIamArgs', 'NativeUserV3GcpIamArgsDict', 'outputs.NativeUserV3GcpIam']] gcp_iam: GCP IAM authentication.
         :param pulumi.Input[Union['NativeUserV3HookArgs', 'NativeUserV3HookArgsDict', 'outputs.NativeUserV3Hook']] hook: Credentials resolved on the connector by running a hook.
-        :param pulumi.Input[Union['NativeUserV3HttpArgs', 'NativeUserV3HttpArgsDict', 'outputs.NativeUserV3Http']] http: HTTP authentication injecting one or more headers, query parameters, JSON body paths, or form-encoded body fields. Body targets overwrite only values the client already sent.
+        :param pulumi.Input[Union['NativeUserV3HttpArgs', 'NativeUserV3HttpArgsDict', 'outputs.NativeUserV3Http']] http: HTTP authentication injecting one or more headers, query parameters, JSON body paths, form-encoded body fields, or URL path placeholders. Body targets overwrite only values the client already sent.
         :param pulumi.Input[Union['NativeUserV3HttpApiKeyHeaderArgs', 'NativeUserV3HttpApiKeyHeaderArgsDict', 'outputs.NativeUserV3HttpApiKeyHeader']] http_api_key_header: HTTP API key authentication, sent as a header.
         :param pulumi.Input[Union['NativeUserV3HttpApiKeyQueryArgs', 'NativeUserV3HttpApiKeyQueryArgsDict', 'outputs.NativeUserV3HttpApiKeyQuery']] http_api_key_query: HTTP API key authentication, sent as a query parameter.
         :param pulumi.Input[Union['NativeUserV3HttpBasicArgs', 'NativeUserV3HttpBasicArgsDict', 'outputs.NativeUserV3HttpBasic']] http_basic: HTTP Basic authentication, injected on a named header.
@@ -1271,7 +1271,7 @@ class NativeUserV3(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] created_at: Creation time of the Native User.
         :param pulumi.Input[Union['NativeUserV3GcpIamArgs', 'NativeUserV3GcpIamArgsDict', 'outputs.NativeUserV3GcpIam']] gcp_iam: GCP IAM authentication.
         :param pulumi.Input[Union['NativeUserV3HookArgs', 'NativeUserV3HookArgsDict', 'outputs.NativeUserV3Hook']] hook: Credentials resolved on the connector by running a hook.
-        :param pulumi.Input[Union['NativeUserV3HttpArgs', 'NativeUserV3HttpArgsDict', 'outputs.NativeUserV3Http']] http: HTTP authentication injecting one or more headers, query parameters, JSON body paths, or form-encoded body fields. Body targets overwrite only values the client already sent.
+        :param pulumi.Input[Union['NativeUserV3HttpArgs', 'NativeUserV3HttpArgsDict', 'outputs.NativeUserV3Http']] http: HTTP authentication injecting one or more headers, query parameters, JSON body paths, form-encoded body fields, or URL path placeholders. Body targets overwrite only values the client already sent.
         :param pulumi.Input[Union['NativeUserV3HttpApiKeyHeaderArgs', 'NativeUserV3HttpApiKeyHeaderArgsDict', 'outputs.NativeUserV3HttpApiKeyHeader']] http_api_key_header: HTTP API key authentication, sent as a header.
         :param pulumi.Input[Union['NativeUserV3HttpApiKeyQueryArgs', 'NativeUserV3HttpApiKeyQueryArgsDict', 'outputs.NativeUserV3HttpApiKeyQuery']] http_api_key_query: HTTP API key authentication, sent as a query parameter.
         :param pulumi.Input[Union['NativeUserV3HttpBasicArgs', 'NativeUserV3HttpBasicArgsDict', 'outputs.NativeUserV3HttpBasic']] http_basic: HTTP Basic authentication, injected on a named header.
@@ -1440,7 +1440,7 @@ class NativeUserV3(pulumi.CustomResource):
     @pulumi.getter
     def http(self) -> pulumi.Output[Optional['outputs.NativeUserV3Http']]:
         """
-        HTTP authentication injecting one or more headers, query parameters, JSON body paths, or form-encoded body fields. Body targets overwrite only values the client already sent.
+        HTTP authentication injecting one or more headers, query parameters, JSON body paths, form-encoded body fields, or URL path placeholders. Body targets overwrite only values the client already sent.
         """
         return pulumi.get(self, "http")
 
