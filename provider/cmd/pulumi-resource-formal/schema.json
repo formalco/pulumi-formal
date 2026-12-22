@@ -1271,7 +1271,7 @@
                     "items": {
                         "$ref": "#/types/formal:index/NativeUserV3HttpField:NativeUserV3HttpField"
                     },
-                    "description": "A credential field to inject. Set exactly one of \u003cspan pulumi-lang-nodejs=\"`header`\" pulumi-lang-dotnet=\"`Header`\" pulumi-lang-go=\"`header`\" pulumi-lang-python=\"`header`\" pulumi-lang-yaml=\"`header`\" pulumi-lang-java=\"`header`\" pulumi-lang-hcl=\"`header`\"\u003e`header`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`queryParam`\" pulumi-lang-dotnet=\"`QueryParam`\" pulumi-lang-go=\"`queryParam`\" pulumi-lang-python=\"`query_param`\" pulumi-lang-yaml=\"`queryParam`\" pulumi-lang-java=\"`queryParam`\" pulumi-lang-hcl=\"`query_param`\"\u003e`queryParam`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`jsonPath`\" pulumi-lang-dotnet=\"`JsonPath`\" pulumi-lang-go=\"`jsonPath`\" pulumi-lang-python=\"`json_path`\" pulumi-lang-yaml=\"`jsonPath`\" pulumi-lang-java=\"`jsonPath`\" pulumi-lang-hcl=\"`json_path`\"\u003e`jsonPath`\u003c/span\u003e, or \u003cspan pulumi-lang-nodejs=\"`formField`\" pulumi-lang-dotnet=\"`FormField`\" pulumi-lang-go=\"`formField`\" pulumi-lang-python=\"`form_field`\" pulumi-lang-yaml=\"`formField`\" pulumi-lang-java=\"`formField`\" pulumi-lang-hcl=\"`form_field`\"\u003e`formField`\u003c/span\u003e.\n"
+                    "description": "A credential field to inject. Set exactly one of \u003cspan pulumi-lang-nodejs=\"`header`\" pulumi-lang-dotnet=\"`Header`\" pulumi-lang-go=\"`header`\" pulumi-lang-python=\"`header`\" pulumi-lang-yaml=\"`header`\" pulumi-lang-java=\"`header`\" pulumi-lang-hcl=\"`header`\"\u003e`header`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`queryParam`\" pulumi-lang-dotnet=\"`QueryParam`\" pulumi-lang-go=\"`queryParam`\" pulumi-lang-python=\"`query_param`\" pulumi-lang-yaml=\"`queryParam`\" pulumi-lang-java=\"`queryParam`\" pulumi-lang-hcl=\"`query_param`\"\u003e`queryParam`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`jsonPath`\" pulumi-lang-dotnet=\"`JsonPath`\" pulumi-lang-go=\"`jsonPath`\" pulumi-lang-python=\"`json_path`\" pulumi-lang-yaml=\"`jsonPath`\" pulumi-lang-java=\"`jsonPath`\" pulumi-lang-hcl=\"`json_path`\"\u003e`jsonPath`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`formField`\" pulumi-lang-dotnet=\"`FormField`\" pulumi-lang-go=\"`formField`\" pulumi-lang-python=\"`form_field`\" pulumi-lang-yaml=\"`formField`\" pulumi-lang-java=\"`formField`\" pulumi-lang-hcl=\"`form_field`\"\u003e`formField`\u003c/span\u003e, or \u003cspan pulumi-lang-nodejs=\"`path`\" pulumi-lang-dotnet=\"`Path`\" pulumi-lang-go=\"`path`\" pulumi-lang-python=\"`path`\" pulumi-lang-yaml=\"`path`\" pulumi-lang-java=\"`path`\" pulumi-lang-hcl=\"`path`\"\u003e`path`\u003c/span\u003e.\n"
                 }
             },
             "type": "object"
@@ -1673,19 +1673,23 @@
             "properties": {
                 "formField": {
                     "$ref": "#/types/formal:index/NativeUserV3HttpFieldFormField:NativeUserV3HttpFieldFormField",
-                    "description": "Overwrite a field in an `application/x-www-form-urlencoded` request body when the client already sent that field. Set exactly one of \u003cspan pulumi-lang-nodejs=\"`header`\" pulumi-lang-dotnet=\"`Header`\" pulumi-lang-go=\"`header`\" pulumi-lang-python=\"`header`\" pulumi-lang-yaml=\"`header`\" pulumi-lang-java=\"`header`\" pulumi-lang-hcl=\"`header`\"\u003e`header`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`queryParam`\" pulumi-lang-dotnet=\"`QueryParam`\" pulumi-lang-go=\"`queryParam`\" pulumi-lang-python=\"`query_param`\" pulumi-lang-yaml=\"`queryParam`\" pulumi-lang-java=\"`queryParam`\" pulumi-lang-hcl=\"`query_param`\"\u003e`queryParam`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`jsonPath`\" pulumi-lang-dotnet=\"`JsonPath`\" pulumi-lang-go=\"`jsonPath`\" pulumi-lang-python=\"`json_path`\" pulumi-lang-yaml=\"`jsonPath`\" pulumi-lang-java=\"`jsonPath`\" pulumi-lang-hcl=\"`json_path`\"\u003e`jsonPath`\u003c/span\u003e, or \u003cspan pulumi-lang-nodejs=\"`formField`\" pulumi-lang-dotnet=\"`FormField`\" pulumi-lang-go=\"`formField`\" pulumi-lang-python=\"`form_field`\" pulumi-lang-yaml=\"`formField`\" pulumi-lang-java=\"`formField`\" pulumi-lang-hcl=\"`form_field`\"\u003e`formField`\u003c/span\u003e.\n"
+                    "description": "Overwrite a field in an `application/x-www-form-urlencoded` request body when the client already sent that field. Set exactly one of \u003cspan pulumi-lang-nodejs=\"`header`\" pulumi-lang-dotnet=\"`Header`\" pulumi-lang-go=\"`header`\" pulumi-lang-python=\"`header`\" pulumi-lang-yaml=\"`header`\" pulumi-lang-java=\"`header`\" pulumi-lang-hcl=\"`header`\"\u003e`header`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`queryParam`\" pulumi-lang-dotnet=\"`QueryParam`\" pulumi-lang-go=\"`queryParam`\" pulumi-lang-python=\"`query_param`\" pulumi-lang-yaml=\"`queryParam`\" pulumi-lang-java=\"`queryParam`\" pulumi-lang-hcl=\"`query_param`\"\u003e`queryParam`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`jsonPath`\" pulumi-lang-dotnet=\"`JsonPath`\" pulumi-lang-go=\"`jsonPath`\" pulumi-lang-python=\"`json_path`\" pulumi-lang-yaml=\"`jsonPath`\" pulumi-lang-java=\"`jsonPath`\" pulumi-lang-hcl=\"`json_path`\"\u003e`jsonPath`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`formField`\" pulumi-lang-dotnet=\"`FormField`\" pulumi-lang-go=\"`formField`\" pulumi-lang-python=\"`form_field`\" pulumi-lang-yaml=\"`formField`\" pulumi-lang-java=\"`formField`\" pulumi-lang-hcl=\"`form_field`\"\u003e`formField`\u003c/span\u003e, or \u003cspan pulumi-lang-nodejs=\"`path`\" pulumi-lang-dotnet=\"`Path`\" pulumi-lang-go=\"`path`\" pulumi-lang-python=\"`path`\" pulumi-lang-yaml=\"`path`\" pulumi-lang-java=\"`path`\" pulumi-lang-hcl=\"`path`\"\u003e`path`\u003c/span\u003e.\n"
                 },
                 "header": {
                     "$ref": "#/types/formal:index/NativeUserV3HttpFieldHeader:NativeUserV3HttpFieldHeader",
-                    "description": "Inject the secret as an HTTP request header. Set exactly one of \u003cspan pulumi-lang-nodejs=\"`header`\" pulumi-lang-dotnet=\"`Header`\" pulumi-lang-go=\"`header`\" pulumi-lang-python=\"`header`\" pulumi-lang-yaml=\"`header`\" pulumi-lang-java=\"`header`\" pulumi-lang-hcl=\"`header`\"\u003e`header`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`queryParam`\" pulumi-lang-dotnet=\"`QueryParam`\" pulumi-lang-go=\"`queryParam`\" pulumi-lang-python=\"`query_param`\" pulumi-lang-yaml=\"`queryParam`\" pulumi-lang-java=\"`queryParam`\" pulumi-lang-hcl=\"`query_param`\"\u003e`queryParam`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`jsonPath`\" pulumi-lang-dotnet=\"`JsonPath`\" pulumi-lang-go=\"`jsonPath`\" pulumi-lang-python=\"`json_path`\" pulumi-lang-yaml=\"`jsonPath`\" pulumi-lang-java=\"`jsonPath`\" pulumi-lang-hcl=\"`json_path`\"\u003e`jsonPath`\u003c/span\u003e, or \u003cspan pulumi-lang-nodejs=\"`formField`\" pulumi-lang-dotnet=\"`FormField`\" pulumi-lang-go=\"`formField`\" pulumi-lang-python=\"`form_field`\" pulumi-lang-yaml=\"`formField`\" pulumi-lang-java=\"`formField`\" pulumi-lang-hcl=\"`form_field`\"\u003e`formField`\u003c/span\u003e.\n"
+                    "description": "Inject the secret as an HTTP request header. Set exactly one of \u003cspan pulumi-lang-nodejs=\"`header`\" pulumi-lang-dotnet=\"`Header`\" pulumi-lang-go=\"`header`\" pulumi-lang-python=\"`header`\" pulumi-lang-yaml=\"`header`\" pulumi-lang-java=\"`header`\" pulumi-lang-hcl=\"`header`\"\u003e`header`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`queryParam`\" pulumi-lang-dotnet=\"`QueryParam`\" pulumi-lang-go=\"`queryParam`\" pulumi-lang-python=\"`query_param`\" pulumi-lang-yaml=\"`queryParam`\" pulumi-lang-java=\"`queryParam`\" pulumi-lang-hcl=\"`query_param`\"\u003e`queryParam`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`jsonPath`\" pulumi-lang-dotnet=\"`JsonPath`\" pulumi-lang-go=\"`jsonPath`\" pulumi-lang-python=\"`json_path`\" pulumi-lang-yaml=\"`jsonPath`\" pulumi-lang-java=\"`jsonPath`\" pulumi-lang-hcl=\"`json_path`\"\u003e`jsonPath`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`formField`\" pulumi-lang-dotnet=\"`FormField`\" pulumi-lang-go=\"`formField`\" pulumi-lang-python=\"`form_field`\" pulumi-lang-yaml=\"`formField`\" pulumi-lang-java=\"`formField`\" pulumi-lang-hcl=\"`form_field`\"\u003e`formField`\u003c/span\u003e, or \u003cspan pulumi-lang-nodejs=\"`path`\" pulumi-lang-dotnet=\"`Path`\" pulumi-lang-go=\"`path`\" pulumi-lang-python=\"`path`\" pulumi-lang-yaml=\"`path`\" pulumi-lang-java=\"`path`\" pulumi-lang-hcl=\"`path`\"\u003e`path`\u003c/span\u003e.\n"
                 },
                 "jsonPath": {
                     "$ref": "#/types/formal:index/NativeUserV3HttpFieldJsonPath:NativeUserV3HttpFieldJsonPath",
-                    "description": "Overwrite every match of an RFC 9535 JSONPath in a JSON request body. Leaves the body unchanged when nothing matches. Set exactly one of \u003cspan pulumi-lang-nodejs=\"`header`\" pulumi-lang-dotnet=\"`Header`\" pulumi-lang-go=\"`header`\" pulumi-lang-python=\"`header`\" pulumi-lang-yaml=\"`header`\" pulumi-lang-java=\"`header`\" pulumi-lang-hcl=\"`header`\"\u003e`header`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`queryParam`\" pulumi-lang-dotnet=\"`QueryParam`\" pulumi-lang-go=\"`queryParam`\" pulumi-lang-python=\"`query_param`\" pulumi-lang-yaml=\"`queryParam`\" pulumi-lang-java=\"`queryParam`\" pulumi-lang-hcl=\"`query_param`\"\u003e`queryParam`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`jsonPath`\" pulumi-lang-dotnet=\"`JsonPath`\" pulumi-lang-go=\"`jsonPath`\" pulumi-lang-python=\"`json_path`\" pulumi-lang-yaml=\"`jsonPath`\" pulumi-lang-java=\"`jsonPath`\" pulumi-lang-hcl=\"`json_path`\"\u003e`jsonPath`\u003c/span\u003e, or \u003cspan pulumi-lang-nodejs=\"`formField`\" pulumi-lang-dotnet=\"`FormField`\" pulumi-lang-go=\"`formField`\" pulumi-lang-python=\"`form_field`\" pulumi-lang-yaml=\"`formField`\" pulumi-lang-java=\"`formField`\" pulumi-lang-hcl=\"`form_field`\"\u003e`formField`\u003c/span\u003e.\n"
+                    "description": "Overwrite every match of an RFC 9535 JSONPath in a JSON request body. Leaves the body unchanged when nothing matches. Set exactly one of \u003cspan pulumi-lang-nodejs=\"`header`\" pulumi-lang-dotnet=\"`Header`\" pulumi-lang-go=\"`header`\" pulumi-lang-python=\"`header`\" pulumi-lang-yaml=\"`header`\" pulumi-lang-java=\"`header`\" pulumi-lang-hcl=\"`header`\"\u003e`header`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`queryParam`\" pulumi-lang-dotnet=\"`QueryParam`\" pulumi-lang-go=\"`queryParam`\" pulumi-lang-python=\"`query_param`\" pulumi-lang-yaml=\"`queryParam`\" pulumi-lang-java=\"`queryParam`\" pulumi-lang-hcl=\"`query_param`\"\u003e`queryParam`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`jsonPath`\" pulumi-lang-dotnet=\"`JsonPath`\" pulumi-lang-go=\"`jsonPath`\" pulumi-lang-python=\"`json_path`\" pulumi-lang-yaml=\"`jsonPath`\" pulumi-lang-java=\"`jsonPath`\" pulumi-lang-hcl=\"`json_path`\"\u003e`jsonPath`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`formField`\" pulumi-lang-dotnet=\"`FormField`\" pulumi-lang-go=\"`formField`\" pulumi-lang-python=\"`form_field`\" pulumi-lang-yaml=\"`formField`\" pulumi-lang-java=\"`formField`\" pulumi-lang-hcl=\"`form_field`\"\u003e`formField`\u003c/span\u003e, or \u003cspan pulumi-lang-nodejs=\"`path`\" pulumi-lang-dotnet=\"`Path`\" pulumi-lang-go=\"`path`\" pulumi-lang-python=\"`path`\" pulumi-lang-yaml=\"`path`\" pulumi-lang-java=\"`path`\" pulumi-lang-hcl=\"`path`\"\u003e`path`\u003c/span\u003e.\n"
+                },
+                "path": {
+                    "$ref": "#/types/formal:index/NativeUserV3HttpFieldPath:NativeUserV3HttpFieldPath",
+                    "description": "Replace URL path segments that exactly match \u003cspan pulumi-lang-nodejs=\"`segment`\" pulumi-lang-dotnet=\"`Segment`\" pulumi-lang-go=\"`segment`\" pulumi-lang-python=\"`segment`\" pulumi-lang-yaml=\"`segment`\" pulumi-lang-java=\"`segment`\" pulumi-lang-hcl=\"`segment`\"\u003e`segment`\u003c/span\u003e. Audit logs keep the client's original URL. Set exactly one of \u003cspan pulumi-lang-nodejs=\"`header`\" pulumi-lang-dotnet=\"`Header`\" pulumi-lang-go=\"`header`\" pulumi-lang-python=\"`header`\" pulumi-lang-yaml=\"`header`\" pulumi-lang-java=\"`header`\" pulumi-lang-hcl=\"`header`\"\u003e`header`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`queryParam`\" pulumi-lang-dotnet=\"`QueryParam`\" pulumi-lang-go=\"`queryParam`\" pulumi-lang-python=\"`query_param`\" pulumi-lang-yaml=\"`queryParam`\" pulumi-lang-java=\"`queryParam`\" pulumi-lang-hcl=\"`query_param`\"\u003e`queryParam`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`jsonPath`\" pulumi-lang-dotnet=\"`JsonPath`\" pulumi-lang-go=\"`jsonPath`\" pulumi-lang-python=\"`json_path`\" pulumi-lang-yaml=\"`jsonPath`\" pulumi-lang-java=\"`jsonPath`\" pulumi-lang-hcl=\"`json_path`\"\u003e`jsonPath`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`formField`\" pulumi-lang-dotnet=\"`FormField`\" pulumi-lang-go=\"`formField`\" pulumi-lang-python=\"`form_field`\" pulumi-lang-yaml=\"`formField`\" pulumi-lang-java=\"`formField`\" pulumi-lang-hcl=\"`form_field`\"\u003e`formField`\u003c/span\u003e, or \u003cspan pulumi-lang-nodejs=\"`path`\" pulumi-lang-dotnet=\"`Path`\" pulumi-lang-go=\"`path`\" pulumi-lang-python=\"`path`\" pulumi-lang-yaml=\"`path`\" pulumi-lang-java=\"`path`\" pulumi-lang-hcl=\"`path`\"\u003e`path`\u003c/span\u003e.\n"
                 },
                 "queryParam": {
                     "$ref": "#/types/formal:index/NativeUserV3HttpFieldQueryParam:NativeUserV3HttpFieldQueryParam",
-                    "description": "Inject the secret as an HTTP query parameter. Set exactly one of \u003cspan pulumi-lang-nodejs=\"`header`\" pulumi-lang-dotnet=\"`Header`\" pulumi-lang-go=\"`header`\" pulumi-lang-python=\"`header`\" pulumi-lang-yaml=\"`header`\" pulumi-lang-java=\"`header`\" pulumi-lang-hcl=\"`header`\"\u003e`header`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`queryParam`\" pulumi-lang-dotnet=\"`QueryParam`\" pulumi-lang-go=\"`queryParam`\" pulumi-lang-python=\"`query_param`\" pulumi-lang-yaml=\"`queryParam`\" pulumi-lang-java=\"`queryParam`\" pulumi-lang-hcl=\"`query_param`\"\u003e`queryParam`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`jsonPath`\" pulumi-lang-dotnet=\"`JsonPath`\" pulumi-lang-go=\"`jsonPath`\" pulumi-lang-python=\"`json_path`\" pulumi-lang-yaml=\"`jsonPath`\" pulumi-lang-java=\"`jsonPath`\" pulumi-lang-hcl=\"`json_path`\"\u003e`jsonPath`\u003c/span\u003e, or \u003cspan pulumi-lang-nodejs=\"`formField`\" pulumi-lang-dotnet=\"`FormField`\" pulumi-lang-go=\"`formField`\" pulumi-lang-python=\"`form_field`\" pulumi-lang-yaml=\"`formField`\" pulumi-lang-java=\"`formField`\" pulumi-lang-hcl=\"`form_field`\"\u003e`formField`\u003c/span\u003e.\n"
+                    "description": "Inject the secret as an HTTP query parameter. Set exactly one of \u003cspan pulumi-lang-nodejs=\"`header`\" pulumi-lang-dotnet=\"`Header`\" pulumi-lang-go=\"`header`\" pulumi-lang-python=\"`header`\" pulumi-lang-yaml=\"`header`\" pulumi-lang-java=\"`header`\" pulumi-lang-hcl=\"`header`\"\u003e`header`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`queryParam`\" pulumi-lang-dotnet=\"`QueryParam`\" pulumi-lang-go=\"`queryParam`\" pulumi-lang-python=\"`query_param`\" pulumi-lang-yaml=\"`queryParam`\" pulumi-lang-java=\"`queryParam`\" pulumi-lang-hcl=\"`query_param`\"\u003e`queryParam`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`jsonPath`\" pulumi-lang-dotnet=\"`JsonPath`\" pulumi-lang-go=\"`jsonPath`\" pulumi-lang-python=\"`json_path`\" pulumi-lang-yaml=\"`jsonPath`\" pulumi-lang-java=\"`jsonPath`\" pulumi-lang-hcl=\"`json_path`\"\u003e`jsonPath`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`formField`\" pulumi-lang-dotnet=\"`FormField`\" pulumi-lang-go=\"`formField`\" pulumi-lang-python=\"`form_field`\" pulumi-lang-yaml=\"`formField`\" pulumi-lang-java=\"`formField`\" pulumi-lang-hcl=\"`form_field`\"\u003e`formField`\u003c/span\u003e, or \u003cspan pulumi-lang-nodejs=\"`path`\" pulumi-lang-dotnet=\"`Path`\" pulumi-lang-go=\"`path`\" pulumi-lang-python=\"`path`\" pulumi-lang-yaml=\"`path`\" pulumi-lang-java=\"`path`\" pulumi-lang-hcl=\"`path`\"\u003e`path`\u003c/span\u003e.\n"
                 }
             },
             "type": "object"
@@ -1970,6 +1974,103 @@
             ]
         },
         "formal:index/NativeUserV3HttpFieldJsonPathValueSecretManagerGcpSecret:NativeUserV3HttpFieldJsonPathValueSecretManagerGcpSecret": {
+            "properties": {
+                "name": {
+                    "type": "string",
+                    "description": "The resource name of the secret version, as `projects/*/secrets/*/versions/*` or `projects/*/locations/*/secrets/*/versions/*`.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "name"
+            ]
+        },
+        "formal:index/NativeUserV3HttpFieldPath:NativeUserV3HttpFieldPath": {
+            "properties": {
+                "segment": {
+                    "type": "string",
+                    "description": "The exact URL path segment to replace, for example `{bot_token}`.\n"
+                },
+                "value": {
+                    "$ref": "#/types/formal:index/NativeUserV3HttpFieldPathValue:NativeUserV3HttpFieldPathValue",
+                    "description": "The replacement value to write for matching path segments. Set exactly one of \u003cspan pulumi-lang-nodejs=\"`literal`\" pulumi-lang-dotnet=\"`Literal`\" pulumi-lang-go=\"`literal`\" pulumi-lang-python=\"`literal`\" pulumi-lang-yaml=\"`literal`\" pulumi-lang-java=\"`literal`\" pulumi-lang-hcl=\"`literal`\"\u003e`literal`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`literalWo`\" pulumi-lang-dotnet=\"`LiteralWo`\" pulumi-lang-go=\"`literalWo`\" pulumi-lang-python=\"`literal_wo`\" pulumi-lang-yaml=\"`literalWo`\" pulumi-lang-java=\"`literalWo`\" pulumi-lang-hcl=\"`literal_wo`\"\u003e`literalWo`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`environmentVariable`\" pulumi-lang-dotnet=\"`EnvironmentVariable`\" pulumi-lang-go=\"`environmentVariable`\" pulumi-lang-python=\"`environment_variable`\" pulumi-lang-yaml=\"`environmentVariable`\" pulumi-lang-java=\"`environmentVariable`\" pulumi-lang-hcl=\"`environment_variable`\"\u003e`environmentVariable`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`secretManager`\" pulumi-lang-dotnet=\"`SecretManager`\" pulumi-lang-go=\"`secretManager`\" pulumi-lang-python=\"`secret_manager`\" pulumi-lang-yaml=\"`secretManager`\" pulumi-lang-java=\"`secretManager`\" pulumi-lang-hcl=\"`secret_manager`\"\u003e`secretManager`\u003c/span\u003e.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "segment",
+                "value"
+            ]
+        },
+        "formal:index/NativeUserV3HttpFieldPathValue:NativeUserV3HttpFieldPathValue": {
+            "properties": {
+                "environmentVariable": {
+                    "type": "string",
+                    "description": "The name of an environment variable the connector reads the secret from.\n"
+                },
+                "literal": {
+                    "type": "string",
+                    "description": "The secret value itself. Stored in Terraform state; prefer \u003cspan pulumi-lang-nodejs=\"`literalWo`\" pulumi-lang-dotnet=\"`LiteralWo`\" pulumi-lang-go=\"`literalWo`\" pulumi-lang-python=\"`literal_wo`\" pulumi-lang-yaml=\"`literalWo`\" pulumi-lang-java=\"`literalWo`\" pulumi-lang-hcl=\"`literal_wo`\"\u003e`literalWo`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`environmentVariable`\" pulumi-lang-dotnet=\"`EnvironmentVariable`\" pulumi-lang-go=\"`environmentVariable`\" pulumi-lang-python=\"`environment_variable`\" pulumi-lang-yaml=\"`environmentVariable`\" pulumi-lang-java=\"`environmentVariable`\" pulumi-lang-hcl=\"`environment_variable`\"\u003e`environmentVariable`\u003c/span\u003e where possible.\n",
+                    "secret": true
+                },
+                "literalWo": {
+                    "type": "string",
+                    "description": "**NOTE:** This field is write-only and its value will not be updated in state as part of read operations.\nWrite-only secret value. This value is not stored in Terraform state, so it must stay in the configuration: any later change to this credential resends it. Requires Terraform 1.11+ and \u003cspan pulumi-lang-nodejs=\"`literalWoVersion`\" pulumi-lang-dotnet=\"`LiteralWoVersion`\" pulumi-lang-go=\"`literalWoVersion`\" pulumi-lang-python=\"`literal_wo_version`\" pulumi-lang-yaml=\"`literalWoVersion`\" pulumi-lang-java=\"`literalWoVersion`\" pulumi-lang-hcl=\"`literal_wo_version`\"\u003e`literalWoVersion`\u003c/span\u003e.\n",
+                    "secret": true
+                },
+                "literalWoVersion": {
+                    "type": "integer",
+                    "description": "Version trigger for \u003cspan pulumi-lang-nodejs=\"`literalWo`\" pulumi-lang-dotnet=\"`LiteralWo`\" pulumi-lang-go=\"`literalWo`\" pulumi-lang-python=\"`literal_wo`\" pulumi-lang-yaml=\"`literalWo`\" pulumi-lang-java=\"`literalWo`\" pulumi-lang-hcl=\"`literal_wo`\"\u003e`literalWo`\u003c/span\u003e. Increment this value to update the secret.\n"
+                },
+                "secretManager": {
+                    "$ref": "#/types/formal:index/NativeUserV3HttpFieldPathValueSecretManager:NativeUserV3HttpFieldPathValueSecretManager",
+                    "description": "A secret held in a cloud secret manager, fetched by the connector using its own cloud identity.\n"
+                }
+            },
+            "type": "object"
+        },
+        "formal:index/NativeUserV3HttpFieldPathValueSecretManager:NativeUserV3HttpFieldPathValueSecretManager": {
+            "properties": {
+                "awsSecret": {
+                    "$ref": "#/types/formal:index/NativeUserV3HttpFieldPathValueSecretManagerAwsSecret:NativeUserV3HttpFieldPathValueSecretManagerAwsSecret",
+                    "description": "An AWS Secrets Manager secret. Set exactly one of \u003cspan pulumi-lang-nodejs=\"`awsSecret`\" pulumi-lang-dotnet=\"`AwsSecret`\" pulumi-lang-go=\"`awsSecret`\" pulumi-lang-python=\"`aws_secret`\" pulumi-lang-yaml=\"`awsSecret`\" pulumi-lang-java=\"`awsSecret`\" pulumi-lang-hcl=\"`aws_secret`\"\u003e`awsSecret`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`gcpSecret`\" pulumi-lang-dotnet=\"`GcpSecret`\" pulumi-lang-go=\"`gcpSecret`\" pulumi-lang-python=\"`gcp_secret`\" pulumi-lang-yaml=\"`gcpSecret`\" pulumi-lang-java=\"`gcpSecret`\" pulumi-lang-hcl=\"`gcp_secret`\"\u003e`gcpSecret`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`azureSecret`\" pulumi-lang-dotnet=\"`AzureSecret`\" pulumi-lang-go=\"`azureSecret`\" pulumi-lang-python=\"`azure_secret`\" pulumi-lang-yaml=\"`azureSecret`\" pulumi-lang-java=\"`azureSecret`\" pulumi-lang-hcl=\"`azure_secret`\"\u003e`azureSecret`\u003c/span\u003e.\n"
+                },
+                "azureSecret": {
+                    "$ref": "#/types/formal:index/NativeUserV3HttpFieldPathValueSecretManagerAzureSecret:NativeUserV3HttpFieldPathValueSecretManagerAzureSecret",
+                    "description": "An Azure Key Vault secret. Set exactly one of \u003cspan pulumi-lang-nodejs=\"`awsSecret`\" pulumi-lang-dotnet=\"`AwsSecret`\" pulumi-lang-go=\"`awsSecret`\" pulumi-lang-python=\"`aws_secret`\" pulumi-lang-yaml=\"`awsSecret`\" pulumi-lang-java=\"`awsSecret`\" pulumi-lang-hcl=\"`aws_secret`\"\u003e`awsSecret`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`gcpSecret`\" pulumi-lang-dotnet=\"`GcpSecret`\" pulumi-lang-go=\"`gcpSecret`\" pulumi-lang-python=\"`gcp_secret`\" pulumi-lang-yaml=\"`gcpSecret`\" pulumi-lang-java=\"`gcpSecret`\" pulumi-lang-hcl=\"`gcp_secret`\"\u003e`gcpSecret`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`azureSecret`\" pulumi-lang-dotnet=\"`AzureSecret`\" pulumi-lang-go=\"`azureSecret`\" pulumi-lang-python=\"`azure_secret`\" pulumi-lang-yaml=\"`azureSecret`\" pulumi-lang-java=\"`azureSecret`\" pulumi-lang-hcl=\"`azure_secret`\"\u003e`azureSecret`\u003c/span\u003e.\n"
+                },
+                "gcpSecret": {
+                    "$ref": "#/types/formal:index/NativeUserV3HttpFieldPathValueSecretManagerGcpSecret:NativeUserV3HttpFieldPathValueSecretManagerGcpSecret",
+                    "description": "A GCP Secret Manager secret version. Set exactly one of \u003cspan pulumi-lang-nodejs=\"`awsSecret`\" pulumi-lang-dotnet=\"`AwsSecret`\" pulumi-lang-go=\"`awsSecret`\" pulumi-lang-python=\"`aws_secret`\" pulumi-lang-yaml=\"`awsSecret`\" pulumi-lang-java=\"`awsSecret`\" pulumi-lang-hcl=\"`aws_secret`\"\u003e`awsSecret`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`gcpSecret`\" pulumi-lang-dotnet=\"`GcpSecret`\" pulumi-lang-go=\"`gcpSecret`\" pulumi-lang-python=\"`gcp_secret`\" pulumi-lang-yaml=\"`gcpSecret`\" pulumi-lang-java=\"`gcpSecret`\" pulumi-lang-hcl=\"`gcp_secret`\"\u003e`gcpSecret`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`azureSecret`\" pulumi-lang-dotnet=\"`AzureSecret`\" pulumi-lang-go=\"`azureSecret`\" pulumi-lang-python=\"`azure_secret`\" pulumi-lang-yaml=\"`azureSecret`\" pulumi-lang-java=\"`azureSecret`\" pulumi-lang-hcl=\"`azure_secret`\"\u003e`azureSecret`\u003c/span\u003e.\n"
+                }
+            },
+            "type": "object"
+        },
+        "formal:index/NativeUserV3HttpFieldPathValueSecretManagerAwsSecret:NativeUserV3HttpFieldPathValueSecretManagerAwsSecret": {
+            "properties": {
+                "arn": {
+                    "type": "string",
+                    "description": "The ARN of the secret. Use the extended form `\u003carn\u003e:\u003cjson-key\u003e:\u003cversion-stage\u003e:\u003cversion-id\u003e`, as in ECS task definitions, to select a JSON key or a version.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "arn"
+            ]
+        },
+        "formal:index/NativeUserV3HttpFieldPathValueSecretManagerAzureSecret:NativeUserV3HttpFieldPathValueSecretManagerAzureSecret": {
+            "properties": {
+                "url": {
+                    "type": "string",
+                    "description": "The secret identifier, as `https://\u003cvault-name\u003e.vault.azure.net/secrets/\u003cname\u003e[/\u003cversion\u003e]`. Omitting the version reads the latest version.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "url"
+            ]
+        },
+        "formal:index/NativeUserV3HttpFieldPathValueSecretManagerGcpSecret:NativeUserV3HttpFieldPathValueSecretManagerGcpSecret": {
             "properties": {
                 "name": {
                     "type": "string",
@@ -6027,7 +6128,7 @@
                 },
                 "http": {
                     "$ref": "#/types/formal:index/NativeUserV3Http:NativeUserV3Http",
-                    "description": "HTTP authentication injecting one or more headers, query parameters, JSON body paths, or form-encoded body fields. Body targets overwrite only values the client already sent."
+                    "description": "HTTP authentication injecting one or more headers, query parameters, JSON body paths, form-encoded body fields, or URL path placeholders. Body targets overwrite only values the client already sent."
                 },
                 "httpApiKeyHeader": {
                     "$ref": "#/types/formal:index/NativeUserV3HttpApiKeyHeader:NativeUserV3HttpApiKeyHeader",
@@ -6127,7 +6228,7 @@
                 },
                 "http": {
                     "$ref": "#/types/formal:index/NativeUserV3Http:NativeUserV3Http",
-                    "description": "HTTP authentication injecting one or more headers, query parameters, JSON body paths, or form-encoded body fields. Body targets overwrite only values the client already sent."
+                    "description": "HTTP authentication injecting one or more headers, query parameters, JSON body paths, form-encoded body fields, or URL path placeholders. Body targets overwrite only values the client already sent."
                 },
                 "httpApiKeyHeader": {
                     "$ref": "#/types/formal:index/NativeUserV3HttpApiKeyHeader:NativeUserV3HttpApiKeyHeader",
@@ -6228,7 +6329,7 @@
                     },
                     "http": {
                         "$ref": "#/types/formal:index/NativeUserV3Http:NativeUserV3Http",
-                        "description": "HTTP authentication injecting one or more headers, query parameters, JSON body paths, or form-encoded body fields. Body targets overwrite only values the client already sent."
+                        "description": "HTTP authentication injecting one or more headers, query parameters, JSON body paths, form-encoded body fields, or URL path placeholders. Body targets overwrite only values the client already sent."
                     },
                     "httpApiKeyHeader": {
                         "$ref": "#/types/formal:index/NativeUserV3HttpApiKeyHeader:NativeUserV3HttpApiKeyHeader",
