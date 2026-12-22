@@ -248,7 +248,7 @@ export class NativeUserV3 extends pulumi.CustomResource {
      */
     declare public readonly hook: pulumi.Output<outputs.NativeUserV3Hook | undefined>;
     /**
-     * HTTP authentication injecting one or more headers, query parameters, JSON body paths, or form-encoded body fields. Body targets overwrite only values the client already sent.
+     * HTTP authentication injecting one or more headers, query parameters, JSON body paths, form-encoded body fields, or URL path placeholders. Body targets overwrite only values the client already sent.
      */
     declare public readonly http: pulumi.Output<outputs.NativeUserV3Http | undefined>;
     /**
@@ -424,7 +424,7 @@ export interface NativeUserV3State {
      */
     hook?: pulumi.Input<inputs.NativeUserV3Hook | undefined>;
     /**
-     * HTTP authentication injecting one or more headers, query parameters, JSON body paths, or form-encoded body fields. Body targets overwrite only values the client already sent.
+     * HTTP authentication injecting one or more headers, query parameters, JSON body paths, form-encoded body fields, or URL path placeholders. Body targets overwrite only values the client already sent.
      */
     http?: pulumi.Input<inputs.NativeUserV3Http | undefined>;
     /**
@@ -522,7 +522,7 @@ export interface NativeUserV3Args {
      */
     hook?: pulumi.Input<inputs.NativeUserV3Hook | undefined>;
     /**
-     * HTTP authentication injecting one or more headers, query parameters, JSON body paths, or form-encoded body fields. Body targets overwrite only values the client already sent.
+     * HTTP authentication injecting one or more headers, query parameters, JSON body paths, form-encoded body fields, or URL path placeholders. Body targets overwrite only values the client already sent.
      */
     http?: pulumi.Input<inputs.NativeUserV3Http | undefined>;
     /**

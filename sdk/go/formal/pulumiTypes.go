@@ -9254,7 +9254,7 @@ func (o NativeUserV3HookSecretGcpSecretPtrOutput) Name() pulumi.StringPtrOutput 
 }
 
 type NativeUserV3Http struct {
-	// A credential field to inject. Set exactly one of `header`, `queryParam`, `jsonPath`, or `formField`.
+	// A credential field to inject. Set exactly one of `header`, `queryParam`, `jsonPath`, `formField`, or `path`.
 	Fields []NativeUserV3HttpField `pulumi:"fields"`
 }
 
@@ -9270,7 +9270,7 @@ type NativeUserV3HttpInput interface {
 }
 
 type NativeUserV3HttpArgs struct {
-	// A credential field to inject. Set exactly one of `header`, `queryParam`, `jsonPath`, or `formField`.
+	// A credential field to inject. Set exactly one of `header`, `queryParam`, `jsonPath`, `formField`, or `path`.
 	Fields NativeUserV3HttpFieldArrayInput `pulumi:"fields"`
 }
 
@@ -9351,7 +9351,7 @@ func (o NativeUserV3HttpOutput) ToNativeUserV3HttpPtrOutputWithContext(ctx conte
 	}).(NativeUserV3HttpPtrOutput)
 }
 
-// A credential field to inject. Set exactly one of `header`, `queryParam`, `jsonPath`, or `formField`.
+// A credential field to inject. Set exactly one of `header`, `queryParam`, `jsonPath`, `formField`, or `path`.
 func (o NativeUserV3HttpOutput) Fields() NativeUserV3HttpFieldArrayOutput {
 	return o.ApplyT(func(v NativeUserV3Http) []NativeUserV3HttpField { return v.Fields }).(NativeUserV3HttpFieldArrayOutput)
 }
@@ -9380,7 +9380,7 @@ func (o NativeUserV3HttpPtrOutput) Elem() NativeUserV3HttpOutput {
 	}).(NativeUserV3HttpOutput)
 }
 
-// A credential field to inject. Set exactly one of `header`, `queryParam`, `jsonPath`, or `formField`.
+// A credential field to inject. Set exactly one of `header`, `queryParam`, `jsonPath`, `formField`, or `path`.
 func (o NativeUserV3HttpPtrOutput) Fields() NativeUserV3HttpFieldArrayOutput {
 	return o.ApplyT(func(v *NativeUserV3Http) []NativeUserV3HttpField {
 		if v == nil {
@@ -13276,13 +13276,15 @@ func (o NativeUserV3HttpBearerTokenSecretManagerGcpSecretPtrOutput) Name() pulum
 }
 
 type NativeUserV3HttpField struct {
-	// Overwrite a field in an `application/x-www-form-urlencoded` request body when the client already sent that field. Set exactly one of `header`, `queryParam`, `jsonPath`, or `formField`.
+	// Overwrite a field in an `application/x-www-form-urlencoded` request body when the client already sent that field. Set exactly one of `header`, `queryParam`, `jsonPath`, `formField`, or `path`.
 	FormField *NativeUserV3HttpFieldFormField `pulumi:"formField"`
-	// Inject the secret as an HTTP request header. Set exactly one of `header`, `queryParam`, `jsonPath`, or `formField`.
+	// Inject the secret as an HTTP request header. Set exactly one of `header`, `queryParam`, `jsonPath`, `formField`, or `path`.
 	Header *NativeUserV3HttpFieldHeader `pulumi:"header"`
-	// Overwrite every match of an RFC 9535 JSONPath in a JSON request body. Leaves the body unchanged when nothing matches. Set exactly one of `header`, `queryParam`, `jsonPath`, or `formField`.
+	// Overwrite every match of an RFC 9535 JSONPath in a JSON request body. Leaves the body unchanged when nothing matches. Set exactly one of `header`, `queryParam`, `jsonPath`, `formField`, or `path`.
 	JsonPath *NativeUserV3HttpFieldJsonPath `pulumi:"jsonPath"`
-	// Inject the secret as an HTTP query parameter. Set exactly one of `header`, `queryParam`, `jsonPath`, or `formField`.
+	// Replace URL path segments that exactly match `segment`. Audit logs keep the client's original URL. Set exactly one of `header`, `queryParam`, `jsonPath`, `formField`, or `path`.
+	Path *NativeUserV3HttpFieldPath `pulumi:"path"`
+	// Inject the secret as an HTTP query parameter. Set exactly one of `header`, `queryParam`, `jsonPath`, `formField`, or `path`.
 	QueryParam *NativeUserV3HttpFieldQueryParam `pulumi:"queryParam"`
 }
 
@@ -13298,13 +13300,15 @@ type NativeUserV3HttpFieldInput interface {
 }
 
 type NativeUserV3HttpFieldArgs struct {
-	// Overwrite a field in an `application/x-www-form-urlencoded` request body when the client already sent that field. Set exactly one of `header`, `queryParam`, `jsonPath`, or `formField`.
+	// Overwrite a field in an `application/x-www-form-urlencoded` request body when the client already sent that field. Set exactly one of `header`, `queryParam`, `jsonPath`, `formField`, or `path`.
 	FormField NativeUserV3HttpFieldFormFieldPtrInput `pulumi:"formField"`
-	// Inject the secret as an HTTP request header. Set exactly one of `header`, `queryParam`, `jsonPath`, or `formField`.
+	// Inject the secret as an HTTP request header. Set exactly one of `header`, `queryParam`, `jsonPath`, `formField`, or `path`.
 	Header NativeUserV3HttpFieldHeaderPtrInput `pulumi:"header"`
-	// Overwrite every match of an RFC 9535 JSONPath in a JSON request body. Leaves the body unchanged when nothing matches. Set exactly one of `header`, `queryParam`, `jsonPath`, or `formField`.
+	// Overwrite every match of an RFC 9535 JSONPath in a JSON request body. Leaves the body unchanged when nothing matches. Set exactly one of `header`, `queryParam`, `jsonPath`, `formField`, or `path`.
 	JsonPath NativeUserV3HttpFieldJsonPathPtrInput `pulumi:"jsonPath"`
-	// Inject the secret as an HTTP query parameter. Set exactly one of `header`, `queryParam`, `jsonPath`, or `formField`.
+	// Replace URL path segments that exactly match `segment`. Audit logs keep the client's original URL. Set exactly one of `header`, `queryParam`, `jsonPath`, `formField`, or `path`.
+	Path NativeUserV3HttpFieldPathPtrInput `pulumi:"path"`
+	// Inject the secret as an HTTP query parameter. Set exactly one of `header`, `queryParam`, `jsonPath`, `formField`, or `path`.
 	QueryParam NativeUserV3HttpFieldQueryParamPtrInput `pulumi:"queryParam"`
 }
 
@@ -13359,22 +13363,27 @@ func (o NativeUserV3HttpFieldOutput) ToNativeUserV3HttpFieldOutputWithContext(ct
 	return o
 }
 
-// Overwrite a field in an `application/x-www-form-urlencoded` request body when the client already sent that field. Set exactly one of `header`, `queryParam`, `jsonPath`, or `formField`.
+// Overwrite a field in an `application/x-www-form-urlencoded` request body when the client already sent that field. Set exactly one of `header`, `queryParam`, `jsonPath`, `formField`, or `path`.
 func (o NativeUserV3HttpFieldOutput) FormField() NativeUserV3HttpFieldFormFieldPtrOutput {
 	return o.ApplyT(func(v NativeUserV3HttpField) *NativeUserV3HttpFieldFormField { return v.FormField }).(NativeUserV3HttpFieldFormFieldPtrOutput)
 }
 
-// Inject the secret as an HTTP request header. Set exactly one of `header`, `queryParam`, `jsonPath`, or `formField`.
+// Inject the secret as an HTTP request header. Set exactly one of `header`, `queryParam`, `jsonPath`, `formField`, or `path`.
 func (o NativeUserV3HttpFieldOutput) Header() NativeUserV3HttpFieldHeaderPtrOutput {
 	return o.ApplyT(func(v NativeUserV3HttpField) *NativeUserV3HttpFieldHeader { return v.Header }).(NativeUserV3HttpFieldHeaderPtrOutput)
 }
 
-// Overwrite every match of an RFC 9535 JSONPath in a JSON request body. Leaves the body unchanged when nothing matches. Set exactly one of `header`, `queryParam`, `jsonPath`, or `formField`.
+// Overwrite every match of an RFC 9535 JSONPath in a JSON request body. Leaves the body unchanged when nothing matches. Set exactly one of `header`, `queryParam`, `jsonPath`, `formField`, or `path`.
 func (o NativeUserV3HttpFieldOutput) JsonPath() NativeUserV3HttpFieldJsonPathPtrOutput {
 	return o.ApplyT(func(v NativeUserV3HttpField) *NativeUserV3HttpFieldJsonPath { return v.JsonPath }).(NativeUserV3HttpFieldJsonPathPtrOutput)
 }
 
-// Inject the secret as an HTTP query parameter. Set exactly one of `header`, `queryParam`, `jsonPath`, or `formField`.
+// Replace URL path segments that exactly match `segment`. Audit logs keep the client's original URL. Set exactly one of `header`, `queryParam`, `jsonPath`, `formField`, or `path`.
+func (o NativeUserV3HttpFieldOutput) Path() NativeUserV3HttpFieldPathPtrOutput {
+	return o.ApplyT(func(v NativeUserV3HttpField) *NativeUserV3HttpFieldPath { return v.Path }).(NativeUserV3HttpFieldPathPtrOutput)
+}
+
+// Inject the secret as an HTTP query parameter. Set exactly one of `header`, `queryParam`, `jsonPath`, `formField`, or `path`.
 func (o NativeUserV3HttpFieldOutput) QueryParam() NativeUserV3HttpFieldQueryParamPtrOutput {
 	return o.ApplyT(func(v NativeUserV3HttpField) *NativeUserV3HttpFieldQueryParam { return v.QueryParam }).(NativeUserV3HttpFieldQueryParamPtrOutput)
 }
@@ -16293,6 +16302,973 @@ func (o NativeUserV3HttpFieldJsonPathValueSecretManagerGcpSecretPtrOutput) Elem(
 // The resource name of the secret version, as `projects/*/secrets/*/versions/*` or `projects/*/locations/*/secrets/*/versions/*`.
 func (o NativeUserV3HttpFieldJsonPathValueSecretManagerGcpSecretPtrOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NativeUserV3HttpFieldJsonPathValueSecretManagerGcpSecret) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+type NativeUserV3HttpFieldPath struct {
+	// The exact URL path segment to replace, for example `{bot_token}`.
+	Segment string `pulumi:"segment"`
+	// The replacement value to write for matching path segments. Set exactly one of `literal`, `literalWo`, `environmentVariable` or `secretManager`.
+	Value NativeUserV3HttpFieldPathValue `pulumi:"value"`
+}
+
+// NativeUserV3HttpFieldPathInput is an input type that accepts NativeUserV3HttpFieldPathArgs and NativeUserV3HttpFieldPathOutput values.
+// You can construct a concrete instance of `NativeUserV3HttpFieldPathInput` via:
+//
+//	NativeUserV3HttpFieldPathArgs{...}
+type NativeUserV3HttpFieldPathInput interface {
+	pulumi.Input
+
+	ToNativeUserV3HttpFieldPathOutput() NativeUserV3HttpFieldPathOutput
+	ToNativeUserV3HttpFieldPathOutputWithContext(context.Context) NativeUserV3HttpFieldPathOutput
+}
+
+type NativeUserV3HttpFieldPathArgs struct {
+	// The exact URL path segment to replace, for example `{bot_token}`.
+	Segment pulumi.StringInput `pulumi:"segment"`
+	// The replacement value to write for matching path segments. Set exactly one of `literal`, `literalWo`, `environmentVariable` or `secretManager`.
+	Value NativeUserV3HttpFieldPathValueInput `pulumi:"value"`
+}
+
+func (NativeUserV3HttpFieldPathArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NativeUserV3HttpFieldPath)(nil)).Elem()
+}
+
+func (i NativeUserV3HttpFieldPathArgs) ToNativeUserV3HttpFieldPathOutput() NativeUserV3HttpFieldPathOutput {
+	return i.ToNativeUserV3HttpFieldPathOutputWithContext(context.Background())
+}
+
+func (i NativeUserV3HttpFieldPathArgs) ToNativeUserV3HttpFieldPathOutputWithContext(ctx context.Context) NativeUserV3HttpFieldPathOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NativeUserV3HttpFieldPathOutput)
+}
+
+func (i NativeUserV3HttpFieldPathArgs) ToNativeUserV3HttpFieldPathPtrOutput() NativeUserV3HttpFieldPathPtrOutput {
+	return i.ToNativeUserV3HttpFieldPathPtrOutputWithContext(context.Background())
+}
+
+func (i NativeUserV3HttpFieldPathArgs) ToNativeUserV3HttpFieldPathPtrOutputWithContext(ctx context.Context) NativeUserV3HttpFieldPathPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NativeUserV3HttpFieldPathOutput).ToNativeUserV3HttpFieldPathPtrOutputWithContext(ctx)
+}
+
+// NativeUserV3HttpFieldPathPtrInput is an input type that accepts NativeUserV3HttpFieldPathArgs, NativeUserV3HttpFieldPathPtr and NativeUserV3HttpFieldPathPtrOutput values.
+// You can construct a concrete instance of `NativeUserV3HttpFieldPathPtrInput` via:
+//
+//	        NativeUserV3HttpFieldPathArgs{...}
+//
+//	or:
+//
+//	        nil
+type NativeUserV3HttpFieldPathPtrInput interface {
+	pulumi.Input
+
+	ToNativeUserV3HttpFieldPathPtrOutput() NativeUserV3HttpFieldPathPtrOutput
+	ToNativeUserV3HttpFieldPathPtrOutputWithContext(context.Context) NativeUserV3HttpFieldPathPtrOutput
+}
+
+type nativeUserV3HttpFieldPathPtrType NativeUserV3HttpFieldPathArgs
+
+func NativeUserV3HttpFieldPathPtr(v *NativeUserV3HttpFieldPathArgs) NativeUserV3HttpFieldPathPtrInput {
+	return (*nativeUserV3HttpFieldPathPtrType)(v)
+}
+
+func (*nativeUserV3HttpFieldPathPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NativeUserV3HttpFieldPath)(nil)).Elem()
+}
+
+func (i *nativeUserV3HttpFieldPathPtrType) ToNativeUserV3HttpFieldPathPtrOutput() NativeUserV3HttpFieldPathPtrOutput {
+	return i.ToNativeUserV3HttpFieldPathPtrOutputWithContext(context.Background())
+}
+
+func (i *nativeUserV3HttpFieldPathPtrType) ToNativeUserV3HttpFieldPathPtrOutputWithContext(ctx context.Context) NativeUserV3HttpFieldPathPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NativeUserV3HttpFieldPathPtrOutput)
+}
+
+type NativeUserV3HttpFieldPathOutput struct{ *pulumi.OutputState }
+
+func (NativeUserV3HttpFieldPathOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NativeUserV3HttpFieldPath)(nil)).Elem()
+}
+
+func (o NativeUserV3HttpFieldPathOutput) ToNativeUserV3HttpFieldPathOutput() NativeUserV3HttpFieldPathOutput {
+	return o
+}
+
+func (o NativeUserV3HttpFieldPathOutput) ToNativeUserV3HttpFieldPathOutputWithContext(ctx context.Context) NativeUserV3HttpFieldPathOutput {
+	return o
+}
+
+func (o NativeUserV3HttpFieldPathOutput) ToNativeUserV3HttpFieldPathPtrOutput() NativeUserV3HttpFieldPathPtrOutput {
+	return o.ToNativeUserV3HttpFieldPathPtrOutputWithContext(context.Background())
+}
+
+func (o NativeUserV3HttpFieldPathOutput) ToNativeUserV3HttpFieldPathPtrOutputWithContext(ctx context.Context) NativeUserV3HttpFieldPathPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NativeUserV3HttpFieldPath) *NativeUserV3HttpFieldPath {
+		return &v
+	}).(NativeUserV3HttpFieldPathPtrOutput)
+}
+
+// The exact URL path segment to replace, for example `{bot_token}`.
+func (o NativeUserV3HttpFieldPathOutput) Segment() pulumi.StringOutput {
+	return o.ApplyT(func(v NativeUserV3HttpFieldPath) string { return v.Segment }).(pulumi.StringOutput)
+}
+
+// The replacement value to write for matching path segments. Set exactly one of `literal`, `literalWo`, `environmentVariable` or `secretManager`.
+func (o NativeUserV3HttpFieldPathOutput) Value() NativeUserV3HttpFieldPathValueOutput {
+	return o.ApplyT(func(v NativeUserV3HttpFieldPath) NativeUserV3HttpFieldPathValue { return v.Value }).(NativeUserV3HttpFieldPathValueOutput)
+}
+
+type NativeUserV3HttpFieldPathPtrOutput struct{ *pulumi.OutputState }
+
+func (NativeUserV3HttpFieldPathPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NativeUserV3HttpFieldPath)(nil)).Elem()
+}
+
+func (o NativeUserV3HttpFieldPathPtrOutput) ToNativeUserV3HttpFieldPathPtrOutput() NativeUserV3HttpFieldPathPtrOutput {
+	return o
+}
+
+func (o NativeUserV3HttpFieldPathPtrOutput) ToNativeUserV3HttpFieldPathPtrOutputWithContext(ctx context.Context) NativeUserV3HttpFieldPathPtrOutput {
+	return o
+}
+
+func (o NativeUserV3HttpFieldPathPtrOutput) Elem() NativeUserV3HttpFieldPathOutput {
+	return o.ApplyT(func(v *NativeUserV3HttpFieldPath) NativeUserV3HttpFieldPath {
+		if v != nil {
+			return *v
+		}
+		var ret NativeUserV3HttpFieldPath
+		return ret
+	}).(NativeUserV3HttpFieldPathOutput)
+}
+
+// The exact URL path segment to replace, for example `{bot_token}`.
+func (o NativeUserV3HttpFieldPathPtrOutput) Segment() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NativeUserV3HttpFieldPath) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Segment
+	}).(pulumi.StringPtrOutput)
+}
+
+// The replacement value to write for matching path segments. Set exactly one of `literal`, `literalWo`, `environmentVariable` or `secretManager`.
+func (o NativeUserV3HttpFieldPathPtrOutput) Value() NativeUserV3HttpFieldPathValuePtrOutput {
+	return o.ApplyT(func(v *NativeUserV3HttpFieldPath) *NativeUserV3HttpFieldPathValue {
+		if v == nil {
+			return nil
+		}
+		return &v.Value
+	}).(NativeUserV3HttpFieldPathValuePtrOutput)
+}
+
+type NativeUserV3HttpFieldPathValue struct {
+	// The name of an environment variable the connector reads the secret from.
+	EnvironmentVariable *string `pulumi:"environmentVariable"`
+	// The secret value itself. Stored in Terraform state; prefer `literalWo` or `environmentVariable` where possible.
+	Literal *string `pulumi:"literal"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Write-only secret value. This value is not stored in Terraform state, so it must stay in the configuration: any later change to this credential resends it. Requires Terraform 1.11+ and `literalWoVersion`.
+	LiteralWo *string `pulumi:"literalWo"`
+	// Version trigger for `literalWo`. Increment this value to update the secret.
+	LiteralWoVersion *int `pulumi:"literalWoVersion"`
+	// A secret held in a cloud secret manager, fetched by the connector using its own cloud identity.
+	SecretManager *NativeUserV3HttpFieldPathValueSecretManager `pulumi:"secretManager"`
+}
+
+// NativeUserV3HttpFieldPathValueInput is an input type that accepts NativeUserV3HttpFieldPathValueArgs and NativeUserV3HttpFieldPathValueOutput values.
+// You can construct a concrete instance of `NativeUserV3HttpFieldPathValueInput` via:
+//
+//	NativeUserV3HttpFieldPathValueArgs{...}
+type NativeUserV3HttpFieldPathValueInput interface {
+	pulumi.Input
+
+	ToNativeUserV3HttpFieldPathValueOutput() NativeUserV3HttpFieldPathValueOutput
+	ToNativeUserV3HttpFieldPathValueOutputWithContext(context.Context) NativeUserV3HttpFieldPathValueOutput
+}
+
+type NativeUserV3HttpFieldPathValueArgs struct {
+	// The name of an environment variable the connector reads the secret from.
+	EnvironmentVariable pulumi.StringPtrInput `pulumi:"environmentVariable"`
+	// The secret value itself. Stored in Terraform state; prefer `literalWo` or `environmentVariable` where possible.
+	Literal pulumi.StringPtrInput `pulumi:"literal"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Write-only secret value. This value is not stored in Terraform state, so it must stay in the configuration: any later change to this credential resends it. Requires Terraform 1.11+ and `literalWoVersion`.
+	LiteralWo pulumi.StringPtrInput `pulumi:"literalWo"`
+	// Version trigger for `literalWo`. Increment this value to update the secret.
+	LiteralWoVersion pulumi.IntPtrInput `pulumi:"literalWoVersion"`
+	// A secret held in a cloud secret manager, fetched by the connector using its own cloud identity.
+	SecretManager NativeUserV3HttpFieldPathValueSecretManagerPtrInput `pulumi:"secretManager"`
+}
+
+func (NativeUserV3HttpFieldPathValueArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NativeUserV3HttpFieldPathValue)(nil)).Elem()
+}
+
+func (i NativeUserV3HttpFieldPathValueArgs) ToNativeUserV3HttpFieldPathValueOutput() NativeUserV3HttpFieldPathValueOutput {
+	return i.ToNativeUserV3HttpFieldPathValueOutputWithContext(context.Background())
+}
+
+func (i NativeUserV3HttpFieldPathValueArgs) ToNativeUserV3HttpFieldPathValueOutputWithContext(ctx context.Context) NativeUserV3HttpFieldPathValueOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NativeUserV3HttpFieldPathValueOutput)
+}
+
+func (i NativeUserV3HttpFieldPathValueArgs) ToNativeUserV3HttpFieldPathValuePtrOutput() NativeUserV3HttpFieldPathValuePtrOutput {
+	return i.ToNativeUserV3HttpFieldPathValuePtrOutputWithContext(context.Background())
+}
+
+func (i NativeUserV3HttpFieldPathValueArgs) ToNativeUserV3HttpFieldPathValuePtrOutputWithContext(ctx context.Context) NativeUserV3HttpFieldPathValuePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NativeUserV3HttpFieldPathValueOutput).ToNativeUserV3HttpFieldPathValuePtrOutputWithContext(ctx)
+}
+
+// NativeUserV3HttpFieldPathValuePtrInput is an input type that accepts NativeUserV3HttpFieldPathValueArgs, NativeUserV3HttpFieldPathValuePtr and NativeUserV3HttpFieldPathValuePtrOutput values.
+// You can construct a concrete instance of `NativeUserV3HttpFieldPathValuePtrInput` via:
+//
+//	        NativeUserV3HttpFieldPathValueArgs{...}
+//
+//	or:
+//
+//	        nil
+type NativeUserV3HttpFieldPathValuePtrInput interface {
+	pulumi.Input
+
+	ToNativeUserV3HttpFieldPathValuePtrOutput() NativeUserV3HttpFieldPathValuePtrOutput
+	ToNativeUserV3HttpFieldPathValuePtrOutputWithContext(context.Context) NativeUserV3HttpFieldPathValuePtrOutput
+}
+
+type nativeUserV3HttpFieldPathValuePtrType NativeUserV3HttpFieldPathValueArgs
+
+func NativeUserV3HttpFieldPathValuePtr(v *NativeUserV3HttpFieldPathValueArgs) NativeUserV3HttpFieldPathValuePtrInput {
+	return (*nativeUserV3HttpFieldPathValuePtrType)(v)
+}
+
+func (*nativeUserV3HttpFieldPathValuePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NativeUserV3HttpFieldPathValue)(nil)).Elem()
+}
+
+func (i *nativeUserV3HttpFieldPathValuePtrType) ToNativeUserV3HttpFieldPathValuePtrOutput() NativeUserV3HttpFieldPathValuePtrOutput {
+	return i.ToNativeUserV3HttpFieldPathValuePtrOutputWithContext(context.Background())
+}
+
+func (i *nativeUserV3HttpFieldPathValuePtrType) ToNativeUserV3HttpFieldPathValuePtrOutputWithContext(ctx context.Context) NativeUserV3HttpFieldPathValuePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NativeUserV3HttpFieldPathValuePtrOutput)
+}
+
+type NativeUserV3HttpFieldPathValueOutput struct{ *pulumi.OutputState }
+
+func (NativeUserV3HttpFieldPathValueOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NativeUserV3HttpFieldPathValue)(nil)).Elem()
+}
+
+func (o NativeUserV3HttpFieldPathValueOutput) ToNativeUserV3HttpFieldPathValueOutput() NativeUserV3HttpFieldPathValueOutput {
+	return o
+}
+
+func (o NativeUserV3HttpFieldPathValueOutput) ToNativeUserV3HttpFieldPathValueOutputWithContext(ctx context.Context) NativeUserV3HttpFieldPathValueOutput {
+	return o
+}
+
+func (o NativeUserV3HttpFieldPathValueOutput) ToNativeUserV3HttpFieldPathValuePtrOutput() NativeUserV3HttpFieldPathValuePtrOutput {
+	return o.ToNativeUserV3HttpFieldPathValuePtrOutputWithContext(context.Background())
+}
+
+func (o NativeUserV3HttpFieldPathValueOutput) ToNativeUserV3HttpFieldPathValuePtrOutputWithContext(ctx context.Context) NativeUserV3HttpFieldPathValuePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NativeUserV3HttpFieldPathValue) *NativeUserV3HttpFieldPathValue {
+		return &v
+	}).(NativeUserV3HttpFieldPathValuePtrOutput)
+}
+
+// The name of an environment variable the connector reads the secret from.
+func (o NativeUserV3HttpFieldPathValueOutput) EnvironmentVariable() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NativeUserV3HttpFieldPathValue) *string { return v.EnvironmentVariable }).(pulumi.StringPtrOutput)
+}
+
+// The secret value itself. Stored in Terraform state; prefer `literalWo` or `environmentVariable` where possible.
+func (o NativeUserV3HttpFieldPathValueOutput) Literal() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NativeUserV3HttpFieldPathValue) *string { return v.Literal }).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// Write-only secret value. This value is not stored in Terraform state, so it must stay in the configuration: any later change to this credential resends it. Requires Terraform 1.11+ and `literalWoVersion`.
+func (o NativeUserV3HttpFieldPathValueOutput) LiteralWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NativeUserV3HttpFieldPathValue) *string { return v.LiteralWo }).(pulumi.StringPtrOutput)
+}
+
+// Version trigger for `literalWo`. Increment this value to update the secret.
+func (o NativeUserV3HttpFieldPathValueOutput) LiteralWoVersion() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v NativeUserV3HttpFieldPathValue) *int { return v.LiteralWoVersion }).(pulumi.IntPtrOutput)
+}
+
+// A secret held in a cloud secret manager, fetched by the connector using its own cloud identity.
+func (o NativeUserV3HttpFieldPathValueOutput) SecretManager() NativeUserV3HttpFieldPathValueSecretManagerPtrOutput {
+	return o.ApplyT(func(v NativeUserV3HttpFieldPathValue) *NativeUserV3HttpFieldPathValueSecretManager {
+		return v.SecretManager
+	}).(NativeUserV3HttpFieldPathValueSecretManagerPtrOutput)
+}
+
+type NativeUserV3HttpFieldPathValuePtrOutput struct{ *pulumi.OutputState }
+
+func (NativeUserV3HttpFieldPathValuePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NativeUserV3HttpFieldPathValue)(nil)).Elem()
+}
+
+func (o NativeUserV3HttpFieldPathValuePtrOutput) ToNativeUserV3HttpFieldPathValuePtrOutput() NativeUserV3HttpFieldPathValuePtrOutput {
+	return o
+}
+
+func (o NativeUserV3HttpFieldPathValuePtrOutput) ToNativeUserV3HttpFieldPathValuePtrOutputWithContext(ctx context.Context) NativeUserV3HttpFieldPathValuePtrOutput {
+	return o
+}
+
+func (o NativeUserV3HttpFieldPathValuePtrOutput) Elem() NativeUserV3HttpFieldPathValueOutput {
+	return o.ApplyT(func(v *NativeUserV3HttpFieldPathValue) NativeUserV3HttpFieldPathValue {
+		if v != nil {
+			return *v
+		}
+		var ret NativeUserV3HttpFieldPathValue
+		return ret
+	}).(NativeUserV3HttpFieldPathValueOutput)
+}
+
+// The name of an environment variable the connector reads the secret from.
+func (o NativeUserV3HttpFieldPathValuePtrOutput) EnvironmentVariable() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NativeUserV3HttpFieldPathValue) *string {
+		if v == nil {
+			return nil
+		}
+		return v.EnvironmentVariable
+	}).(pulumi.StringPtrOutput)
+}
+
+// The secret value itself. Stored in Terraform state; prefer `literalWo` or `environmentVariable` where possible.
+func (o NativeUserV3HttpFieldPathValuePtrOutput) Literal() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NativeUserV3HttpFieldPathValue) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Literal
+	}).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// Write-only secret value. This value is not stored in Terraform state, so it must stay in the configuration: any later change to this credential resends it. Requires Terraform 1.11+ and `literalWoVersion`.
+func (o NativeUserV3HttpFieldPathValuePtrOutput) LiteralWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NativeUserV3HttpFieldPathValue) *string {
+		if v == nil {
+			return nil
+		}
+		return v.LiteralWo
+	}).(pulumi.StringPtrOutput)
+}
+
+// Version trigger for `literalWo`. Increment this value to update the secret.
+func (o NativeUserV3HttpFieldPathValuePtrOutput) LiteralWoVersion() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *NativeUserV3HttpFieldPathValue) *int {
+		if v == nil {
+			return nil
+		}
+		return v.LiteralWoVersion
+	}).(pulumi.IntPtrOutput)
+}
+
+// A secret held in a cloud secret manager, fetched by the connector using its own cloud identity.
+func (o NativeUserV3HttpFieldPathValuePtrOutput) SecretManager() NativeUserV3HttpFieldPathValueSecretManagerPtrOutput {
+	return o.ApplyT(func(v *NativeUserV3HttpFieldPathValue) *NativeUserV3HttpFieldPathValueSecretManager {
+		if v == nil {
+			return nil
+		}
+		return v.SecretManager
+	}).(NativeUserV3HttpFieldPathValueSecretManagerPtrOutput)
+}
+
+type NativeUserV3HttpFieldPathValueSecretManager struct {
+	// An AWS Secrets Manager secret. Set exactly one of `awsSecret`, `gcpSecret` or `azureSecret`.
+	AwsSecret *NativeUserV3HttpFieldPathValueSecretManagerAwsSecret `pulumi:"awsSecret"`
+	// An Azure Key Vault secret. Set exactly one of `awsSecret`, `gcpSecret` or `azureSecret`.
+	AzureSecret *NativeUserV3HttpFieldPathValueSecretManagerAzureSecret `pulumi:"azureSecret"`
+	// A GCP Secret Manager secret version. Set exactly one of `awsSecret`, `gcpSecret` or `azureSecret`.
+	GcpSecret *NativeUserV3HttpFieldPathValueSecretManagerGcpSecret `pulumi:"gcpSecret"`
+}
+
+// NativeUserV3HttpFieldPathValueSecretManagerInput is an input type that accepts NativeUserV3HttpFieldPathValueSecretManagerArgs and NativeUserV3HttpFieldPathValueSecretManagerOutput values.
+// You can construct a concrete instance of `NativeUserV3HttpFieldPathValueSecretManagerInput` via:
+//
+//	NativeUserV3HttpFieldPathValueSecretManagerArgs{...}
+type NativeUserV3HttpFieldPathValueSecretManagerInput interface {
+	pulumi.Input
+
+	ToNativeUserV3HttpFieldPathValueSecretManagerOutput() NativeUserV3HttpFieldPathValueSecretManagerOutput
+	ToNativeUserV3HttpFieldPathValueSecretManagerOutputWithContext(context.Context) NativeUserV3HttpFieldPathValueSecretManagerOutput
+}
+
+type NativeUserV3HttpFieldPathValueSecretManagerArgs struct {
+	// An AWS Secrets Manager secret. Set exactly one of `awsSecret`, `gcpSecret` or `azureSecret`.
+	AwsSecret NativeUserV3HttpFieldPathValueSecretManagerAwsSecretPtrInput `pulumi:"awsSecret"`
+	// An Azure Key Vault secret. Set exactly one of `awsSecret`, `gcpSecret` or `azureSecret`.
+	AzureSecret NativeUserV3HttpFieldPathValueSecretManagerAzureSecretPtrInput `pulumi:"azureSecret"`
+	// A GCP Secret Manager secret version. Set exactly one of `awsSecret`, `gcpSecret` or `azureSecret`.
+	GcpSecret NativeUserV3HttpFieldPathValueSecretManagerGcpSecretPtrInput `pulumi:"gcpSecret"`
+}
+
+func (NativeUserV3HttpFieldPathValueSecretManagerArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NativeUserV3HttpFieldPathValueSecretManager)(nil)).Elem()
+}
+
+func (i NativeUserV3HttpFieldPathValueSecretManagerArgs) ToNativeUserV3HttpFieldPathValueSecretManagerOutput() NativeUserV3HttpFieldPathValueSecretManagerOutput {
+	return i.ToNativeUserV3HttpFieldPathValueSecretManagerOutputWithContext(context.Background())
+}
+
+func (i NativeUserV3HttpFieldPathValueSecretManagerArgs) ToNativeUserV3HttpFieldPathValueSecretManagerOutputWithContext(ctx context.Context) NativeUserV3HttpFieldPathValueSecretManagerOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NativeUserV3HttpFieldPathValueSecretManagerOutput)
+}
+
+func (i NativeUserV3HttpFieldPathValueSecretManagerArgs) ToNativeUserV3HttpFieldPathValueSecretManagerPtrOutput() NativeUserV3HttpFieldPathValueSecretManagerPtrOutput {
+	return i.ToNativeUserV3HttpFieldPathValueSecretManagerPtrOutputWithContext(context.Background())
+}
+
+func (i NativeUserV3HttpFieldPathValueSecretManagerArgs) ToNativeUserV3HttpFieldPathValueSecretManagerPtrOutputWithContext(ctx context.Context) NativeUserV3HttpFieldPathValueSecretManagerPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NativeUserV3HttpFieldPathValueSecretManagerOutput).ToNativeUserV3HttpFieldPathValueSecretManagerPtrOutputWithContext(ctx)
+}
+
+// NativeUserV3HttpFieldPathValueSecretManagerPtrInput is an input type that accepts NativeUserV3HttpFieldPathValueSecretManagerArgs, NativeUserV3HttpFieldPathValueSecretManagerPtr and NativeUserV3HttpFieldPathValueSecretManagerPtrOutput values.
+// You can construct a concrete instance of `NativeUserV3HttpFieldPathValueSecretManagerPtrInput` via:
+//
+//	        NativeUserV3HttpFieldPathValueSecretManagerArgs{...}
+//
+//	or:
+//
+//	        nil
+type NativeUserV3HttpFieldPathValueSecretManagerPtrInput interface {
+	pulumi.Input
+
+	ToNativeUserV3HttpFieldPathValueSecretManagerPtrOutput() NativeUserV3HttpFieldPathValueSecretManagerPtrOutput
+	ToNativeUserV3HttpFieldPathValueSecretManagerPtrOutputWithContext(context.Context) NativeUserV3HttpFieldPathValueSecretManagerPtrOutput
+}
+
+type nativeUserV3HttpFieldPathValueSecretManagerPtrType NativeUserV3HttpFieldPathValueSecretManagerArgs
+
+func NativeUserV3HttpFieldPathValueSecretManagerPtr(v *NativeUserV3HttpFieldPathValueSecretManagerArgs) NativeUserV3HttpFieldPathValueSecretManagerPtrInput {
+	return (*nativeUserV3HttpFieldPathValueSecretManagerPtrType)(v)
+}
+
+func (*nativeUserV3HttpFieldPathValueSecretManagerPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NativeUserV3HttpFieldPathValueSecretManager)(nil)).Elem()
+}
+
+func (i *nativeUserV3HttpFieldPathValueSecretManagerPtrType) ToNativeUserV3HttpFieldPathValueSecretManagerPtrOutput() NativeUserV3HttpFieldPathValueSecretManagerPtrOutput {
+	return i.ToNativeUserV3HttpFieldPathValueSecretManagerPtrOutputWithContext(context.Background())
+}
+
+func (i *nativeUserV3HttpFieldPathValueSecretManagerPtrType) ToNativeUserV3HttpFieldPathValueSecretManagerPtrOutputWithContext(ctx context.Context) NativeUserV3HttpFieldPathValueSecretManagerPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NativeUserV3HttpFieldPathValueSecretManagerPtrOutput)
+}
+
+type NativeUserV3HttpFieldPathValueSecretManagerOutput struct{ *pulumi.OutputState }
+
+func (NativeUserV3HttpFieldPathValueSecretManagerOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NativeUserV3HttpFieldPathValueSecretManager)(nil)).Elem()
+}
+
+func (o NativeUserV3HttpFieldPathValueSecretManagerOutput) ToNativeUserV3HttpFieldPathValueSecretManagerOutput() NativeUserV3HttpFieldPathValueSecretManagerOutput {
+	return o
+}
+
+func (o NativeUserV3HttpFieldPathValueSecretManagerOutput) ToNativeUserV3HttpFieldPathValueSecretManagerOutputWithContext(ctx context.Context) NativeUserV3HttpFieldPathValueSecretManagerOutput {
+	return o
+}
+
+func (o NativeUserV3HttpFieldPathValueSecretManagerOutput) ToNativeUserV3HttpFieldPathValueSecretManagerPtrOutput() NativeUserV3HttpFieldPathValueSecretManagerPtrOutput {
+	return o.ToNativeUserV3HttpFieldPathValueSecretManagerPtrOutputWithContext(context.Background())
+}
+
+func (o NativeUserV3HttpFieldPathValueSecretManagerOutput) ToNativeUserV3HttpFieldPathValueSecretManagerPtrOutputWithContext(ctx context.Context) NativeUserV3HttpFieldPathValueSecretManagerPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NativeUserV3HttpFieldPathValueSecretManager) *NativeUserV3HttpFieldPathValueSecretManager {
+		return &v
+	}).(NativeUserV3HttpFieldPathValueSecretManagerPtrOutput)
+}
+
+// An AWS Secrets Manager secret. Set exactly one of `awsSecret`, `gcpSecret` or `azureSecret`.
+func (o NativeUserV3HttpFieldPathValueSecretManagerOutput) AwsSecret() NativeUserV3HttpFieldPathValueSecretManagerAwsSecretPtrOutput {
+	return o.ApplyT(func(v NativeUserV3HttpFieldPathValueSecretManager) *NativeUserV3HttpFieldPathValueSecretManagerAwsSecret {
+		return v.AwsSecret
+	}).(NativeUserV3HttpFieldPathValueSecretManagerAwsSecretPtrOutput)
+}
+
+// An Azure Key Vault secret. Set exactly one of `awsSecret`, `gcpSecret` or `azureSecret`.
+func (o NativeUserV3HttpFieldPathValueSecretManagerOutput) AzureSecret() NativeUserV3HttpFieldPathValueSecretManagerAzureSecretPtrOutput {
+	return o.ApplyT(func(v NativeUserV3HttpFieldPathValueSecretManager) *NativeUserV3HttpFieldPathValueSecretManagerAzureSecret {
+		return v.AzureSecret
+	}).(NativeUserV3HttpFieldPathValueSecretManagerAzureSecretPtrOutput)
+}
+
+// A GCP Secret Manager secret version. Set exactly one of `awsSecret`, `gcpSecret` or `azureSecret`.
+func (o NativeUserV3HttpFieldPathValueSecretManagerOutput) GcpSecret() NativeUserV3HttpFieldPathValueSecretManagerGcpSecretPtrOutput {
+	return o.ApplyT(func(v NativeUserV3HttpFieldPathValueSecretManager) *NativeUserV3HttpFieldPathValueSecretManagerGcpSecret {
+		return v.GcpSecret
+	}).(NativeUserV3HttpFieldPathValueSecretManagerGcpSecretPtrOutput)
+}
+
+type NativeUserV3HttpFieldPathValueSecretManagerPtrOutput struct{ *pulumi.OutputState }
+
+func (NativeUserV3HttpFieldPathValueSecretManagerPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NativeUserV3HttpFieldPathValueSecretManager)(nil)).Elem()
+}
+
+func (o NativeUserV3HttpFieldPathValueSecretManagerPtrOutput) ToNativeUserV3HttpFieldPathValueSecretManagerPtrOutput() NativeUserV3HttpFieldPathValueSecretManagerPtrOutput {
+	return o
+}
+
+func (o NativeUserV3HttpFieldPathValueSecretManagerPtrOutput) ToNativeUserV3HttpFieldPathValueSecretManagerPtrOutputWithContext(ctx context.Context) NativeUserV3HttpFieldPathValueSecretManagerPtrOutput {
+	return o
+}
+
+func (o NativeUserV3HttpFieldPathValueSecretManagerPtrOutput) Elem() NativeUserV3HttpFieldPathValueSecretManagerOutput {
+	return o.ApplyT(func(v *NativeUserV3HttpFieldPathValueSecretManager) NativeUserV3HttpFieldPathValueSecretManager {
+		if v != nil {
+			return *v
+		}
+		var ret NativeUserV3HttpFieldPathValueSecretManager
+		return ret
+	}).(NativeUserV3HttpFieldPathValueSecretManagerOutput)
+}
+
+// An AWS Secrets Manager secret. Set exactly one of `awsSecret`, `gcpSecret` or `azureSecret`.
+func (o NativeUserV3HttpFieldPathValueSecretManagerPtrOutput) AwsSecret() NativeUserV3HttpFieldPathValueSecretManagerAwsSecretPtrOutput {
+	return o.ApplyT(func(v *NativeUserV3HttpFieldPathValueSecretManager) *NativeUserV3HttpFieldPathValueSecretManagerAwsSecret {
+		if v == nil {
+			return nil
+		}
+		return v.AwsSecret
+	}).(NativeUserV3HttpFieldPathValueSecretManagerAwsSecretPtrOutput)
+}
+
+// An Azure Key Vault secret. Set exactly one of `awsSecret`, `gcpSecret` or `azureSecret`.
+func (o NativeUserV3HttpFieldPathValueSecretManagerPtrOutput) AzureSecret() NativeUserV3HttpFieldPathValueSecretManagerAzureSecretPtrOutput {
+	return o.ApplyT(func(v *NativeUserV3HttpFieldPathValueSecretManager) *NativeUserV3HttpFieldPathValueSecretManagerAzureSecret {
+		if v == nil {
+			return nil
+		}
+		return v.AzureSecret
+	}).(NativeUserV3HttpFieldPathValueSecretManagerAzureSecretPtrOutput)
+}
+
+// A GCP Secret Manager secret version. Set exactly one of `awsSecret`, `gcpSecret` or `azureSecret`.
+func (o NativeUserV3HttpFieldPathValueSecretManagerPtrOutput) GcpSecret() NativeUserV3HttpFieldPathValueSecretManagerGcpSecretPtrOutput {
+	return o.ApplyT(func(v *NativeUserV3HttpFieldPathValueSecretManager) *NativeUserV3HttpFieldPathValueSecretManagerGcpSecret {
+		if v == nil {
+			return nil
+		}
+		return v.GcpSecret
+	}).(NativeUserV3HttpFieldPathValueSecretManagerGcpSecretPtrOutput)
+}
+
+type NativeUserV3HttpFieldPathValueSecretManagerAwsSecret struct {
+	// The ARN of the secret. Use the extended form `<arn>:<json-key>:<version-stage>:<version-id>`, as in ECS task definitions, to select a JSON key or a version.
+	Arn string `pulumi:"arn"`
+}
+
+// NativeUserV3HttpFieldPathValueSecretManagerAwsSecretInput is an input type that accepts NativeUserV3HttpFieldPathValueSecretManagerAwsSecretArgs and NativeUserV3HttpFieldPathValueSecretManagerAwsSecretOutput values.
+// You can construct a concrete instance of `NativeUserV3HttpFieldPathValueSecretManagerAwsSecretInput` via:
+//
+//	NativeUserV3HttpFieldPathValueSecretManagerAwsSecretArgs{...}
+type NativeUserV3HttpFieldPathValueSecretManagerAwsSecretInput interface {
+	pulumi.Input
+
+	ToNativeUserV3HttpFieldPathValueSecretManagerAwsSecretOutput() NativeUserV3HttpFieldPathValueSecretManagerAwsSecretOutput
+	ToNativeUserV3HttpFieldPathValueSecretManagerAwsSecretOutputWithContext(context.Context) NativeUserV3HttpFieldPathValueSecretManagerAwsSecretOutput
+}
+
+type NativeUserV3HttpFieldPathValueSecretManagerAwsSecretArgs struct {
+	// The ARN of the secret. Use the extended form `<arn>:<json-key>:<version-stage>:<version-id>`, as in ECS task definitions, to select a JSON key or a version.
+	Arn pulumi.StringInput `pulumi:"arn"`
+}
+
+func (NativeUserV3HttpFieldPathValueSecretManagerAwsSecretArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NativeUserV3HttpFieldPathValueSecretManagerAwsSecret)(nil)).Elem()
+}
+
+func (i NativeUserV3HttpFieldPathValueSecretManagerAwsSecretArgs) ToNativeUserV3HttpFieldPathValueSecretManagerAwsSecretOutput() NativeUserV3HttpFieldPathValueSecretManagerAwsSecretOutput {
+	return i.ToNativeUserV3HttpFieldPathValueSecretManagerAwsSecretOutputWithContext(context.Background())
+}
+
+func (i NativeUserV3HttpFieldPathValueSecretManagerAwsSecretArgs) ToNativeUserV3HttpFieldPathValueSecretManagerAwsSecretOutputWithContext(ctx context.Context) NativeUserV3HttpFieldPathValueSecretManagerAwsSecretOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NativeUserV3HttpFieldPathValueSecretManagerAwsSecretOutput)
+}
+
+func (i NativeUserV3HttpFieldPathValueSecretManagerAwsSecretArgs) ToNativeUserV3HttpFieldPathValueSecretManagerAwsSecretPtrOutput() NativeUserV3HttpFieldPathValueSecretManagerAwsSecretPtrOutput {
+	return i.ToNativeUserV3HttpFieldPathValueSecretManagerAwsSecretPtrOutputWithContext(context.Background())
+}
+
+func (i NativeUserV3HttpFieldPathValueSecretManagerAwsSecretArgs) ToNativeUserV3HttpFieldPathValueSecretManagerAwsSecretPtrOutputWithContext(ctx context.Context) NativeUserV3HttpFieldPathValueSecretManagerAwsSecretPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NativeUserV3HttpFieldPathValueSecretManagerAwsSecretOutput).ToNativeUserV3HttpFieldPathValueSecretManagerAwsSecretPtrOutputWithContext(ctx)
+}
+
+// NativeUserV3HttpFieldPathValueSecretManagerAwsSecretPtrInput is an input type that accepts NativeUserV3HttpFieldPathValueSecretManagerAwsSecretArgs, NativeUserV3HttpFieldPathValueSecretManagerAwsSecretPtr and NativeUserV3HttpFieldPathValueSecretManagerAwsSecretPtrOutput values.
+// You can construct a concrete instance of `NativeUserV3HttpFieldPathValueSecretManagerAwsSecretPtrInput` via:
+//
+//	        NativeUserV3HttpFieldPathValueSecretManagerAwsSecretArgs{...}
+//
+//	or:
+//
+//	        nil
+type NativeUserV3HttpFieldPathValueSecretManagerAwsSecretPtrInput interface {
+	pulumi.Input
+
+	ToNativeUserV3HttpFieldPathValueSecretManagerAwsSecretPtrOutput() NativeUserV3HttpFieldPathValueSecretManagerAwsSecretPtrOutput
+	ToNativeUserV3HttpFieldPathValueSecretManagerAwsSecretPtrOutputWithContext(context.Context) NativeUserV3HttpFieldPathValueSecretManagerAwsSecretPtrOutput
+}
+
+type nativeUserV3HttpFieldPathValueSecretManagerAwsSecretPtrType NativeUserV3HttpFieldPathValueSecretManagerAwsSecretArgs
+
+func NativeUserV3HttpFieldPathValueSecretManagerAwsSecretPtr(v *NativeUserV3HttpFieldPathValueSecretManagerAwsSecretArgs) NativeUserV3HttpFieldPathValueSecretManagerAwsSecretPtrInput {
+	return (*nativeUserV3HttpFieldPathValueSecretManagerAwsSecretPtrType)(v)
+}
+
+func (*nativeUserV3HttpFieldPathValueSecretManagerAwsSecretPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NativeUserV3HttpFieldPathValueSecretManagerAwsSecret)(nil)).Elem()
+}
+
+func (i *nativeUserV3HttpFieldPathValueSecretManagerAwsSecretPtrType) ToNativeUserV3HttpFieldPathValueSecretManagerAwsSecretPtrOutput() NativeUserV3HttpFieldPathValueSecretManagerAwsSecretPtrOutput {
+	return i.ToNativeUserV3HttpFieldPathValueSecretManagerAwsSecretPtrOutputWithContext(context.Background())
+}
+
+func (i *nativeUserV3HttpFieldPathValueSecretManagerAwsSecretPtrType) ToNativeUserV3HttpFieldPathValueSecretManagerAwsSecretPtrOutputWithContext(ctx context.Context) NativeUserV3HttpFieldPathValueSecretManagerAwsSecretPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NativeUserV3HttpFieldPathValueSecretManagerAwsSecretPtrOutput)
+}
+
+type NativeUserV3HttpFieldPathValueSecretManagerAwsSecretOutput struct{ *pulumi.OutputState }
+
+func (NativeUserV3HttpFieldPathValueSecretManagerAwsSecretOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NativeUserV3HttpFieldPathValueSecretManagerAwsSecret)(nil)).Elem()
+}
+
+func (o NativeUserV3HttpFieldPathValueSecretManagerAwsSecretOutput) ToNativeUserV3HttpFieldPathValueSecretManagerAwsSecretOutput() NativeUserV3HttpFieldPathValueSecretManagerAwsSecretOutput {
+	return o
+}
+
+func (o NativeUserV3HttpFieldPathValueSecretManagerAwsSecretOutput) ToNativeUserV3HttpFieldPathValueSecretManagerAwsSecretOutputWithContext(ctx context.Context) NativeUserV3HttpFieldPathValueSecretManagerAwsSecretOutput {
+	return o
+}
+
+func (o NativeUserV3HttpFieldPathValueSecretManagerAwsSecretOutput) ToNativeUserV3HttpFieldPathValueSecretManagerAwsSecretPtrOutput() NativeUserV3HttpFieldPathValueSecretManagerAwsSecretPtrOutput {
+	return o.ToNativeUserV3HttpFieldPathValueSecretManagerAwsSecretPtrOutputWithContext(context.Background())
+}
+
+func (o NativeUserV3HttpFieldPathValueSecretManagerAwsSecretOutput) ToNativeUserV3HttpFieldPathValueSecretManagerAwsSecretPtrOutputWithContext(ctx context.Context) NativeUserV3HttpFieldPathValueSecretManagerAwsSecretPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NativeUserV3HttpFieldPathValueSecretManagerAwsSecret) *NativeUserV3HttpFieldPathValueSecretManagerAwsSecret {
+		return &v
+	}).(NativeUserV3HttpFieldPathValueSecretManagerAwsSecretPtrOutput)
+}
+
+// The ARN of the secret. Use the extended form `<arn>:<json-key>:<version-stage>:<version-id>`, as in ECS task definitions, to select a JSON key or a version.
+func (o NativeUserV3HttpFieldPathValueSecretManagerAwsSecretOutput) Arn() pulumi.StringOutput {
+	return o.ApplyT(func(v NativeUserV3HttpFieldPathValueSecretManagerAwsSecret) string { return v.Arn }).(pulumi.StringOutput)
+}
+
+type NativeUserV3HttpFieldPathValueSecretManagerAwsSecretPtrOutput struct{ *pulumi.OutputState }
+
+func (NativeUserV3HttpFieldPathValueSecretManagerAwsSecretPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NativeUserV3HttpFieldPathValueSecretManagerAwsSecret)(nil)).Elem()
+}
+
+func (o NativeUserV3HttpFieldPathValueSecretManagerAwsSecretPtrOutput) ToNativeUserV3HttpFieldPathValueSecretManagerAwsSecretPtrOutput() NativeUserV3HttpFieldPathValueSecretManagerAwsSecretPtrOutput {
+	return o
+}
+
+func (o NativeUserV3HttpFieldPathValueSecretManagerAwsSecretPtrOutput) ToNativeUserV3HttpFieldPathValueSecretManagerAwsSecretPtrOutputWithContext(ctx context.Context) NativeUserV3HttpFieldPathValueSecretManagerAwsSecretPtrOutput {
+	return o
+}
+
+func (o NativeUserV3HttpFieldPathValueSecretManagerAwsSecretPtrOutput) Elem() NativeUserV3HttpFieldPathValueSecretManagerAwsSecretOutput {
+	return o.ApplyT(func(v *NativeUserV3HttpFieldPathValueSecretManagerAwsSecret) NativeUserV3HttpFieldPathValueSecretManagerAwsSecret {
+		if v != nil {
+			return *v
+		}
+		var ret NativeUserV3HttpFieldPathValueSecretManagerAwsSecret
+		return ret
+	}).(NativeUserV3HttpFieldPathValueSecretManagerAwsSecretOutput)
+}
+
+// The ARN of the secret. Use the extended form `<arn>:<json-key>:<version-stage>:<version-id>`, as in ECS task definitions, to select a JSON key or a version.
+func (o NativeUserV3HttpFieldPathValueSecretManagerAwsSecretPtrOutput) Arn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NativeUserV3HttpFieldPathValueSecretManagerAwsSecret) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Arn
+	}).(pulumi.StringPtrOutput)
+}
+
+type NativeUserV3HttpFieldPathValueSecretManagerAzureSecret struct {
+	// The secret identifier, as `https://<vault-name>.vault.azure.net/secrets/<name>[/<version>]`. Omitting the version reads the latest version.
+	Url string `pulumi:"url"`
+}
+
+// NativeUserV3HttpFieldPathValueSecretManagerAzureSecretInput is an input type that accepts NativeUserV3HttpFieldPathValueSecretManagerAzureSecretArgs and NativeUserV3HttpFieldPathValueSecretManagerAzureSecretOutput values.
+// You can construct a concrete instance of `NativeUserV3HttpFieldPathValueSecretManagerAzureSecretInput` via:
+//
+//	NativeUserV3HttpFieldPathValueSecretManagerAzureSecretArgs{...}
+type NativeUserV3HttpFieldPathValueSecretManagerAzureSecretInput interface {
+	pulumi.Input
+
+	ToNativeUserV3HttpFieldPathValueSecretManagerAzureSecretOutput() NativeUserV3HttpFieldPathValueSecretManagerAzureSecretOutput
+	ToNativeUserV3HttpFieldPathValueSecretManagerAzureSecretOutputWithContext(context.Context) NativeUserV3HttpFieldPathValueSecretManagerAzureSecretOutput
+}
+
+type NativeUserV3HttpFieldPathValueSecretManagerAzureSecretArgs struct {
+	// The secret identifier, as `https://<vault-name>.vault.azure.net/secrets/<name>[/<version>]`. Omitting the version reads the latest version.
+	Url pulumi.StringInput `pulumi:"url"`
+}
+
+func (NativeUserV3HttpFieldPathValueSecretManagerAzureSecretArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NativeUserV3HttpFieldPathValueSecretManagerAzureSecret)(nil)).Elem()
+}
+
+func (i NativeUserV3HttpFieldPathValueSecretManagerAzureSecretArgs) ToNativeUserV3HttpFieldPathValueSecretManagerAzureSecretOutput() NativeUserV3HttpFieldPathValueSecretManagerAzureSecretOutput {
+	return i.ToNativeUserV3HttpFieldPathValueSecretManagerAzureSecretOutputWithContext(context.Background())
+}
+
+func (i NativeUserV3HttpFieldPathValueSecretManagerAzureSecretArgs) ToNativeUserV3HttpFieldPathValueSecretManagerAzureSecretOutputWithContext(ctx context.Context) NativeUserV3HttpFieldPathValueSecretManagerAzureSecretOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NativeUserV3HttpFieldPathValueSecretManagerAzureSecretOutput)
+}
+
+func (i NativeUserV3HttpFieldPathValueSecretManagerAzureSecretArgs) ToNativeUserV3HttpFieldPathValueSecretManagerAzureSecretPtrOutput() NativeUserV3HttpFieldPathValueSecretManagerAzureSecretPtrOutput {
+	return i.ToNativeUserV3HttpFieldPathValueSecretManagerAzureSecretPtrOutputWithContext(context.Background())
+}
+
+func (i NativeUserV3HttpFieldPathValueSecretManagerAzureSecretArgs) ToNativeUserV3HttpFieldPathValueSecretManagerAzureSecretPtrOutputWithContext(ctx context.Context) NativeUserV3HttpFieldPathValueSecretManagerAzureSecretPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NativeUserV3HttpFieldPathValueSecretManagerAzureSecretOutput).ToNativeUserV3HttpFieldPathValueSecretManagerAzureSecretPtrOutputWithContext(ctx)
+}
+
+// NativeUserV3HttpFieldPathValueSecretManagerAzureSecretPtrInput is an input type that accepts NativeUserV3HttpFieldPathValueSecretManagerAzureSecretArgs, NativeUserV3HttpFieldPathValueSecretManagerAzureSecretPtr and NativeUserV3HttpFieldPathValueSecretManagerAzureSecretPtrOutput values.
+// You can construct a concrete instance of `NativeUserV3HttpFieldPathValueSecretManagerAzureSecretPtrInput` via:
+//
+//	        NativeUserV3HttpFieldPathValueSecretManagerAzureSecretArgs{...}
+//
+//	or:
+//
+//	        nil
+type NativeUserV3HttpFieldPathValueSecretManagerAzureSecretPtrInput interface {
+	pulumi.Input
+
+	ToNativeUserV3HttpFieldPathValueSecretManagerAzureSecretPtrOutput() NativeUserV3HttpFieldPathValueSecretManagerAzureSecretPtrOutput
+	ToNativeUserV3HttpFieldPathValueSecretManagerAzureSecretPtrOutputWithContext(context.Context) NativeUserV3HttpFieldPathValueSecretManagerAzureSecretPtrOutput
+}
+
+type nativeUserV3HttpFieldPathValueSecretManagerAzureSecretPtrType NativeUserV3HttpFieldPathValueSecretManagerAzureSecretArgs
+
+func NativeUserV3HttpFieldPathValueSecretManagerAzureSecretPtr(v *NativeUserV3HttpFieldPathValueSecretManagerAzureSecretArgs) NativeUserV3HttpFieldPathValueSecretManagerAzureSecretPtrInput {
+	return (*nativeUserV3HttpFieldPathValueSecretManagerAzureSecretPtrType)(v)
+}
+
+func (*nativeUserV3HttpFieldPathValueSecretManagerAzureSecretPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NativeUserV3HttpFieldPathValueSecretManagerAzureSecret)(nil)).Elem()
+}
+
+func (i *nativeUserV3HttpFieldPathValueSecretManagerAzureSecretPtrType) ToNativeUserV3HttpFieldPathValueSecretManagerAzureSecretPtrOutput() NativeUserV3HttpFieldPathValueSecretManagerAzureSecretPtrOutput {
+	return i.ToNativeUserV3HttpFieldPathValueSecretManagerAzureSecretPtrOutputWithContext(context.Background())
+}
+
+func (i *nativeUserV3HttpFieldPathValueSecretManagerAzureSecretPtrType) ToNativeUserV3HttpFieldPathValueSecretManagerAzureSecretPtrOutputWithContext(ctx context.Context) NativeUserV3HttpFieldPathValueSecretManagerAzureSecretPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NativeUserV3HttpFieldPathValueSecretManagerAzureSecretPtrOutput)
+}
+
+type NativeUserV3HttpFieldPathValueSecretManagerAzureSecretOutput struct{ *pulumi.OutputState }
+
+func (NativeUserV3HttpFieldPathValueSecretManagerAzureSecretOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NativeUserV3HttpFieldPathValueSecretManagerAzureSecret)(nil)).Elem()
+}
+
+func (o NativeUserV3HttpFieldPathValueSecretManagerAzureSecretOutput) ToNativeUserV3HttpFieldPathValueSecretManagerAzureSecretOutput() NativeUserV3HttpFieldPathValueSecretManagerAzureSecretOutput {
+	return o
+}
+
+func (o NativeUserV3HttpFieldPathValueSecretManagerAzureSecretOutput) ToNativeUserV3HttpFieldPathValueSecretManagerAzureSecretOutputWithContext(ctx context.Context) NativeUserV3HttpFieldPathValueSecretManagerAzureSecretOutput {
+	return o
+}
+
+func (o NativeUserV3HttpFieldPathValueSecretManagerAzureSecretOutput) ToNativeUserV3HttpFieldPathValueSecretManagerAzureSecretPtrOutput() NativeUserV3HttpFieldPathValueSecretManagerAzureSecretPtrOutput {
+	return o.ToNativeUserV3HttpFieldPathValueSecretManagerAzureSecretPtrOutputWithContext(context.Background())
+}
+
+func (o NativeUserV3HttpFieldPathValueSecretManagerAzureSecretOutput) ToNativeUserV3HttpFieldPathValueSecretManagerAzureSecretPtrOutputWithContext(ctx context.Context) NativeUserV3HttpFieldPathValueSecretManagerAzureSecretPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NativeUserV3HttpFieldPathValueSecretManagerAzureSecret) *NativeUserV3HttpFieldPathValueSecretManagerAzureSecret {
+		return &v
+	}).(NativeUserV3HttpFieldPathValueSecretManagerAzureSecretPtrOutput)
+}
+
+// The secret identifier, as `https://<vault-name>.vault.azure.net/secrets/<name>[/<version>]`. Omitting the version reads the latest version.
+func (o NativeUserV3HttpFieldPathValueSecretManagerAzureSecretOutput) Url() pulumi.StringOutput {
+	return o.ApplyT(func(v NativeUserV3HttpFieldPathValueSecretManagerAzureSecret) string { return v.Url }).(pulumi.StringOutput)
+}
+
+type NativeUserV3HttpFieldPathValueSecretManagerAzureSecretPtrOutput struct{ *pulumi.OutputState }
+
+func (NativeUserV3HttpFieldPathValueSecretManagerAzureSecretPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NativeUserV3HttpFieldPathValueSecretManagerAzureSecret)(nil)).Elem()
+}
+
+func (o NativeUserV3HttpFieldPathValueSecretManagerAzureSecretPtrOutput) ToNativeUserV3HttpFieldPathValueSecretManagerAzureSecretPtrOutput() NativeUserV3HttpFieldPathValueSecretManagerAzureSecretPtrOutput {
+	return o
+}
+
+func (o NativeUserV3HttpFieldPathValueSecretManagerAzureSecretPtrOutput) ToNativeUserV3HttpFieldPathValueSecretManagerAzureSecretPtrOutputWithContext(ctx context.Context) NativeUserV3HttpFieldPathValueSecretManagerAzureSecretPtrOutput {
+	return o
+}
+
+func (o NativeUserV3HttpFieldPathValueSecretManagerAzureSecretPtrOutput) Elem() NativeUserV3HttpFieldPathValueSecretManagerAzureSecretOutput {
+	return o.ApplyT(func(v *NativeUserV3HttpFieldPathValueSecretManagerAzureSecret) NativeUserV3HttpFieldPathValueSecretManagerAzureSecret {
+		if v != nil {
+			return *v
+		}
+		var ret NativeUserV3HttpFieldPathValueSecretManagerAzureSecret
+		return ret
+	}).(NativeUserV3HttpFieldPathValueSecretManagerAzureSecretOutput)
+}
+
+// The secret identifier, as `https://<vault-name>.vault.azure.net/secrets/<name>[/<version>]`. Omitting the version reads the latest version.
+func (o NativeUserV3HttpFieldPathValueSecretManagerAzureSecretPtrOutput) Url() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NativeUserV3HttpFieldPathValueSecretManagerAzureSecret) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Url
+	}).(pulumi.StringPtrOutput)
+}
+
+type NativeUserV3HttpFieldPathValueSecretManagerGcpSecret struct {
+	// The resource name of the secret version, as `projects/*/secrets/*/versions/*` or `projects/*/locations/*/secrets/*/versions/*`.
+	Name string `pulumi:"name"`
+}
+
+// NativeUserV3HttpFieldPathValueSecretManagerGcpSecretInput is an input type that accepts NativeUserV3HttpFieldPathValueSecretManagerGcpSecretArgs and NativeUserV3HttpFieldPathValueSecretManagerGcpSecretOutput values.
+// You can construct a concrete instance of `NativeUserV3HttpFieldPathValueSecretManagerGcpSecretInput` via:
+//
+//	NativeUserV3HttpFieldPathValueSecretManagerGcpSecretArgs{...}
+type NativeUserV3HttpFieldPathValueSecretManagerGcpSecretInput interface {
+	pulumi.Input
+
+	ToNativeUserV3HttpFieldPathValueSecretManagerGcpSecretOutput() NativeUserV3HttpFieldPathValueSecretManagerGcpSecretOutput
+	ToNativeUserV3HttpFieldPathValueSecretManagerGcpSecretOutputWithContext(context.Context) NativeUserV3HttpFieldPathValueSecretManagerGcpSecretOutput
+}
+
+type NativeUserV3HttpFieldPathValueSecretManagerGcpSecretArgs struct {
+	// The resource name of the secret version, as `projects/*/secrets/*/versions/*` or `projects/*/locations/*/secrets/*/versions/*`.
+	Name pulumi.StringInput `pulumi:"name"`
+}
+
+func (NativeUserV3HttpFieldPathValueSecretManagerGcpSecretArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NativeUserV3HttpFieldPathValueSecretManagerGcpSecret)(nil)).Elem()
+}
+
+func (i NativeUserV3HttpFieldPathValueSecretManagerGcpSecretArgs) ToNativeUserV3HttpFieldPathValueSecretManagerGcpSecretOutput() NativeUserV3HttpFieldPathValueSecretManagerGcpSecretOutput {
+	return i.ToNativeUserV3HttpFieldPathValueSecretManagerGcpSecretOutputWithContext(context.Background())
+}
+
+func (i NativeUserV3HttpFieldPathValueSecretManagerGcpSecretArgs) ToNativeUserV3HttpFieldPathValueSecretManagerGcpSecretOutputWithContext(ctx context.Context) NativeUserV3HttpFieldPathValueSecretManagerGcpSecretOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NativeUserV3HttpFieldPathValueSecretManagerGcpSecretOutput)
+}
+
+func (i NativeUserV3HttpFieldPathValueSecretManagerGcpSecretArgs) ToNativeUserV3HttpFieldPathValueSecretManagerGcpSecretPtrOutput() NativeUserV3HttpFieldPathValueSecretManagerGcpSecretPtrOutput {
+	return i.ToNativeUserV3HttpFieldPathValueSecretManagerGcpSecretPtrOutputWithContext(context.Background())
+}
+
+func (i NativeUserV3HttpFieldPathValueSecretManagerGcpSecretArgs) ToNativeUserV3HttpFieldPathValueSecretManagerGcpSecretPtrOutputWithContext(ctx context.Context) NativeUserV3HttpFieldPathValueSecretManagerGcpSecretPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NativeUserV3HttpFieldPathValueSecretManagerGcpSecretOutput).ToNativeUserV3HttpFieldPathValueSecretManagerGcpSecretPtrOutputWithContext(ctx)
+}
+
+// NativeUserV3HttpFieldPathValueSecretManagerGcpSecretPtrInput is an input type that accepts NativeUserV3HttpFieldPathValueSecretManagerGcpSecretArgs, NativeUserV3HttpFieldPathValueSecretManagerGcpSecretPtr and NativeUserV3HttpFieldPathValueSecretManagerGcpSecretPtrOutput values.
+// You can construct a concrete instance of `NativeUserV3HttpFieldPathValueSecretManagerGcpSecretPtrInput` via:
+//
+//	        NativeUserV3HttpFieldPathValueSecretManagerGcpSecretArgs{...}
+//
+//	or:
+//
+//	        nil
+type NativeUserV3HttpFieldPathValueSecretManagerGcpSecretPtrInput interface {
+	pulumi.Input
+
+	ToNativeUserV3HttpFieldPathValueSecretManagerGcpSecretPtrOutput() NativeUserV3HttpFieldPathValueSecretManagerGcpSecretPtrOutput
+	ToNativeUserV3HttpFieldPathValueSecretManagerGcpSecretPtrOutputWithContext(context.Context) NativeUserV3HttpFieldPathValueSecretManagerGcpSecretPtrOutput
+}
+
+type nativeUserV3HttpFieldPathValueSecretManagerGcpSecretPtrType NativeUserV3HttpFieldPathValueSecretManagerGcpSecretArgs
+
+func NativeUserV3HttpFieldPathValueSecretManagerGcpSecretPtr(v *NativeUserV3HttpFieldPathValueSecretManagerGcpSecretArgs) NativeUserV3HttpFieldPathValueSecretManagerGcpSecretPtrInput {
+	return (*nativeUserV3HttpFieldPathValueSecretManagerGcpSecretPtrType)(v)
+}
+
+func (*nativeUserV3HttpFieldPathValueSecretManagerGcpSecretPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NativeUserV3HttpFieldPathValueSecretManagerGcpSecret)(nil)).Elem()
+}
+
+func (i *nativeUserV3HttpFieldPathValueSecretManagerGcpSecretPtrType) ToNativeUserV3HttpFieldPathValueSecretManagerGcpSecretPtrOutput() NativeUserV3HttpFieldPathValueSecretManagerGcpSecretPtrOutput {
+	return i.ToNativeUserV3HttpFieldPathValueSecretManagerGcpSecretPtrOutputWithContext(context.Background())
+}
+
+func (i *nativeUserV3HttpFieldPathValueSecretManagerGcpSecretPtrType) ToNativeUserV3HttpFieldPathValueSecretManagerGcpSecretPtrOutputWithContext(ctx context.Context) NativeUserV3HttpFieldPathValueSecretManagerGcpSecretPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NativeUserV3HttpFieldPathValueSecretManagerGcpSecretPtrOutput)
+}
+
+type NativeUserV3HttpFieldPathValueSecretManagerGcpSecretOutput struct{ *pulumi.OutputState }
+
+func (NativeUserV3HttpFieldPathValueSecretManagerGcpSecretOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NativeUserV3HttpFieldPathValueSecretManagerGcpSecret)(nil)).Elem()
+}
+
+func (o NativeUserV3HttpFieldPathValueSecretManagerGcpSecretOutput) ToNativeUserV3HttpFieldPathValueSecretManagerGcpSecretOutput() NativeUserV3HttpFieldPathValueSecretManagerGcpSecretOutput {
+	return o
+}
+
+func (o NativeUserV3HttpFieldPathValueSecretManagerGcpSecretOutput) ToNativeUserV3HttpFieldPathValueSecretManagerGcpSecretOutputWithContext(ctx context.Context) NativeUserV3HttpFieldPathValueSecretManagerGcpSecretOutput {
+	return o
+}
+
+func (o NativeUserV3HttpFieldPathValueSecretManagerGcpSecretOutput) ToNativeUserV3HttpFieldPathValueSecretManagerGcpSecretPtrOutput() NativeUserV3HttpFieldPathValueSecretManagerGcpSecretPtrOutput {
+	return o.ToNativeUserV3HttpFieldPathValueSecretManagerGcpSecretPtrOutputWithContext(context.Background())
+}
+
+func (o NativeUserV3HttpFieldPathValueSecretManagerGcpSecretOutput) ToNativeUserV3HttpFieldPathValueSecretManagerGcpSecretPtrOutputWithContext(ctx context.Context) NativeUserV3HttpFieldPathValueSecretManagerGcpSecretPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NativeUserV3HttpFieldPathValueSecretManagerGcpSecret) *NativeUserV3HttpFieldPathValueSecretManagerGcpSecret {
+		return &v
+	}).(NativeUserV3HttpFieldPathValueSecretManagerGcpSecretPtrOutput)
+}
+
+// The resource name of the secret version, as `projects/*/secrets/*/versions/*` or `projects/*/locations/*/secrets/*/versions/*`.
+func (o NativeUserV3HttpFieldPathValueSecretManagerGcpSecretOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v NativeUserV3HttpFieldPathValueSecretManagerGcpSecret) string { return v.Name }).(pulumi.StringOutput)
+}
+
+type NativeUserV3HttpFieldPathValueSecretManagerGcpSecretPtrOutput struct{ *pulumi.OutputState }
+
+func (NativeUserV3HttpFieldPathValueSecretManagerGcpSecretPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NativeUserV3HttpFieldPathValueSecretManagerGcpSecret)(nil)).Elem()
+}
+
+func (o NativeUserV3HttpFieldPathValueSecretManagerGcpSecretPtrOutput) ToNativeUserV3HttpFieldPathValueSecretManagerGcpSecretPtrOutput() NativeUserV3HttpFieldPathValueSecretManagerGcpSecretPtrOutput {
+	return o
+}
+
+func (o NativeUserV3HttpFieldPathValueSecretManagerGcpSecretPtrOutput) ToNativeUserV3HttpFieldPathValueSecretManagerGcpSecretPtrOutputWithContext(ctx context.Context) NativeUserV3HttpFieldPathValueSecretManagerGcpSecretPtrOutput {
+	return o
+}
+
+func (o NativeUserV3HttpFieldPathValueSecretManagerGcpSecretPtrOutput) Elem() NativeUserV3HttpFieldPathValueSecretManagerGcpSecretOutput {
+	return o.ApplyT(func(v *NativeUserV3HttpFieldPathValueSecretManagerGcpSecret) NativeUserV3HttpFieldPathValueSecretManagerGcpSecret {
+		if v != nil {
+			return *v
+		}
+		var ret NativeUserV3HttpFieldPathValueSecretManagerGcpSecret
+		return ret
+	}).(NativeUserV3HttpFieldPathValueSecretManagerGcpSecretOutput)
+}
+
+// The resource name of the secret version, as `projects/*/secrets/*/versions/*` or `projects/*/locations/*/secrets/*/versions/*`.
+func (o NativeUserV3HttpFieldPathValueSecretManagerGcpSecretPtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NativeUserV3HttpFieldPathValueSecretManagerGcpSecret) *string {
 		if v == nil {
 			return nil
 		}
@@ -23393,6 +24369,18 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*NativeUserV3HttpFieldJsonPathValueSecretManagerAzureSecretPtrInput)(nil)).Elem(), NativeUserV3HttpFieldJsonPathValueSecretManagerAzureSecretArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NativeUserV3HttpFieldJsonPathValueSecretManagerGcpSecretInput)(nil)).Elem(), NativeUserV3HttpFieldJsonPathValueSecretManagerGcpSecretArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NativeUserV3HttpFieldJsonPathValueSecretManagerGcpSecretPtrInput)(nil)).Elem(), NativeUserV3HttpFieldJsonPathValueSecretManagerGcpSecretArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NativeUserV3HttpFieldPathInput)(nil)).Elem(), NativeUserV3HttpFieldPathArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NativeUserV3HttpFieldPathPtrInput)(nil)).Elem(), NativeUserV3HttpFieldPathArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NativeUserV3HttpFieldPathValueInput)(nil)).Elem(), NativeUserV3HttpFieldPathValueArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NativeUserV3HttpFieldPathValuePtrInput)(nil)).Elem(), NativeUserV3HttpFieldPathValueArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NativeUserV3HttpFieldPathValueSecretManagerInput)(nil)).Elem(), NativeUserV3HttpFieldPathValueSecretManagerArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NativeUserV3HttpFieldPathValueSecretManagerPtrInput)(nil)).Elem(), NativeUserV3HttpFieldPathValueSecretManagerArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NativeUserV3HttpFieldPathValueSecretManagerAwsSecretInput)(nil)).Elem(), NativeUserV3HttpFieldPathValueSecretManagerAwsSecretArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NativeUserV3HttpFieldPathValueSecretManagerAwsSecretPtrInput)(nil)).Elem(), NativeUserV3HttpFieldPathValueSecretManagerAwsSecretArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NativeUserV3HttpFieldPathValueSecretManagerAzureSecretInput)(nil)).Elem(), NativeUserV3HttpFieldPathValueSecretManagerAzureSecretArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NativeUserV3HttpFieldPathValueSecretManagerAzureSecretPtrInput)(nil)).Elem(), NativeUserV3HttpFieldPathValueSecretManagerAzureSecretArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NativeUserV3HttpFieldPathValueSecretManagerGcpSecretInput)(nil)).Elem(), NativeUserV3HttpFieldPathValueSecretManagerGcpSecretArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NativeUserV3HttpFieldPathValueSecretManagerGcpSecretPtrInput)(nil)).Elem(), NativeUserV3HttpFieldPathValueSecretManagerGcpSecretArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NativeUserV3HttpFieldQueryParamInput)(nil)).Elem(), NativeUserV3HttpFieldQueryParamArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NativeUserV3HttpFieldQueryParamPtrInput)(nil)).Elem(), NativeUserV3HttpFieldQueryParamArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NativeUserV3HttpFieldQueryParamValueInput)(nil)).Elem(), NativeUserV3HttpFieldQueryParamValueArgs{})
@@ -23679,6 +24667,18 @@ func init() {
 	pulumi.RegisterOutputType(NativeUserV3HttpFieldJsonPathValueSecretManagerAzureSecretPtrOutput{})
 	pulumi.RegisterOutputType(NativeUserV3HttpFieldJsonPathValueSecretManagerGcpSecretOutput{})
 	pulumi.RegisterOutputType(NativeUserV3HttpFieldJsonPathValueSecretManagerGcpSecretPtrOutput{})
+	pulumi.RegisterOutputType(NativeUserV3HttpFieldPathOutput{})
+	pulumi.RegisterOutputType(NativeUserV3HttpFieldPathPtrOutput{})
+	pulumi.RegisterOutputType(NativeUserV3HttpFieldPathValueOutput{})
+	pulumi.RegisterOutputType(NativeUserV3HttpFieldPathValuePtrOutput{})
+	pulumi.RegisterOutputType(NativeUserV3HttpFieldPathValueSecretManagerOutput{})
+	pulumi.RegisterOutputType(NativeUserV3HttpFieldPathValueSecretManagerPtrOutput{})
+	pulumi.RegisterOutputType(NativeUserV3HttpFieldPathValueSecretManagerAwsSecretOutput{})
+	pulumi.RegisterOutputType(NativeUserV3HttpFieldPathValueSecretManagerAwsSecretPtrOutput{})
+	pulumi.RegisterOutputType(NativeUserV3HttpFieldPathValueSecretManagerAzureSecretOutput{})
+	pulumi.RegisterOutputType(NativeUserV3HttpFieldPathValueSecretManagerAzureSecretPtrOutput{})
+	pulumi.RegisterOutputType(NativeUserV3HttpFieldPathValueSecretManagerGcpSecretOutput{})
+	pulumi.RegisterOutputType(NativeUserV3HttpFieldPathValueSecretManagerGcpSecretPtrOutput{})
 	pulumi.RegisterOutputType(NativeUserV3HttpFieldQueryParamOutput{})
 	pulumi.RegisterOutputType(NativeUserV3HttpFieldQueryParamPtrOutput{})
 	pulumi.RegisterOutputType(NativeUserV3HttpFieldQueryParamValueOutput{})

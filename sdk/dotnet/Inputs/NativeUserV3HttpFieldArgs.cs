@@ -14,25 +14,31 @@ namespace Formal.Pulumi.Inputs
     public sealed class NativeUserV3HttpFieldArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Overwrite a field in an `application/x-www-form-urlencoded` request body when the client already sent that field. Set exactly one of `Header`, `QueryParam`, `JsonPath`, or `FormField`.
+        /// Overwrite a field in an `application/x-www-form-urlencoded` request body when the client already sent that field. Set exactly one of `Header`, `QueryParam`, `JsonPath`, `FormField`, or `Path`.
         /// </summary>
         [Input("formField")]
         public Input<Inputs.NativeUserV3HttpFieldFormFieldArgs>? FormField { get; set; }
 
         /// <summary>
-        /// Inject the secret as an HTTP request header. Set exactly one of `Header`, `QueryParam`, `JsonPath`, or `FormField`.
+        /// Inject the secret as an HTTP request header. Set exactly one of `Header`, `QueryParam`, `JsonPath`, `FormField`, or `Path`.
         /// </summary>
         [Input("header")]
         public Input<Inputs.NativeUserV3HttpFieldHeaderArgs>? Header { get; set; }
 
         /// <summary>
-        /// Overwrite every match of an RFC 9535 JSONPath in a JSON request body. Leaves the body unchanged when nothing matches. Set exactly one of `Header`, `QueryParam`, `JsonPath`, or `FormField`.
+        /// Overwrite every match of an RFC 9535 JSONPath in a JSON request body. Leaves the body unchanged when nothing matches. Set exactly one of `Header`, `QueryParam`, `JsonPath`, `FormField`, or `Path`.
         /// </summary>
         [Input("jsonPath")]
         public Input<Inputs.NativeUserV3HttpFieldJsonPathArgs>? JsonPath { get; set; }
 
         /// <summary>
-        /// Inject the secret as an HTTP query parameter. Set exactly one of `Header`, `QueryParam`, `JsonPath`, or `FormField`.
+        /// Replace URL path segments that exactly match `Segment`. Audit logs keep the client's original URL. Set exactly one of `Header`, `QueryParam`, `JsonPath`, `FormField`, or `Path`.
+        /// </summary>
+        [Input("path")]
+        public Input<Inputs.NativeUserV3HttpFieldPathArgs>? Path { get; set; }
+
+        /// <summary>
+        /// Inject the secret as an HTTP query parameter. Set exactly one of `Header`, `QueryParam`, `JsonPath`, `FormField`, or `Path`.
         /// </summary>
         [Input("queryParam")]
         public Input<Inputs.NativeUserV3HttpFieldQueryParamArgs>? QueryParam { get; set; }

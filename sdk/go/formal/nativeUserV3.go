@@ -259,7 +259,7 @@ type NativeUserV3 struct {
 	GcpIam NativeUserV3GcpIamPtrOutput `pulumi:"gcpIam"`
 	// Credentials resolved on the connector by running a hook.
 	Hook NativeUserV3HookPtrOutput `pulumi:"hook"`
-	// HTTP authentication injecting one or more headers, query parameters, JSON body paths, or form-encoded body fields. Body targets overwrite only values the client already sent.
+	// HTTP authentication injecting one or more headers, query parameters, JSON body paths, form-encoded body fields, or URL path placeholders. Body targets overwrite only values the client already sent.
 	Http NativeUserV3HttpPtrOutput `pulumi:"http"`
 	// HTTP API key authentication, sent as a header.
 	HttpApiKeyHeader NativeUserV3HttpApiKeyHeaderPtrOutput `pulumi:"httpApiKeyHeader"`
@@ -345,7 +345,7 @@ type nativeUserV3State struct {
 	GcpIam *NativeUserV3GcpIam `pulumi:"gcpIam"`
 	// Credentials resolved on the connector by running a hook.
 	Hook *NativeUserV3Hook `pulumi:"hook"`
-	// HTTP authentication injecting one or more headers, query parameters, JSON body paths, or form-encoded body fields. Body targets overwrite only values the client already sent.
+	// HTTP authentication injecting one or more headers, query parameters, JSON body paths, form-encoded body fields, or URL path placeholders. Body targets overwrite only values the client already sent.
 	Http *NativeUserV3Http `pulumi:"http"`
 	// HTTP API key authentication, sent as a header.
 	HttpApiKeyHeader *NativeUserV3HttpApiKeyHeader `pulumi:"httpApiKeyHeader"`
@@ -396,7 +396,7 @@ type NativeUserV3State struct {
 	GcpIam NativeUserV3GcpIamPtrInput
 	// Credentials resolved on the connector by running a hook.
 	Hook NativeUserV3HookPtrInput
-	// HTTP authentication injecting one or more headers, query parameters, JSON body paths, or form-encoded body fields. Body targets overwrite only values the client already sent.
+	// HTTP authentication injecting one or more headers, query parameters, JSON body paths, form-encoded body fields, or URL path placeholders. Body targets overwrite only values the client already sent.
 	Http NativeUserV3HttpPtrInput
 	// HTTP API key authentication, sent as a header.
 	HttpApiKeyHeader NativeUserV3HttpApiKeyHeaderPtrInput
@@ -455,7 +455,7 @@ type nativeUserV3Args struct {
 	GcpIam *NativeUserV3GcpIam `pulumi:"gcpIam"`
 	// Credentials resolved on the connector by running a hook.
 	Hook *NativeUserV3Hook `pulumi:"hook"`
-	// HTTP authentication injecting one or more headers, query parameters, JSON body paths, or form-encoded body fields. Body targets overwrite only values the client already sent.
+	// HTTP authentication injecting one or more headers, query parameters, JSON body paths, form-encoded body fields, or URL path placeholders. Body targets overwrite only values the client already sent.
 	Http *NativeUserV3Http `pulumi:"http"`
 	// HTTP API key authentication, sent as a header.
 	HttpApiKeyHeader *NativeUserV3HttpApiKeyHeader `pulumi:"httpApiKeyHeader"`
@@ -503,7 +503,7 @@ type NativeUserV3Args struct {
 	GcpIam NativeUserV3GcpIamPtrInput
 	// Credentials resolved on the connector by running a hook.
 	Hook NativeUserV3HookPtrInput
-	// HTTP authentication injecting one or more headers, query parameters, JSON body paths, or form-encoded body fields. Body targets overwrite only values the client already sent.
+	// HTTP authentication injecting one or more headers, query parameters, JSON body paths, form-encoded body fields, or URL path placeholders. Body targets overwrite only values the client already sent.
 	Http NativeUserV3HttpPtrInput
 	// HTTP API key authentication, sent as a header.
 	HttpApiKeyHeader NativeUserV3HttpApiKeyHeaderPtrInput
@@ -662,7 +662,7 @@ func (o NativeUserV3Output) Hook() NativeUserV3HookPtrOutput {
 	return o.ApplyT(func(v *NativeUserV3) NativeUserV3HookPtrOutput { return v.Hook }).(NativeUserV3HookPtrOutput)
 }
 
-// HTTP authentication injecting one or more headers, query parameters, JSON body paths, or form-encoded body fields. Body targets overwrite only values the client already sent.
+// HTTP authentication injecting one or more headers, query parameters, JSON body paths, form-encoded body fields, or URL path placeholders. Body targets overwrite only values the client already sent.
 func (o NativeUserV3Output) Http() NativeUserV3HttpPtrOutput {
 	return o.ApplyT(func(v *NativeUserV3) NativeUserV3HttpPtrOutput { return v.Http }).(NativeUserV3HttpPtrOutput)
 }

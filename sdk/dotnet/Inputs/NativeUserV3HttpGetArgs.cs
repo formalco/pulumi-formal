@@ -17,7 +17,7 @@ namespace Formal.Pulumi.Inputs
         private InputList<Inputs.NativeUserV3HttpFieldGetArgs>? _fields;
 
         /// <summary>
-        /// A credential field to inject. Set exactly one of `Header`, `QueryParam`, `JsonPath`, or `FormField`.
+        /// A credential field to inject. Set exactly one of `Header`, `QueryParam`, `JsonPath`, `FormField`, or `Path`.
         /// </summary>
         public InputList<Inputs.NativeUserV3HttpFieldGetArgs> Fields
         {
