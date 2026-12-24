@@ -13,6 +13,18 @@ namespace Formal.Pulumi.Inputs
 
     public sealed class NativeUserV3HttpFieldPathArgs : global::Pulumi.ResourceArgs
     {
+        [Input("routes", required: true)]
+        private InputList<string>? _routes;
+
+        /// <summary>
+        /// Request paths that must match exactly for `Value` to be injected, such as `/{bot_token}/sendMessage`. Each route starts with `/` and contains `Segment` exactly once as a whole path segment.
+        /// </summary>
+        public InputList<string> Routes
+        {
+            get => _routes ?? (_routes = new InputList<string>());
+            set => _routes = value;
+        }
+
         /// <summary>
         /// The exact URL path segment to replace, for example `{bot_token}`.
         /// </summary>

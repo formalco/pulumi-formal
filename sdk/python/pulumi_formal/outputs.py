@@ -4881,14 +4881,25 @@ class NativeUserV3HttpFieldJsonPathValueSecretManagerGcpSecret(dict):
 @pulumi.output_type
 class NativeUserV3HttpFieldPath(dict):
     def __init__(__self__, *,
+                 routes: Sequence[_builtins.str],
                  segment: _builtins.str,
                  value: 'outputs.NativeUserV3HttpFieldPathValue'):
         """
+        :param Sequence[_builtins.str] routes: Request paths that must match exactly for `value` to be injected, such as `/{bot_token}/sendMessage`. Each route starts with `/` and contains `segment` exactly once as a whole path segment.
         :param _builtins.str segment: The exact URL path segment to replace, for example `{bot_token}`.
         :param 'NativeUserV3HttpFieldPathValueArgs' value: The replacement value to write for matching path segments. Set exactly one of `literal`, `literal_wo`, `environment_variable` or `secret_manager`.
         """
+        pulumi.set(__self__, "routes", routes)
         pulumi.set(__self__, "segment", segment)
         pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def routes(self) -> Sequence[_builtins.str]:
+        """
+        Request paths that must match exactly for `value` to be injected, such as `/{bot_token}/sendMessage`. Each route starts with `/` and contains `segment` exactly once as a whole path segment.
+        """
+        return pulumi.get(self, "routes")
 
     @_builtins.property
     @pulumi.getter

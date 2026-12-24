@@ -96,8 +96,8 @@ import * as utilities from "./utilities";
  *     resourceId: api.id,
  *     label: "service-account",
  * });
- * // HTTP multi-field and request body injection. Body targets (json_path and
- * // form_field) overwrite only values the client already sent.
+ * // HTTP multi-field, request body, and path injection. Body targets overwrite
+ * // only values the client already sent.
  * const httpBody = new formal.NativeUserV3("http_body", {
  *     http: {
  *         fields: [
@@ -115,6 +115,18 @@ import * as utilities from "./utilities";
  *                         environmentVariable: "OAUTH_CLIENT_SECRET",
  *                     },
  *                     key: "$.auth.client_secret",
+ *                 },
+ *             },
+ *             {
+ *                 path: {
+ *                     value: {
+ *                         environmentVariable: "BOT_TOKEN",
+ *                     },
+ *                     segment: "{bot_token}",
+ *                     routes: [
+ *                         "/{bot_token}/sendMessage",
+ *                         "/{bot_token}/getUpdates",
+ *                     ],
  *                 },
  *             },
  *         ],

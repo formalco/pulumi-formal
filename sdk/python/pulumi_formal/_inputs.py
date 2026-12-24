@@ -6251,6 +6251,10 @@ class NativeUserV3HttpFieldJsonPathValueSecretManagerGcpSecretArgs:
 
 
 class NativeUserV3HttpFieldPathArgsDict(TypedDict):
+    routes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    Request paths that must match exactly for `value` to be injected, such as `/{bot_token}/sendMessage`. Each route starts with `/` and contains `segment` exactly once as a whole path segment.
+    """
     segment: pulumi.Input[_builtins.str]
     """
     The exact URL path segment to replace, for example `{bot_token}`.
@@ -6263,14 +6267,29 @@ class NativeUserV3HttpFieldPathArgsDict(TypedDict):
 @pulumi.input_type
 class NativeUserV3HttpFieldPathArgs:
     def __init__(__self__, *,
+                 routes: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
                  segment: pulumi.Input[_builtins.str],
                  value: pulumi.Input['NativeUserV3HttpFieldPathValueArgs']):
         """
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] routes: Request paths that must match exactly for `value` to be injected, such as `/{bot_token}/sendMessage`. Each route starts with `/` and contains `segment` exactly once as a whole path segment.
         :param pulumi.Input[_builtins.str] segment: The exact URL path segment to replace, for example `{bot_token}`.
         :param pulumi.Input['NativeUserV3HttpFieldPathValueArgs'] value: The replacement value to write for matching path segments. Set exactly one of `literal`, `literal_wo`, `environment_variable` or `secret_manager`.
         """
+        pulumi.set(__self__, "routes", routes)
         pulumi.set(__self__, "segment", segment)
         pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def routes(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        Request paths that must match exactly for `value` to be injected, such as `/{bot_token}/sendMessage`. Each route starts with `/` and contains `segment` exactly once as a whole path segment.
+        """
+        return pulumi.get(self, "routes")
+
+    @routes.setter
+    def routes(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "routes", value)
 
     @_builtins.property
     @pulumi.getter

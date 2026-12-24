@@ -15,6 +15,10 @@ namespace Formal.Pulumi.Outputs
     public sealed class NativeUserV3HttpFieldPath
     {
         /// <summary>
+        /// Request paths that must match exactly for `Value` to be injected, such as `/{bot_token}/sendMessage`. Each route starts with `/` and contains `Segment` exactly once as a whole path segment.
+        /// </summary>
+        public readonly ImmutableArray<string> Routes;
+        /// <summary>
         /// The exact URL path segment to replace, for example `{bot_token}`.
         /// </summary>
         public readonly string Segment;
@@ -25,10 +29,13 @@ namespace Formal.Pulumi.Outputs
 
         [OutputConstructor]
         private NativeUserV3HttpFieldPath(
+            ImmutableArray<string> routes,
+
             string segment,
 
             Outputs.NativeUserV3HttpFieldPathValue value)
         {
+            Routes = routes;
             Segment = segment;
             Value = value;
         }
