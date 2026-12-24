@@ -530,6 +530,9 @@
                                                 "maxItemsOne": true,
                                                 "elem": {
                                                     "fields": {
+                                                        "routes": {
+                                                            "maxItemsOne": false
+                                                        },
                                                         "value": {
                                                             "maxItemsOne": true,
                                                             "elem": {
