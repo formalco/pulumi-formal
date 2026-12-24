@@ -16310,6 +16310,8 @@ func (o NativeUserV3HttpFieldJsonPathValueSecretManagerGcpSecretPtrOutput) Name(
 }
 
 type NativeUserV3HttpFieldPath struct {
+	// Request paths that must match exactly for `value` to be injected, such as `/{bot_token}/sendMessage`. Each route starts with `/` and contains `segment` exactly once as a whole path segment.
+	Routes []string `pulumi:"routes"`
 	// The exact URL path segment to replace, for example `{bot_token}`.
 	Segment string `pulumi:"segment"`
 	// The replacement value to write for matching path segments. Set exactly one of `literal`, `literalWo`, `environmentVariable` or `secretManager`.
@@ -16328,6 +16330,8 @@ type NativeUserV3HttpFieldPathInput interface {
 }
 
 type NativeUserV3HttpFieldPathArgs struct {
+	// Request paths that must match exactly for `value` to be injected, such as `/{bot_token}/sendMessage`. Each route starts with `/` and contains `segment` exactly once as a whole path segment.
+	Routes pulumi.StringArrayInput `pulumi:"routes"`
 	// The exact URL path segment to replace, for example `{bot_token}`.
 	Segment pulumi.StringInput `pulumi:"segment"`
 	// The replacement value to write for matching path segments. Set exactly one of `literal`, `literalWo`, `environmentVariable` or `secretManager`.
@@ -16411,6 +16415,11 @@ func (o NativeUserV3HttpFieldPathOutput) ToNativeUserV3HttpFieldPathPtrOutputWit
 	}).(NativeUserV3HttpFieldPathPtrOutput)
 }
 
+// Request paths that must match exactly for `value` to be injected, such as `/{bot_token}/sendMessage`. Each route starts with `/` and contains `segment` exactly once as a whole path segment.
+func (o NativeUserV3HttpFieldPathOutput) Routes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v NativeUserV3HttpFieldPath) []string { return v.Routes }).(pulumi.StringArrayOutput)
+}
+
 // The exact URL path segment to replace, for example `{bot_token}`.
 func (o NativeUserV3HttpFieldPathOutput) Segment() pulumi.StringOutput {
 	return o.ApplyT(func(v NativeUserV3HttpFieldPath) string { return v.Segment }).(pulumi.StringOutput)
@@ -16443,6 +16452,16 @@ func (o NativeUserV3HttpFieldPathPtrOutput) Elem() NativeUserV3HttpFieldPathOutp
 		var ret NativeUserV3HttpFieldPath
 		return ret
 	}).(NativeUserV3HttpFieldPathOutput)
+}
+
+// Request paths that must match exactly for `value` to be injected, such as `/{bot_token}/sendMessage`. Each route starts with `/` and contains `segment` exactly once as a whole path segment.
+func (o NativeUserV3HttpFieldPathPtrOutput) Routes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *NativeUserV3HttpFieldPath) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Routes
+	}).(pulumi.StringArrayOutput)
 }
 
 // The exact URL path segment to replace, for example `{bot_token}`.

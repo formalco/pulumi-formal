@@ -131,8 +131,8 @@ namespace Formal.Pulumi
     ///         Label = "service-account",
     ///     });
     /// 
-    ///     // HTTP multi-field and request body injection. Body targets (json_path and
-    ///     // form_field) overwrite only values the client already sent.
+    ///     // HTTP multi-field, request body, and path injection. Body targets overwrite
+    ///     // only values the client already sent.
     ///     var httpBody = new Pulumi.NativeUserV3("http_body", new()
     ///     {
     ///         Http = new Pulumi.Inputs.NativeUserV3HttpArgs
@@ -159,6 +159,22 @@ namespace Formal.Pulumi
     ///                             EnvironmentVariable = "OAUTH_CLIENT_SECRET",
     ///                         },
     ///                         Key = "$.auth.client_secret",
+    ///                     },
+    ///                 },
+    ///                 new Pulumi.Inputs.NativeUserV3HttpFieldArgs
+    ///                 {
+    ///                     Path = new Pulumi.Inputs.NativeUserV3HttpFieldPathArgs
+    ///                     {
+    ///                         Value = new Pulumi.Inputs.NativeUserV3HttpFieldPathValueArgs
+    ///                         {
+    ///                             EnvironmentVariable = "BOT_TOKEN",
+    ///                         },
+    ///                         Segment = "{bot_token}",
+    ///                         Routes = new[]
+    ///                         {
+    ///                             "/{bot_token}/sendMessage",
+    ///                             "/{bot_token}/getUpdates",
+    ///                         },
     ///                     },
     ///                 },
     ///             },

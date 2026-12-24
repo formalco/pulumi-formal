@@ -1408,6 +1408,10 @@ export interface NativeUserV3HttpFieldJsonPathValueSecretManagerGcpSecret {
 
 export interface NativeUserV3HttpFieldPath {
     /**
+     * Request paths that must match exactly for `value` to be injected, such as `/{bot_token}/sendMessage`. Each route starts with `/` and contains `segment` exactly once as a whole path segment.
+     */
+    routes: string[];
+    /**
      * The exact URL path segment to replace, for example `{bot_token}`.
      */
     segment: string;

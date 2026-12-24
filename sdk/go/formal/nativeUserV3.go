@@ -134,8 +134,8 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			// HTTP multi-field and request body injection. Body targets (json_path and
-//			// form_field) overwrite only values the client already sent.
+//			// HTTP multi-field, request body, and path injection. Body targets overwrite
+//			// only values the client already sent.
 //			_, err = formal.NewNativeUserV3(ctx, "http_body", &formal.NativeUserV3Args{
 //				Http: &formal.NativeUserV3HttpArgs{
 //					Fields: formal.NativeUserV3HttpFieldArray{
@@ -153,6 +153,18 @@ import (
 //									EnvironmentVariable: pulumi.String("OAUTH_CLIENT_SECRET"),
 //								},
 //								Key: pulumi.String("$.auth.client_secret"),
+//							},
+//						},
+//						&formal.NativeUserV3HttpFieldArgs{
+//							Path: &formal.NativeUserV3HttpFieldPathArgs{
+//								Value: &formal.NativeUserV3HttpFieldPathValueArgs{
+//									EnvironmentVariable: pulumi.String("BOT_TOKEN"),
+//								},
+//								Segment: pulumi.String("{bot_token}"),
+//								Routes: pulumi.StringArray{
+//									pulumi.String("/{bot_token}/sendMessage"),
+//									pulumi.String("/{bot_token}/getUpdates"),
+//								},
 //							},
 //						},
 //					},
